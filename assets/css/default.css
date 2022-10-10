@@ -104,6 +104,15 @@ input[type="email"]:invalid {
     background: #f00;
 }
 
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.text-center {
+    text-align: center;
+}
+
 .right {
     float: right;
     margin-left: 2rem;
