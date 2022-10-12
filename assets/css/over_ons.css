@@ -1,0 +1,39 @@
+.overons-header{
+    color: white;
+    text-align: center;
+    background: url("../img.overons/beaaach.png");
+  padding: 30px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+.alleFotos {
+    margin: auto;
+    text-align: center;
+    max-width: 1000px;
+    margin-top: 75px;
+    margin-bottom: 30px;
+    justify-content: space-evenly;
+    display: flex;
+
+}
+
+
+/*.tweedeFoto{*/
+/*    margin-top: 50px;*/
+/*    margin-left: 50px;*/
+/*    margin-bottom: 25px;*/
+/*    flex-grow: 1;*/
+/*}*/
+.fotosOverOns {
+
+}
+.textOverOns{
+    text-align: center;
+    margin-right: 250px;
+    margin-left: 250px;
+    margin-bottom: 50px;
+}
+.alles-over-ons{
+
+}
