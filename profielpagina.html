@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profiel</title>
+    <link rel="stylesheet" href="assets/css/profiel.css">
+    <link rel="stylesheet" href="assets/css/navbar.css">
+</head>
+
+<body>
+    <nav>
+        <!-- navbar informatie -->
+        <ul class="topnav">
+            <li><a class="active" href="#">Home</a></li>
+            <li><a href="#">News</a></li>
+            <li><a href="#">Contact</a></li>
+            <li class="right"><a href="#">About</a></li>
+        </ul>
+    </nav>
+    <main>
+
+        <!-- linker section -->
+        <section>
+            <h1 class="profiel">Profiel</h1>
+            <article class="profile-cage">
+                <img src="assets/img/profile-pic.png" alt="profiel foto" class="profile-image" >
+                <h3 class="centered">Tom Janssen, 59</h3>    <!-- naam/age gebruiker -->
+                <img src="assets/img/locatie-icon.png" alt="locatie icoon" class="small-icon">
+                <img src="assets/img/e-mail_icon.png" alt="e-mail icoon" class="small-icon">
+                <div class="info">
+                    <p>Noord-holland</p>
+                    <p>Baskooistra1@gmail.com</p>
+                </div>
+            </article>
+
+            <!-- biografie article met edit icoon -->
+            <article class="bio">
+                <img src="assets/img/edit-icon.png" alt="edit icoon" class="edit-icon">
+                <p class="centered">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                    Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                    Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+                    Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+            </article>
+
+        </section>
+
+        <!-- RECHTER SECTION -->
+        <section>
+            <div class="art-input">
+                <label for="naam">Naam</label>
+                <input type="text" id="naam" placeholder="Tom">
+
+                <label for="achternaam">Achternaam</label>
+                <input type="text" id="achternaam" placeholder="Janssen">
+
+                <label for="leeftijd">Geboortedatum</label>
+                <input type="date" id="leeftijd" >
+
+                <label for="mail">E-mail</label>
+                <input type="email" id="mail" placeholder="Baskooistral@gmail.com">
+                <input type="submit" value="Bevestig" class="button">
+            </div>
+
+            <!-- interesses informatie -->
+            <div class="interesse-cage">
+                <img src="assets/img/edit-icon.png" alt="edit icoon" class="edit-icon2">
+                <h3 class="Interesses">Interesses</h3>
+                <hr>
+                <ul>
+                    <li>Zonnen</li>
+                    <li>Zwemmen</li>
+                    <li>Wandelingen in een park</li>
+                    <li>Musea</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+</body>
+</html>
