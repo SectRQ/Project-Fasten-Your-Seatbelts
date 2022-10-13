@@ -2,7 +2,7 @@
 .header {
      padding: 100px;
      text-align: center;
-     background: url("../img/img.png") no-repeat center;
+     background: url("../img.matching/img.png") no-repeat center;
      background-size: cover;
      color: white;
     top: 1px;
@@ -14,28 +14,19 @@
     display: flex;
     margin-inline-start: 180px;
     justify-content: space-evenly;
+    margin-top: 50px;
 }
-
+/* Border maken en foto goed zeten*/
 .foto1{
-    border: #5FA8D3 10px solid;
-background-color: #5FA8D3;
+    border: #000000 1px solid;
     text-align: center;
-    margin-top: 50px;
+    padding: 2px;
+
 }
-
-
-.foto2{
-    border: #5FA8D3 10px solid;
+/*Knop 'zie meer' gemaakt.*/
+.foto1 h3 {
     background-color: #5FA8D3;
-    text-align: center;
-    margin-top: 50px;
-}
-
-
-.foto3{
-    border: #5FA8D3 10px solid;
-    background-color: #5FA8D3;
-    text-align: center;
-    margin-top: 50px;
-
+    padding: 10px;
+    margin: 30px;
+    color: white;
 }
