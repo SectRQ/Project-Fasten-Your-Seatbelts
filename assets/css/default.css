@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;700&display=swap');
+
+/* Pimaire kleur #0092F2 */
+/* Secondaire kleur #FDE92F */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    min-height: 100%;
+    background: #fff;
+}
+
+body {
+    font-size: 16px;
+    font-family: 'Open Sans', sans-serif;
+    text-rendering: optimizeLegibility;
+}
+
+body, ul, ol, dl {
+    margin: 0;
+}
+
+article, aside, audio,
+footer, header, nav, section, video {
+    display: block;
+}
+
+select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    text-indent: 1px;
+    text-overflow: '';
+}
+
+h1, h2, h3, h4,
+h5, h6 {
+    font-family: 'Titillium Web', sans-serif;
+    font-weight: bold;
+}
+
+h1 {
+    font-size: 60px;
+}
+
+h2 {
+    font-size: 48px;
+}
+
+h3 {
+    font-size: 32px;
+}
+
+h4 {
+    font-size: 24px;
+}
+
+h5 {
+    font-size: 20px;
+}
+
+h6 {
+    font-size: 16px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+li {
+    list-style-type: none;
+}
+
+
+p {
+    -ms-word-break: break-all;
+    word-break: break-all;
+    word-break: break-word;
+    -moz-hyphens: auto;
+    -webkit-hyphens: auto;
+    -ms-hyphens: auto;
+    hyphens: auto;
+}
+
+textarea {
+    resize: vertical;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+td {
+    padding: .5rem;
+}
+
+img {
+    border: none;
+    max-width: 100%;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    outline: none;
+    border: 0;
+}
+
+input[type="submit"]::-moz-focus-inner,
+input[type="button"]::-moz-focus-inner {
+    border : 0px;
+}
+
+input[type="search"] {
+    -webkit-appearance: textfield;
+}
+input[type="submit"] {
+    -webkit-appearance:none;
+}
+
+input:required:after {
+    color: #f00;
+    content: " *";
+}
+
+input[type="email"]:invalid {
+    background: #f00;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.right {
+    float: right;
+    margin-left: 2rem;
+    clear: right;
+}
+.left {
+    float: left;
+    margin-right: 2rem;
+    clear: left;
+}
+
+sub, sup {
+    line-height: 0;
+}
+
+.btn {
+    border-radius: 2px;
+    cursor: pointer;
+    font-weight: 500;
+    border: 0;
+}
+
+.row {
+    display: flex;
+    flex-direction: row;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+}
+
+.grid-container {
+    display: grid;
+}

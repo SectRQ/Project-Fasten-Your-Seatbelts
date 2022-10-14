@@ -1,0 +1,18 @@
+.grid-container {
+    grid-template-columns: auto auto auto;
+    margin-bottom: 24px;
+}
+
+.gallery-over-ons {
+    margin: 32px 0 32px 0;
+}
+
+.textOverOns{
+    text-align: center;
+    margin-right: 250px;
+    margin-left: 250px;
+    margin-bottom: 50px;
+}
+.alles-over-ons{
+
+}
