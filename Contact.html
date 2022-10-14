@@ -38,29 +38,27 @@
 </article>
 <!--De contact sectie met formulier om gegevens in te vullen.-->
 <h1>Contact</h1>
+<section>
 <article class="container">
-  <form action="action_page.php">
-
     <label for="Vnaam">Voornaam</label>
-    <input type="text" id="Vnaam" name="Voornaam" placeholder="Je voornaam..">
-
-    <label for="Anaam">Achternaam</label>
-    <input type="text" id="Anaam" name="lastname" placeholder="Je achternaam..">
+    <input type="text" id="Vnaam" name="Voornaam" placeholder="Naam">
 
     <label for="E-mail">E-mail</label>
-    <input type="text" id="E-mail" name="E-mail" placeholder="Kaan@hotmail.com">
+    <input type="email" id="E-mail" name="E-mail" placeholder="Baskooistral@gmail.com">
 
     <label for="Bericht">Bericht</label>
-    <textarea id="Bericht" name="Bericht" placeholder="Schrijf iets.." style="height:200px"></textarea>
+    <textarea id="Bericht" name="Bericht" placeholder="Schrijf iets.." class="bericht-area"></textarea>
 
     <input type="submit" value="Verzenden">
 
-
-
-  </form>
   </article>
+  <div>
+    <label for="Anaam" class="dip-label">Achternaam</label>
+    <input type="text" id="Anaam" name="lastname" placeholder="Achternaam" class="dip">
+  </div>
+</section>
 <!-- Aan de rechter kant van de pagina verdere contactinformatie aangegeven in als inte.-->
-<inte>
+<div class="inte">
   <p>Bedrijfsnaam: Corwithme</p>
     <p>Adres: Ravelijn 12
     2141 NH Vijfhuizen</p>
@@ -70,10 +68,8 @@
 <p>
     <p>KvK-nummer: 66062284
     Btw-nummer: NL856379827B0</p>
-</inte>
+</div>
 
-</article>
-</body>
-</html>
+
 </body>
 </html>

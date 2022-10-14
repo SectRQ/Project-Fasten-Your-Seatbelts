@@ -4,7 +4,7 @@ h1 {
     margin-block-start: 3em;
     margin-block-end: 0.83em;
     margin-inline-start: 195px;
-    margin-inline-end: 0px;
+    margin-inline-end: 0;
     font-weight: bold;
 }
 h2 {
@@ -13,7 +13,7 @@ h2 {
     margin-block-start: 0.83em;
     margin-block-end: 0.83em;
     margin-inline-start: 195px;
-    margin-inline-end: 0px;
+    margin-inline-end: 0;
     font-weight: bold;
 }
 p {
@@ -48,17 +48,45 @@ input[type="button" i] {
     padding: 20px;
     margin-inline-start: 195px;
 }
-
+.dip {
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+    position: relative; right: 200px; top: 18px;
+}
+.dip-label {
+    position: relative; right: 200px; top: 20px;
+}
+input[type=email] {
+    display: flex;
+    height: 40px;
+    width: 400px;
+    margin-top: 6px;
+    margin-bottom: 16px;
+    border: 1px solid;
+    border-radius: 4px;
+}
 
 input[type=text], select, textarea {
-    width: 100%;
+    display: flex;
+    height: 40px;
+    width: 170px;
+    margin-top: 6px;
+    margin-bottom: 16px;
+    border: 1px solid;
+    border-radius: 4px;
+   /* width: 100%;
     padding: 12px;
     border: 1px solid #ccc;
     border-radius: 4px;
     box-sizing: border-box;
     margin-top: 6px;
     margin-bottom: 16px;
-    resize: vertical;
+    resize: vertical; */
+}
+.bericht-area {
+    width: 400px;
+    height: 200px;
 }
 hr {
     display: block;
@@ -71,15 +99,13 @@ hr {
     border-style: inset;
     border-width: 1px;
 }
-inte {
-
-    flex-grow: 3;
+.inte {
+    flex-grow: 2;
     display: flex;
     flex-direction: row;
 }
 
 label {
-
     padding: 9px 10px;
 }
 
@@ -101,4 +127,8 @@ input[type=Verzenden]:hover {
     border-radius: 5px;
     background-color: #ffffff;
     padding: 20px;
+}
+section {
+    display: flex;
+    flex-direction: row;
 }
