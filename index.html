@@ -7,30 +7,191 @@
     <link rel="stylesheet" href="assets/css/default.css">
     <link rel="stylesheet" href="assets/css/navbar.css">
     <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/index.css">
+    <link rel="stylesheet" href="assets/css/footer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
 <body>
-<nav>
-    <ul class="topnav">
-        <li><a class="active" href="#">Home</a></li>
-        <li><a href="#">News</a></li>
-        <li><a href="#">Contact</a></li>
-        <li class="right"><a href="#">About</a></li>
-    </ul>
-</nav>
-<main>
-    <section class="hero-header">
-        <h1>Header</h1>
-        <p>My supercool header</p>
+<header class="header">
+    <main>
+        <nav class="top-nav">
+            <section>
+                <h4 class="logo">Corwithme</h4>
+            </section>
+            <section>
+                <button class="btn btn-auth">Register</button>
+                <button class="btn btn-auth">Sign in</button>
+            </section>
+        </nav>
+        <nav class="bottom-nav">
+            <ul class="tabs">
+                <li class="tab"><a class="tab-link selected" href="#">Home</a></li>
+                <li class="tab"><a href="#">Reizigers</a></li>
+                <li class="tab"><a href="#">Over ons</a></li>
+                <li class="tab"><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </main>
+</header>
+<header class="hero-header">
+    <main class="container">
+        <h3>Zoek uw reismaatje</h3>
+        <p>Vind met het zoekveld hieronder nu uw reismaatje</p>
+        <section class="filter">
+            <select class="filter-input" name="" id="roomtype">
+                <option value="">Kamertype</option>
+                <option value="private">Alleen</option>
+                <option value="shared">Gedeeld</option>
+            </select>
+            <select class="filter-input" name="" id="budget">
+                <option value="">budget</option>
+                <option value="">0 - 1000</option>
+                <option value="">1000 - 2000</option>
+                <option value="">2000 - 3000</option>
+                <option value="">3000 - 4000</option>
+                <option value="">4000 - 5000</option>
+                <option value="">Meer</option>
+            </select>
+            <select class="filter-input last" name="" id="interests" multiple>
+                <option value="">Interesses</option>
+                <option value="">Strand</option>
+                <option value="">Winter</option>
+                <option value="">Cultuur</option>
+                <option value="">Bergen</option>
+            </select>
+            <button class="btn-search">Zoeken</button>
+        </section>
+    </main>
+</header>
+<main class="content">
+    <section class="carousel">
+        <h4 class="title">Populaire interesses</h4>
+        <div class="grid-container">
+            <div class="grid-item">
+                <figure class="card">
+                    <img class="card-image" src="assets/img/bench.jpg" alt="">
+                    <div class="card-container">
+                        <h5><b>Culturele Activiteiten</b></h5>
+                    </div>
+                </figure>
+            </div>
+            <div class="grid-item">
+                <figure class="card">
+                    <img class="card-image" src="assets/img/bench.jpg" alt="">
+                    <div class="card-container">
+                        <h5><b>Skieen</b></h5>
+                    </div>
+                </figure>
+            </div>
+            <div class="grid-item">
+                <figure class="card">
+                    <img class="card-image" src="assets/img/bench.jpg" alt="">
+                    <div class="card-container">
+                        <h5><b>Het strand</b></h5>
+                    </div>
+                </figure>
+            </div>
+            <div class="grid-item">
+                <figure class="card">
+                    <img class="card-image" src="assets/img/bench.jpg" alt="">
+                    <div class="card-container">
+                        <h5><b>Eten</b></h5>
+                    </div>
+                </figure>
+            </div>
+        </div>
     </section>
-    <section class="container">
-        <h2 class="text-center">Hello world</h2>
-        <p class="text-center">
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-            Aperiam aspernatur cumque laborum officia officiis repellat voluptatum.
-            Aliquam amet, culpa in inventore necessitatibus soluta tenetur voluptas?
-            Eius nobis quae quasi voluptate.
-        </p>
+    <section class="carousel">
+        <h4 class="title">Onlangs toegevoegde reizigers</h4>
+        <div class="grid-container">
+            <div class="grid-item">
+                <figure class="card">
+                    <img class="card-image" src="assets/img/bench.jpg" alt="">
+                    <div class="card-container">
+                        <h5><b>Hannah</b></h5>
+                        <sub>Nederland, Noord Holland</sub>
+                    </div>
+                </figure>
+            </div>
+            <div class="grid-item">
+                <figure class="card">
+                    <img class="card-image" src="assets/img/bench.jpg" alt="">
+                    <div class="card-container">
+                        <h5><b>Stevan</b></h5>
+                        <sub>Gelderland, Apeldoorn</sub>
+                    </div>
+                </figure>
+            </div>
+            <div class="grid-item">
+                <figure class="card">
+                    <img class="card-image" src="assets/img/bench.jpg" alt="">
+                    <div class="card-container">
+                        <h5><b>Angela</b></h5>
+                        <sub>Utrecht, Zeist</sub>
+                    </div>
+                </figure>
+            </div>
+            <div class="grid-item">
+                <figure class="card">
+                    <img class="card-image" src="assets/img/bench.jpg" alt="">
+                    <div class="card-container">
+                        <h5><b>Sophie</b></h5>
+                        <sub>Zeeland, Goes</sub>
+                    </div>
+                </figure>
+            </div>
+        </div>
+    </section>
+    <section class="promises">
+        <section class="promise-container">
+            <article class="promise">
+                <figure class="icon"><img src="assets/img/check.png" alt="" width="25"></figure>
+                <section>
+                    <h6>Veiligheid</h6>
+                    <p>Uw veiligheid is altijd een prioriteit</p>
+                </section>
+            </article>
+            <article class="promise">
+                <figure class="icon"><img src="assets/img/check.png" alt="" width="25"></figure>
+                <section>
+                    <h6>Advertenties</h6>
+                    <p>Geen zinloze advertenties</p>
+                </section>
+            </article>
+            <article class="promise">
+                <figure class="icon"><img src="assets/img/check.png" alt="" width="25"></figure>
+                <section>
+                    <h6>Reizigers</h6>
+                    <p>Meer dan 2000 reizigers</p>
+                </section>
+            </article>
+        </section>
+    </section>
+    <section class="faq">
+        <h4 class="faq-title">Veelgestelde vragen</h4>
+        <article class="grid-container">
+            <section class="grid-item">
+                <h6>Wat moet ik doen als ik niet kan inloggen?</h6>
+                <p>Als u niet kunt inloggen, bestaat de mogelijkheid om via het knopje vergeten in te loggen uw
+                    wachtwoor te wijzigen. Zo niet kunt u Ons bereiken via het contactformulier, of eventueel ons
+                    bellen</p>
+            </section>
+            <section class="grid-item">
+                <h6>Hoe pas ik mijn profiel aan?</h6>
+                <p>U kunt via het knopje bewerken aanpassingen maken aan uw profielpagina. Deze vindt u rechtsboven in
+                    het scherm. Zo niet kunt u Ons bereiken via het contactformulier, of eventueel ons bellen.</p>
+            </section>
+            <section class="grid-item">
+                <h6>Ongepast gedrag aangeven?</h6>
+                <p>U kunt simpelweg via de profiel van de ongepast gedrag vertonende reiziger deze rapporteren, dank
+                    kijken wij naar de situatie. Zo niet kunt u Ons bereiken via het contactformulier, of eventueel ons
+                    bellen.</p>
+            </section>
+        </article>
     </section>
 </main>
+<footer>
+    <p>Aangedreven door corwithme</p>
+</footer>
 </body>
 </html>
