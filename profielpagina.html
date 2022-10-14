@@ -6,20 +6,33 @@
     <title>Profiel</title>
     <link rel="stylesheet" href="assets/css/profiel.css">
     <link rel="stylesheet" href="assets/css/navbar.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/footer.css">
 </head>
 
 <body>
-    <nav>
-        <!-- navbar informatie -->
-        <ul class="topnav">
-            <li><a class="active" href="#">Home</a></li>
-            <li><a href="#">News</a></li>
-            <li><a href="#">Contact</a></li>
-            <li class="right"><a href="#">About</a></li>
-        </ul>
-    </nav>
+    <header class="header">
+        <main>
+            <nav class="top-nav">
+                <section>
+                    <h4 class="logo">Corwithme</h4>
+                </section>
+                <section>
+                    <button class="btn btn-auth">Register</button>
+                    <button class="btn btn-auth">Sign in</button>
+                </section>
+            </nav>
+            <nav class="bottom-nav">
+                <ul class="tabs">
+                    <li class="tab"><a class="tab-link selected" href="index.html">Home</a></li>
+                    <li class="tab"><a href="travelers.html">Reizigers</a></li>
+                    <li class="tab"><a href="over_ons.html">Over ons</a></li>
+                    <li class="tab"><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </main>
+    </header>
     <main>
-
         <!-- linker section -->
         <section>
             <h1 class="profiel">Profiel</h1>
@@ -77,5 +90,8 @@
         </section>
 
     </main>
+<footer>
+    <p>Aangedreven door corwithme</p>
+</footer>
 </body>
 </html>
