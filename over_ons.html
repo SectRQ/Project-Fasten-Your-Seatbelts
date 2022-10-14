@@ -8,42 +8,65 @@
     <link rel="stylesheet" href="assets/css/header.css">
     <link rel="stylesheet" href="assets/css/navbar.css">
     <link rel="stylesheet" href="assets/css/over_ons.css">
+    <link rel="stylesheet" href="assets/css/footer.css">
 </head>
 <body>
-
-<nav>
-    <ul class="topnav">
-        <li><a class="active" href="#">Home</a></li>
-        <li><a href="#">News</a></li>
-        <li><a href="#">Contact</a></li>
-        <li class="right"><a href="#">About</a></li>
-    </ul>
-
-    <!-- foto header-->
-    <section class="overons-header">
-        <h1>Over ons</h1>
-    </section>
-
-    <main class="fotosOverOns">
-        <section class="alleFotos">
-            <img src="assets/img.overons/fotoEerste.png" width="455x" height="360x">
-            <img src="assets/img.overons/tweedeFoto.png" width="455px" height="360px">
-        </section>
-
-        <!--        <section class="tweedeFoto">-->
-        <!--<img src="assets/img.overons/tweedeFoto.png"width="430px" height="390px">-->
-        <!--        </section>-->
+<header class="header">
+    <main>
+        <nav class="top-nav">
+            <section>
+                <h4 class="logo">Corwithme</h4>
+            </section>
+            <section>
+                <button class="btn btn-auth">Register</button>
+                <button class="btn btn-auth">Sign in</button>
+            </section>
+        </nav>
+        <nav class="bottom-nav">
+            <ul class="tabs">
+                <li class="tab"><a href="index.html">Home</a></li>
+                <li class="tab"><a href="travelers.html">Reizigers</a></li>
+                <li class="tab"><a class="tab-link selected" href="over_ons.html">Over ons</a></li>
+                <li class="tab"><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
     </main>
-    <section class="textOverOns">
-        <p>Wij van CorWithMe zijn hier om u een reisgenoot te laten vinden. Bij ons kunt u op een
-            vertrouwlijke en een veilige manier mensen contacteren. U kunt op basis van uw interesses
-            matches vinden van mensen waarmee u op reis zou kunnen gaan. U kunt de reiziger heel gemakkelijk
-            contacteren en dan met elkaar in contact komen. Onze doel is om u een zo prettig mogelijk
-            ervaring aan te bieden via onze website. U kan dus een reisgenoot vinden om mee op
-            reis te gaan. Je reist namelijk het liefst met een ander want ze zeggen namelijk: “Het is niet
-            waar u heen gaat, het is wie u naast u heeft.”</p>
+</header>
+<header class="hero-header">
+    <main class="container text-center">
+        <h3>Over ons</h3>
+    </main>
+</header>
+<main class="gallery-over-ons">
+    <section class="container">
+        <section class="grid-container">
+            <div class="grid-item">
+                <img src="assets/img/eerste-foto.png" alt="" width="500" height="300">
+            </div>
+            <div class="grid-item">
+                <img src="assets/img/tweede-foto.png" alt="" width="500" height="300">
+            </div>
+            <div class="grid-item">
+                <img src="assets/img/bench.jpg" alt="" width="500" height="300">
+            </div>
+        </section>
+        <section class="textOverOns">
+            <p>
+                Wij van CorWithMe zijn hier om u een reisgenoot te laten vinden. Bij ons kunt u op een
+                vertrouwlijke en een veilige manier mensen contacteren.
+            </p><br>
+            <p>
+                U kunt op basis van uw interesses matches vinden van mensen waarmee u op reis zou kunnen gaan. U kunt de reiziger heel gemakkelijk
+                contacteren en dan met elkaar in contact komen.
+            </p><br>
+            <p>Onze doel is om u een zo prettig mogelijk ervaring aan te bieden via onze website. U kan dus een reisgenoot vinden om mee op
+                reis te gaan. Je reist namelijk het liefst met een ander want ze zeggen namelijk: “Het is niet
+                waar u heen gaat, het is wie u naast u heeft.”</p>
+        </section>
     </section>
-
-</nav>
+</main>
+<footer>
+    <p>Aangedreven door corwithme</p>
+</footer>
 </body>
 </html>
