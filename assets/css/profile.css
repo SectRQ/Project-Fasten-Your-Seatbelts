@@ -2,8 +2,6 @@
 body {
     display: flex;
     flex-direction: column;
-    margin: 0;
-    padding: 0;
 }
 
 main {
@@ -21,21 +19,17 @@ section {
 
 /* stukje info onder profiel foto */
 .info {
-    position: relative; left: 150px; bottom: 68px;
+    position: relative; left: 150px; bottom: 41px;
+    font-size: 15px;
 }
 
-h1, h2, h3, h4,
-h5, h6 {
-    font-family: "Oswald", sans-serif;
-    font-weight: bold;
-}
 
 /* positie van het woordje "profiel" */
-.profiel {
+/* .profiel {
     text-align: center;
     position: relative; left: 55px; top: 60px;
 
-}
+}*/
 /* de buitenkant van het profiel box */
 .profile-cage {
     text-align: start;
@@ -45,10 +39,10 @@ h5, h6 {
     width: 420px;
     height: 400px;
     padding: 15px;
-    margin-top: 50px;
-    margin-left: 100px;
-}
+    margin-left: 230px;
+    margin-top: 60px;
 
+}
 .centered {
     text-align: center;            /* zet text in het midden */
 }
@@ -57,11 +51,11 @@ h5, h6 {
     border: 2px solid #0056A9;
     border-radius: 5px;
     padding: 15px;
-    margin-top: 115px;
-    margin-left: 100px;
+    margin-top: 60px;
+    margin-left: 50px;
     background-color: #5FA8D3;
     width: 300px;
-    height: 380px;
+    height: 400px;
 }
 
 input {                         /* css voor binnenkant van inputs */
@@ -74,24 +68,26 @@ input {                         /* css voor binnenkant van inputs */
     border-radius: 4px;
 }
 .profile-image {                /* css voor profiel foto */
-    display: block;
+    display: flex;
     height: 250px;
     width: 330px;
     box-shadow: 0 0 10px;
-    margin-left: 43px;
-    margin-right: 43px;
+    margin-left: 30px;
+    margin-right: 200px;
     margin-top: 35px;
     border-radius: 5px;
 }
 .bio {                            /* de biografie */
     background-color: #5FA8D3;
     width: 420px;
-    height: 200px;
+    height: 250px;
     border: 2px solid #0056A9;
     border-top: none;
     border-radius: 5px;
     padding: 15px;
-    margin-left: 100px;
+    margin-left: 230px;
+    margin-bottom: 100px;
+    font-size: 15px;
 }
 .interesse-cage {                    /* buitenkant interesses box */
     border: 2px solid #0056A9;
@@ -99,21 +95,22 @@ input {                         /* css voor binnenkant van inputs */
     border-radius: 5px;
     margin-top: 20px;
     padding: 15px;
-    margin-left: 100px;
+    margin-left: 50px;
     width: 300px;
-    height: 200px;
+    height: 230px;
+    font-size: 15px;
 }
 .Interesses {                     /* binnenkant interesses box*/
     text-align: center;
-    margin-top: 5px;
-    margin-bottom: 5px;
+
 }
 
-li {
+.lijst {
+    list-style-type: disc;
     margin: 15px;
 }
 hr {
-    margin: 6px;
+    margin: 5px;
 }
 .small-icon {                 /* locatie en mail icoon */
     display: flex;
@@ -121,15 +118,15 @@ hr {
     width: 18px;
     height: 18px;
     margin-left: 120px;
-    margin-top: 15px;
+    margin-top: 5px;
 }
 .edit-icon {                         /* edit icoon biografie */
-    position: relative; left: 400px;
+    position: relative; left: 370px;
     height: 20px;
     width: 20px;
 }
 .edit-icon2 {                       /* edit icoon interesses */
-    position: relative; left: 280px;
+    position: relative; left: 250px;
     height: 20px;
     width: 20px;
 }

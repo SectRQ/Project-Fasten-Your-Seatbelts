@@ -5,40 +5,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profiel</title>
     <link rel="stylesheet" href="assets/css/profile.css">
-    <link rel="stylesheet" href="assets/css/navbar.css">
-    <link rel="stylesheet" href="assets/css/header.css">
-    <link rel="stylesheet" href="assets/css/footer.css">
+    <link rel="stylesheet" href="assets/css/default.css">
 </head>
 
 <body>
-    <header class="header">
-        <main>
-            <nav class="top-nav">
-                <section>
-                    <h4 class="logo">Corwithme</h4>
-                </section>
-                <section>
-                    <button class="btn btn-auth">Register</button>
-                    <button class="btn btn-auth">Sign in</button>
-                </section>
-            </nav>
-            <nav class="bottom-nav">
-                <ul class="tabs">
-                    <li class="tab"><a class="tab-link selected" href="index.html">Home</a></li>
-                    <li class="tab"><a href="travelers.html">Reizigers</a></li>
-                    <li class="tab"><a href="over_ons.html">Over ons</a></li>
-                    <li class="tab"><a href="contact.html">Contact</a></li>
-                </ul>
-            </nav>
-        </main>
-    </header>
+<nav class="navbar">
+    <article class="top-navbar">
+        <header class="logo">
+            <h4>Corwithme</h4>
+        </header>
+        <article>
+            <button class="btn btn-auth">Registreer</button>
+            <button class="btn btn-auth">Log in</button>
+        </article>
+    </article>
+    <article class="bottom-navbar container">
+        <ul class="navbar-links">
+            <li class="navbar-link"><a class="link selected" href="index.html">Home</a></li>
+            <li class="navbar-link"><a class="link" href="travelers.html">Reizigers</a></li>
+            <li class="navbar-link"><a class="link" href="about_us.html">Over ons</a></li>
+            <li class="navbar-link"><a class="link" href="contact.html">Contact</a></li>
+        </ul>
+    </article>
+</nav>
     <main>
         <!-- linker section -->
         <section>
-            <h1 class="profiel">Profiel</h1>
             <article class="profile-cage">
                 <img src="assets/img/profile-pic.png" alt="profiel foto" class="profile-image" >
-                <h3 class="centered">Tom Janssen, 59</h3>    <!-- naam/age gebruiker -->
+                <h4 class="centered">Tom Janssen, 59</h4>    <!-- naam/age gebruiker -->
                 <img src="assets/img/locatie-icon.png" alt="locatie icoon" class="small-icon">
                 <img src="assets/img/e-mail_icon.png" alt="e-mail icoon" class="small-icon">
                 <div class="info">
@@ -78,13 +73,13 @@
             <!-- interesses informatie -->
             <div class="interesse-cage">
                 <img src="assets/img/edit-icon.png" alt="edit icoon" class="edit-icon2">
-                <h3 class="Interesses">Interesses</h3>
+                <h4 class="Interesses">Interesses</h4>
                 <hr>
                 <ul>
-                    <li>Zonnen</li>
-                    <li>Zwemmen</li>
-                    <li>Wandelingen in een park</li>
-                    <li>Musea</li>
+                    <li class="lijst">Zonnen</li>
+                    <li class="lijst">Zwemmen</li>
+                    <li class="lijst">Wandelingen in een park</li>
+                    <li class="lijst">Musea</li>
                 </ul>
             </div>
         </section>
