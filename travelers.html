@@ -40,7 +40,15 @@
 </header>
 <main class="matching-container">
     <aside class="sidebar">
-        <input type="text" id="myInput" onkeyup="myFunction()" placeholder="Search for names">
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+        <form action="./" method="get">
+            <div class="searchbar">
+                <input type="text" class="searchbar__input" name="q" placeholder="Search names">
+                <button type="submit" class="searchbar__button">
+                    <i class="material-icons">search</i>
+                </button>
+            </div>
+        </form>
 
         <ul id="myUL">
             <label class="container">Zonnig
@@ -78,7 +86,7 @@
                 <input type="range" min="1" max="100" value="50">
 
             </div>
-
+            <button class="button buttonzoeken">Zoeken</button>
 
             Filter
         </ul>
@@ -87,7 +95,7 @@
         <div class="grid-container">
             <div class="grid-item">
                 <div class="card" style="width: 100%">
-                    <img src="assets/img/img_2.png" alt="Avatar" style="width:100%">
+                    <img src="assets/img/img_2.png" alt="Avatar" style="width:100%" width="280" height="200">
                     <div class="card-container">
                         <h4><b>John Doe</b></h4>
                         <p article class="werk"><img src="assets/img/img_6.png" width="15px" height="15px">Architect &
@@ -102,7 +110,7 @@
             </div>
             <div class="grid-item">
                 <div class="card" style="width: 100%">
-                    <img src="assets/img/img_3.png" alt="Avatar" style="width:100%">
+                    <img src="assets/img/img_3.png" alt="Avatar" style="width:100%" width="280" height="200">
                     <div class="card-container">
                         <h4><b>John Doe</b></h4>
                         <p article class="werk"><img src="assets/img/img_6.png" width="15px" height="15px">Architect &
@@ -117,7 +125,7 @@
             </div>
             <div class="grid-item">
                 <div class="card" style="width: 100%">
-                    <img src="assets/img/img_1.png" alt="Avatar" style="width:100%">
+                    <img src="assets/img/img_1.png" alt="Avatar" style="width:100%" width="280" height="200">
                     <div class="card-container">
                         <h4><b>John Doe</b></h4>
                         <p article class="werk"><img src="assets/img/img_6.png" width="15px" height="15px">Architect &
