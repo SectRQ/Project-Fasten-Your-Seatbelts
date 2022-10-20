@@ -149,7 +149,6 @@
     bottom: -37px;
     padding-left: 35px;
     margin-bottom: 12px;
-    cursor: pointer;
     font-size: 22px;
     -webkit-user-select: none;
     -moz-user-select: none;
@@ -336,8 +335,14 @@
 
 
 }
-bp{
+bp {
     font-size: 20px;
-
 }
-.sidebar{color: black}
+
+h3{
+   margin-bottom: 50px;
+    padding-left: 14.2cm;
+}
+button{
+    font-size: 20px;
+}
