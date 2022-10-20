@@ -2,22 +2,6 @@
     margin: 130px 200px 150px 80px;
 }
 
-
-/*
-tijdele navbar
- */
-.top-nav{
-    background-color: #5FA8D3;
-}
-.bottom-nav {
-    background-color: #5FA8D3;
-    display: flex;
-    justify-content:space-evenly;
-}
-
-.tabs{
-    margin: auto;
-}
 /*
 mail vakje invoer
  */
