@@ -36,10 +36,10 @@ heel het blokje van de login
     text-decoration: underline;
 }
 
-.logInBlock h3{
-    background-color: deepskyblue;
+/*.logInBlock h3{*/
+/*    background-color: deepskyblue;*/
 
-}
+/*}*/
 #chooseNewAccount{
     /*background-color: lawngreen;*/
     /*max-width: 330px;*/
@@ -50,7 +50,7 @@ heel het blokje van de login
     /*text-decoration: none;  !* .loginblock h4 voorkomen*!*/
 }
 .makeAccount{
-    background-color: lawngreen;
+    background-color: forestgreen;
     border: none;
     text-align: center;
     margin: auto;
@@ -58,6 +58,7 @@ heel het blokje van de login
     color: black;
     text-decoration: none;
     cursor: pointer;
+    max-width: 319px;
 
 }
 .makeAccount:hover {
@@ -66,11 +67,25 @@ heel het blokje van de login
 
 
 #logIn{
-    max-width: 330px;
-    text-align: center;
-    border-radius: 8px;
-    margin: auto;
+    /*max-width: 330px;*/
+    /*text-align: center;*/
+    /*border-radius: 8px;*/
+    /*margin: auto;*/
 }
+.aanmelden{
+    background-color: deepskyblue;
+    border: none;
+    border-radius: 8px;
+    width: 300px;
+    height: 50px;
+    margin-left: 50px;
+    text-align: center;
+}
+
+.aanmelden:hover {
+    background-color:grey;
+}
+
 .placeHolerPassword{
     box-sizing: border-box;
     border: 2px solid black;
@@ -91,4 +106,7 @@ naast elkaar krijgen naam en inlog.
 hr {
     color: black;
     margin: 20px;
+}
+.sideFunction h2 {
+    color: #0056A9;
 }
