@@ -2,38 +2,36 @@
     display: flex;
     flex-direction: row;
     padding: 0 30px 30px 3px;
-    display: flex;
     max-width: 1100px;
     margin: 32px auto;
-
-
-
 }
-
 .sidebar {
+    border: 2px solid dodgerblue;
     width: 30%;
     height: 30%;
     margin: 0 24px 0 0;
     background-color: lightblue;
     margin-left: -100px;
     margin-right: 100px;
-
+    box-shadow: 0 17px 45px 0 rgba(0,0,0,0.2);
 }
 
 .content {
     width: 75%;
-
 }
 
 .card {
 
+    border: 2px solid lightskyblue;
     box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
     transition: 0.3s;
     width: 40%;
 }
 
 .card-container {
+
     padding: 10px;
+
 
 }
 
@@ -44,7 +42,6 @@
 
 
 .btn-profile {
-
     display: flex;
     background: #0071c2;
     border-radius: 200px;
@@ -109,23 +106,6 @@
     margin: 30px;
     color: white;
 }
-
-.img_4.png {
-    margin-up: 1000px;
-}
-
-.img_6.png {
-    margin-up: 1000px;
-}
-
-
-.img_8.png {
-    margin-up: 1000px;
-}
-
-
-
-
 :focus {
     border: 1px solid #008ABF;
     transition: 0.35s ease;
@@ -145,19 +125,14 @@
 }
 
 
--ms-placeholder {
-    transition: opacity 0.45s ease;
-    opacity: 0;
-}
-
 
 
 .grid-container {
-    width: 820px;
+    margin-left: -50px;
+    width: 777px;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-gap: 12px;
-
 }
 /*.grid-item {*/
 /*    background-color: rgba(255, 255, 255, 0.8);*/
@@ -168,8 +143,10 @@
 /*}*/
 
 .container {
+    margin-inline: 10px;
     display: grid;
     position: relative;
+    bottom: -37px;
     padding-left: 35px;
     margin-bottom: 12px;
     cursor: pointer;
@@ -196,8 +173,8 @@
     position: absolute;
     top: 0;
     left: 0;
-    height: 22.5px;
-    width: 22.5px;
+    height: 25px;
+    width: 25px;
     background-color: #eee;
 }
 
@@ -232,7 +209,6 @@
     height: 10px;
     border: solid white;
     border-width: 0 3px 3px 0;
-    -webkit-transform: rotate(45deg);
     -ms-transform: rotate(45deg);
     transform: rotate(45deg);
 }
@@ -251,6 +227,8 @@
     list-style-type: none;
     padding: 0;
     margin: 0;
+
+
 }
 
 #myUL li a {
@@ -263,6 +241,9 @@
     color: black; /* Add a black text color */
     display: block; /* Make it into a block element to fill the whole list */
 }
+#myUL{
+    padding-block-end: 35px;
+}
 
 #myUL li a:hover:not(.header) {
     background-color: #eee; /* Add a hover effect to all links, except for headers */
@@ -270,6 +251,7 @@
 }
 
 .slider::-moz-range-thumb {
+    margin-bottom: 100px;
     display: flex;
     width: 25px;
     height: 25px;
@@ -284,8 +266,7 @@
 
 
 .searchbar {
-
-    margin-top: 0px;
+    margin-top: 0;
     width: 100%;
     max-width: 350px;
     display: inline-flex;
@@ -335,11 +316,10 @@
 
 
 .buttonzoeken {
-
     margin-right: 10px;
     margin-top: 25px;
     transition-duration: 0.4s;
-    margin-left: 90px;
+    margin-left: 87px;
     width: 125px;
     height: 50px;
     background-color: white;
@@ -350,3 +330,14 @@
     background-color: #008CBA;
     color: white;
 }
+.slidecontainer{
+
+   margin-top: 100px;
+
+
+}
+bp{
+    font-size: 20px;
+
+}
+.sidebar{color: black}
