@@ -1,0 +1,25 @@
+.sideFunction{
+    margin: 100px 0px 25px 150px
+}
+
+
+
+.top-nav{
+    background-color: #5FA8D3;
+}
+.bottom-nav {
+    background-color: #5FA8D3;
+    display: flex;
+    justify-content:space-evenly;
+}
+
+.tabs{
+    margin: auto;
+}
+.placeHolerMail {
+    box-sizing: border-box;
+    margin-left: 200px;
+    border: 2px solid black;
+    max-width: 200px;
+    margin-bottom: 30px;
+}
