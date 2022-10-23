@@ -5,9 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home</title>
     <link rel="stylesheet" href="assets/css/default.css">
-
-
     <link rel="stylesheet" href="assets/css/travelers.css">
+    <script src="assets/js/travelers.js"></script>
 
     <title>Reizigers</title>
 </head>
@@ -36,6 +35,7 @@
 <header class="hero-header">
     <main class="container text-center">
         <h3>Reizigers</h3>
+
     </main>
 </header>
 <main class="matching-container">
@@ -44,7 +44,7 @@
 
         <form action="./" method="get">
             <div class="searchbar">
-                <label for="zoeknamen" ></label>
+                <label for="zoeknamen"></label>
                 <input type="text" id="zoeknamen" class="searchbar__input" name="zoeknamen" placeholder="name">
                 <button type="submit" class="searchbar__button">
                     <i class="material-icons">search</i>
@@ -53,41 +53,42 @@
         </form>
 
         <ul id="myUL">
-            <label class="container">Zonnig
+            <h5>Interesses</h5>
+            <label class="container1"><h6>Zonnig</h6>
                 <input type="checkbox" checked="checked">
                 <span class="checkmark"></span>
             </label>
 
-            <label class="container">Cultureke activiteiten
+            <label class="container1"><h6>Cultureke activiteiten</h6>
                 <input type="checkbox">
                 <span class="checkmark"></span>
             </label>
 
-            <label class="container">Winter
+            <label class="container1"><h6>Winter</h6>
                 <input type="checkbox">
                 <span class="checkmark"></span>
             </label>
 
-            <label class="container">Strand
+            <label class="container1"><h6>Strand</h6>
                 <input type="checkbox">
                 <span class="checkmark"></span>
             </label>
 
-            <label class="container">Natuur
+            <label class="container1"><h6>Natuur</h6>
                 <input type="checkbox">
                 <span class="checkmark"></span>
             </label>
 
-            <label class="container">Sport
+            <label class="container1"><h6>Sport</h6>
                 <input type="checkbox">
                 <span class="checkmark"></span>
             </label>
 
             <div class="slidecontainer">
-                <li><h4 >budget</h4></li>
-                <bp >minimum</bp>
+                <li><h4></h4></li>
+                <h4>minimum budget</h4>
                 <input type="range" min="1" max="100" value="50">
-                <bp>maximum</bp>
+                <h4>maximum budget</h4>
                 <input type="range" min="1" max="100" value="50">
             </div>
 
@@ -100,7 +101,7 @@
         <div class="grid-container">
             <div class="grid-item">
                 <div class="card" style="width: 100%">
-                    <img src="assets/img/img_2.png" alt="Avatar" style="width:100%" width="480" height="200">
+                    <img src="assets/img/img_2.png" alt="Avatar" style="width:100%" width="480" height="200" id="img_2">
                     <div class="card-container">
                         <h4><b>John Doe</b></h4>
                         <p class="werk"><img src="assets/img/img_6.png" width="15px" height="15px" alt="werk">Architect
@@ -185,7 +186,7 @@
             </div>
             <div class="grid-item">
                 <div class="card" style="width: 100%">
-                    <img src="assets/img/img_10.png" alt="Avatar" style="width:100%" width="1125" height="200">
+                    <img src="assets/img/img_10.png" alt="Avatar" style="width:100%" width="1125" height="200"id="a">
                     <div class="card-container">
                         <h4><b>John Doe</b></h4>
                         <p article class="werk"><img src="assets/img/img_6.png" width="15px" height="15px" alt="werk">Architect
