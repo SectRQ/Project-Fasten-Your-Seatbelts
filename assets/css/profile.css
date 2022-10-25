@@ -27,7 +27,6 @@ section {
     width: 420px;
     height: 400px;
     padding: 15px;
-
 }
 .bio-text {
     text-align: center;
@@ -53,7 +52,6 @@ input {                         /* css voor binnenkant van inputs */
     width: 271px;
     margin-top: 6px;
     margin-bottom: 16px;
-    border: 1px solid;
     border-radius: 4px;
 }
 .profile-image {                /* css voor profiel foto */
