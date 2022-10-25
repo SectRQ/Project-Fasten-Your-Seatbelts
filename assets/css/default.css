@@ -184,11 +184,17 @@ sub, sup {
     display: grid;
 }
 
+.pretty-title:before {
+    display: inline;
+    content: "";
+    border: 2px solid #FEBB02;
+    margin: 0 1rem 0 0;
+}
 .pretty-title {
     margin-bottom: 24px;
-    text-decoration: underline;
-    -webkit-text-decoration-color: #FEBB02;
-    text-decoration-color: #FEBB02;
+    /*text-decoration: underline;*/
+    /*-webkit-text-decoration-color: #FEBB02;*/
+    /*text-decoration-color: #FEBB02;*/
 }
 
 .navbar {
