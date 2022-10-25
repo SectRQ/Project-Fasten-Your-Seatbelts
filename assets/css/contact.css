@@ -5,12 +5,12 @@
 
 .question {
     border-radius: 8px;
-    border: 1px solid #E7E7E7;
     padding: 16px;
+    border: 1px solid #E7E7E7;
 }
 
 .contact-form {
-    background: #F2F2F2;
+    background: #E7E7E7;
     padding: 10px;
 }
 
@@ -18,11 +18,10 @@
     padding: 10px;
 }
 
-.btn-search {
+.btn-submit {
     background: #0071C2;
     color: #fff;
     padding: 12px;
-    float: right;
 }
 
 .contact {
