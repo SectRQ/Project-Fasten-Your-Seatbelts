@@ -284,7 +284,7 @@ sub, sup {
     font-size: 16px;
 }
 
-footer {
+.footer {
     background-color: #0092F2;
     padding: 10px;
     text-align: center;
