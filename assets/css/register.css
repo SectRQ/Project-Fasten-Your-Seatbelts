@@ -84,6 +84,7 @@ heel het blokje van de login
 
 .aanmelden:hover {
     background-color:grey;
+    cursor: pointer;
 }
 
 .placeHolerPassword{
