@@ -27,6 +27,11 @@
 .contact {
     display: flex;
 }
+.vragen {
+    background: #0071C2;
+    color: #fff;
+    padding: 12px;
+}
 
 .contact-container {
     flex-basis: 50%;
