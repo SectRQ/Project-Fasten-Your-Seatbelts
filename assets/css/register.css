@@ -6,12 +6,23 @@
 mail vakje invoer
  */
 .placeHolerMail {
-    margin-right: 10px;
+    /*margin-right: 10px;*/
     border: 2px solid black;
     max-width: 380px;
     margin-bottom: 30px;
     text-align: left;
-    height: 38px;
+    height: 40px;
+    font-size: medium;
+    text-align: left;
+}
+.placeHolerPassword{
+    box-sizing: border-box;
+    border: 2px solid black;
+    max-width: 380px;
+    margin-bottom: 30px;
+    padding: 2px;
+    text-align: left;
+    height: 40px;
     font-size: medium;
 }
 /*
@@ -87,16 +98,7 @@ heel het blokje van de login
     cursor: pointer;
 }
 
-.placeHolerPassword{
-    box-sizing: border-box;
-    border: 2px solid black;
-    max-width: 380px;
-    margin-bottom: 30px;
-    padding: 2px;
-    text-align: left;
-    height: 40px;
-    font-size: medium;
-}
+
 /*
 naast elkaar krijgen naam en inlog.
  */
