@@ -76,7 +76,6 @@ li {
     list-style-type: none;
 }
 
-
 p {
     -ms-word-break: break-all;
     word-break: break-all;
@@ -192,9 +191,6 @@ sub, sup {
 }
 .pretty-title {
     margin-bottom: 24px;
-    /*text-decoration: underline;*/
-    /*-webkit-text-decoration-color: #FEBB02;*/
-    /*text-decoration-color: #FEBB02;*/
 }
 
 .navbar {

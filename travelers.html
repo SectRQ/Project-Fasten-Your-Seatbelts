@@ -1,266 +1,224 @@
-<!DOCTYPE html>
-<html lang="en" xmlns="http://www.w3.org/1999/html">
+<!doctype html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home</title>
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link rel="stylesheet" href="assets/css/default.css">
     <link rel="stylesheet" href="assets/css/travelers.css">
-    <script src="assets/js/travelers.js"></script>
-
     <title>Reizigers</title>
 </head>
 <body>
-<header class="navbar">
-    <main>
-        <nav class="top-nav">
-            <section>
-                <h4 class="logo">Corwithme</h4>
-            </section>
-            <section>
-                <button class="btn btn-auth">Registreer</button>
-                <button class="btn btn-auth">Log in</button>
-            </section>
-        </nav>
-        <nav class="bottom-nav">
-            <ul class="tabs">
-                <li class="tab"><a href="index.html">Home</a></li>
-                <li class="tab"><a class="tab-link selected" href="travelers.html">Reizigers</a></li>
-                <li class="tab"><a href="about_us.html">Over ons</a></li>
-                <li class="tab"><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
-    </main>
-</header>
-<header class="hero-header">
-    <main class="container text-center">w
-        <h3>Reizigers</h3>
-    </main>
-</header>
-<main class="matching-container">
+<nav class="navbar">
+    <article class="top-navbar">
+        <header class="logo">
+            <h4>Corwithme</h4>
+        </header>
+        <article>
+            <a href="Register.html" ><button class="btn btn-auth">Registreer</button></a>
+            <button class="btn btn-auth">Log in</button>
+        </article>
+    </article>
+    <article class="bottom-navbar container">
+        <ul class="navbar-links">
+            <li class="navbar-link"><a class="link" href="index.html">Home</a></li>
+            <li class="navbar-link"><a class="link selected" href="travelers.html">Reizigers</a></li>
+            <li class="navbar-link"><a class="link" href="about_us.html">Over ons</a></li>
+            <li class="navbar-link"><a class="link" href="contact.html">Contact</a></li>
+        </ul>
+    </article>
+</nav>
+<main class="s-container">
     <aside class="sidebar">
-        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-
-        <form action="./" method="get">
-            <div class="searchbar">
-                <label for="zoeknamen"></label>
-                <input type="text" id="zoeknamen" class="searchbar__input" name="zoeknamen" placeholder="name">
-                <button type="submit" class="searchbar__button">
-                    <i class="material-icons">search</i>
-                </button>
-            </div>
-        </form>
-
-        <ul id="myUL">
-            <h5>Interesses</h5>
-            <label class="container1"><h6>Zonnig</h6>
+        <form action="/">
+            <article class="search">
+                <article>
+                    <label for="name"></label>
+                    <input type="text" name="name" id="name">
+                </article>
+                <button class="btn btn-search">Zoeken</button>
+            </article>
+            <h6>Interesses</h6>
+            <label class="option">Zomer
+                <input type="checkbox" checked="checked">
+                <span class="checkmark"></span>
+            </label>
+            <label class="option">Winter
+                <input type="checkbox" checked="checked">
+                <span class="checkmark"></span>
+            </label>
+            <label class="option">Cultureel
+                <input type="checkbox" checked="checked">
+                <span class="checkmark"></span>
+            </label>
+            <label class="option">Zon
                 <input type="checkbox" checked="checked">
                 <span class="checkmark"></span>
             </label>
 
-            <label class="container1"><h6>Cultureke activiteiten</h6>
-                <input type="checkbox">
-                <span class="checkmark"></span>
-            </label>
-
-            <label class="container1"><h6>Winter</h6>
-                <input type="checkbox">
-                <span class="checkmark"></span>
-            </label>
-
-            <label class="container1"><h6>Strand</h6>
-                <input type="checkbox">
-                <span class="checkmark"></span>
-            </label>
-
-            <label class="container1"><h6>Natuur</h6>
-                <input type="checkbox">
-                <span class="checkmark"></span>
-            </label>
-
-            <label class="container1"><h6>Sport</h6>
-                <input type="checkbox">
-                <span class="checkmark"></span>
-            </label>
-
-            <div class="slidecontainer">
-                <li><h4></h4></li>
-                <h4>minimum budget</h4>
-                <input type="range" min="1" max="100" value="50">
-                <h4>maximum budget</h4>
-                <input type="range" min="1" max="100" value="50">
+            <div class="slidecontainer" id="myRange">
+                <input type="range" min="0" max="7000" value="50" class="slide">
+                <p>rond dit budget (euros): <span id="demo"></span></p>
             </div>
-
-            <button class="button buttonzoeken">Zoeken</button>
-
-
-        </ul>
+            <button type="submit" class="btn btn-submit">Zoeken</button>
+        </form>
     </aside>
     <section class="content">
-        <div class="grid-container">
-            <div class="grid-item">
-                <div class="card" style="width: 100%">
-                    <img src="assets/img/img_2.png" alt="Avatar" style="width:100%" width="480" height="200" id="img_2">
-                    <div class="card-container">
-                        <h4><b>John Doe</b></h4>
-                        <p class="werk"><img src="assets/img/img_6.png" width="15px" height="15px" alt="werk">Architect
-                            &
-                            Engineer</p>
-                        <p class="locatie"><img src="assets/img/img_4.png" width="15px" height="15px" alt="locatie">Noord-Holland
-                        </p>
-                        <p class="leeftijd"><img src="assets/img/img_7.png" width="15px" height="15px" alt="leeftijd">55
-                            jaar
-                        </p>
-                        <button class="btn btn-profile">Profiel Inzien</button>
-                    </div>
+        <article class="grid-container">
+            <div class="card">
+                <img src="assets/img/img_2.png" alt="Profiel" style="width:100%" width="480" height="200">
+                <div class="card-container">
+                    <h4><b>Peter Graaf</b></h4>
+                    <p class="werk"><img src="assets/img/img_6.png" width="15px" height="15px" alt="werk">Architect
+                        &
+                        Engineer</p>
+                    <p class="locatie"><img src="assets/img/img_4.png" width="15px" height="15px" alt="locatie">Noord-Holland
+                    </p>
+                    <p class="leeftijd"><img src="assets/img/img_7.png" width="15px" height="15px" alt="leeftijd">55
+                        jaar
+                    </p>
+                    <a href="profiel_match.html"><button  class="btn btn-profile">Profiel Inzien</button></a>
                 </div>
             </div>
-            <div class="grid-item">
-                <div class="card" style="width: 100%">
-                    <img src="assets/img/img_3.png" alt="Avatar" style="width:100%" width="480" height="200">
-                    <div class="card-container">
-                        <h4><b>John Doe</b></h4>
-                        <p article class="werk"><img src="assets/img/img_6.png" width="15px" height="15px" alt="werk">Architect
-                            &
-                            Engineer</p>
-                        <p class="locatie"><img src="assets/img/img_4.png" width="15px" height="15px" alt="locatie">Zuid-Holland
-                        </p>
-                        <p class="leeftijd"><img src="assets/img/img_7.png" width="15px" height="15px" alt="leeftijd">45
-                            jaar
-                        </p>
-                        <button class="btn btn-profile">Profiel Inzien</button>
-                    </div>
+            <div class="card">
+
+                <img src="assets/img/img_11.png" alt="Profiel" style="width:100%" width="480" height="200">
+                <div class="card-container">
+                    <h4><b>Jan van Hendrik</b></h4>
+                    <p class="werk"><img src="assets/img/img_6.png" width="15px" height="15px" alt="werk">Architect
+                        &
+                        Engineer</p>
+                    <p class="locatie"><img src="assets/img/img_4.png" width="15px" height="15px" alt="locatie">Noord-Holland
+                    </p>
+                    <p class="leeftijd"><img src="assets/img/img_7.png" width="15px" height="15px" alt="leeftijd">55
+                        jaar
+                    </p>
+                    <button class="btn btn-profile">Profiel Inzien</button>
                 </div>
             </div>
-            <div class="grid-item">
-                <div class="card" style="width: 100%">
-                    <img src="assets/img/img_1.png" alt="Avatar" style="width:100%" width="480" height="200">
-                    <div class="card-container">
-                        <h4><b>John Doe</b></h4>
-                        <p article class="werk"><img src="assets/img/img_6.png" width="15px" height="15px" alt="werk">Architect
-                            &
-                            Engineer</p>
-                        <p class="locatie"><img src="assets/img/img_4.png" width="15px" height="15px" alt="locatie">Noord-Holland
-                        </p>
-                        <p class="leeftijd"><img src="assets/img/img_7.png" width="15px" height="15px" alt="leeftijd">65
-                            jaar
-                        </p>
-                        <button class="btn btn-profile">Profiel Inzien</button>
-                    </div>
+            <div class="card">
+                <img src="assets/img/img_12.png" alt="Profiel" style="width:100%" width="480" height="200">
+                <div class="card-container">
+                    <h4><b>Nick Jong</b></h4>
+                    <p class="werk"><img src="assets/img/img_6.png" width="15px" height="15px" alt="werk">Architect
+                        &
+                        Engineer</p>
+                    <p class="locatie"><img src="assets/img/img_4.png" width="15px" height="15px" alt="locatie">Noord-Holland
+                    </p>
+                    <p class="leeftijd"><img src="assets/img/img_7.png" width="15px" height="15px" alt="leeftijd">55
+                        jaar
+                    </p>
+
+                    <a href="http://localhost:63342/corwithme/profile.html?_ijt=5dvkdh71msuvvgtorgf140uddi"><button class="btn btn-profile">Profiel Inzien</button></a>
                 </div>
             </div>
-            <div class="grid-item">
-                <div class="card" style="width: 100%">
-                    <img src="assets/img/img_8.png" alt="Avatar" style="width:100%" width="600" height="200">
-                    <div class="card-container">
-                        <h4><b>John Doe</b></h4>
-                        <p class="werk"><img src="assets/img/img_6.png" width="15px" height="15px" alt="werk">Architect
-                            &
-                            Engineer</p>
-                        <p class="locatie"><img src="assets/img/img_4.png" width="15px" height="15px" alt="locatie">Zuid-Holland
-                        </p>
-                        <p class="leeftijd"><img src="assets/img/img_7.png" width="15px" height="15px" alt="leeftijd">45
-                            jaar
-                        </p>
-                        <button class="btn btn-profile">Profiel Inzien</button>
-                    </div>
+            <div class="card">
+                <img src="assets/img/img_13.png" alt="Profiel" style="width:100%" width="480" height="200">
+                <div class="card-container">
+                    <h4><b>Elizabeth van Trouw</b></h4>
+                    <p class="werk"><img src="assets/img/img_6.png" width="15px" height="15px" alt="werk">Architect
+                        &
+                        Engineer</p>
+                    <p class="locatie"><img src="assets/img/img_4.png" width="15px" height="15px" alt="locatie">Noord-Holland
+                    </p>
+                    <p class="leeftijd"><img src="assets/img/img_7.png" width="15px" height="15px" alt="leeftijd">55
+                        jaar
+                    </p>
+                    <button class="btn btn-profile">Profiel Inzien</button>
                 </div>
             </div>
-            <div class="grid-item">
-                <div class="card" style="width: 100%">
-                    <img src="assets/img/img_9.png" alt="Avatar" style="width:100%" width="1125" height="200">
-                    <div class="card-container">
-                        <h4><b>John Doe</b></h4>
-                        <p class="werk"><img src="assets/img/img_6.png" width="15px" height="15px" alt="werk">Architect
-                            &
-                            Engineer</p>
-                        <p class="locatie"><img src="assets/img/img_4.png" width="15px" height="15px" alt="locatie">Zuid-Holland
-                        </p>
-                        <p class="leeftijd"><img src="assets/img/img_7.png" width="15px" height="15px" alt="leeftijd">45
-                            jaar
-                        </p>
-                        <button class="btn btn-profile">Profiel Inzien</button>
-                    </div>
+            <div class="card">
+                <img src="assets/img/img_14.png" alt="Profiel" style="width:100%"width="480" height="200">
+                <div class="card-container">
+                    <h4><b>Johny van der Weert</b></h4>
+                    <p class="werk"><img src="assets/img/img_6.png" width="15px" height="15px" alt="werk">Architect
+                        &
+                        Engineer</p>
+                    <p class="locatie"><img src="assets/img/img_4.png" width="15px" height="15px" alt="locatie">Noord-Holland
+                    </p>
+                    <p class="leeftijd"><img src="assets/img/img_7.png" width="15px" height="15px" alt="leeftijd">55
+                        jaar
+                    </p>
+                    <button class="btn btn-profile">Profiel Inzien</button>
                 </div>
             </div>
-            <div class="grid-item">
-                <div class="card" style="width: 100%">
-                    <img src="assets/img/img_10.png" alt="Avatar" style="width:100%" width="1125" height="200"id="a">
-                    <div class="card-container">
-                        <h4><b>John Doe</b></h4>
-                        <p article class="werk"><img src="assets/img/img_6.png" width="15px" height="15px" alt="werk">Architect
-                            &
-                            Engineer</p>
-                        <p article class="locatie"><img src="assets/img/img_4.png" width="15px" height="15px"
-                                                        alt="locatie">Zuid-Holland
-                        </p>
-                        <p article class="leeftijd"><img src="assets/img/img_7.png" width="15px" height="15px"
-                                                         alt="leeftijd">45 jaar
-                        </p>
-                        <button class="btn btn-profile">Profiel Inzien</button>
-                    </div>
+            <div class="card">
+                <img src="assets/img/img_15.png" alt="Profiel" style="width:100%"width="480" height="200">
+                <div class="card-container">
+                    <h4><b>Pieter mietha</b></h4>
+                    <p class="werk"><img src="assets/img/img_6.png" width="15px" height="15px" alt="werk">Architect
+                        &
+                        Engineer</p>
+                    <p class="locatie"><img src="assets/img/img_4.png" width="15px" height="15px" alt="locatie">Noord-Holland
+                    </p>
+                    <p class="leeftijd"><img src="assets/img/img_7.png" width="15px" height="15px" alt="leeftijd">55
+                        jaar
+                    </p>
+                    <button class="btn btn-profile">Profiel Inzien</button>
                 </div>
             </div>
-            <div class="grid-item">
-                <div class="card" style="width: 100%">
-                    <img src="assets/img/img_11.png" alt="Avatar" style="width:100%" width="600" height="200">
-                    <div class="card-container">
-                        <h4><b>John Doe</b></h4>
-                        <p article class="werk"><img src="assets/img/img_6.png" width="15px" height="15px" alt="werk">Architect
-                            &
-                            Engineer</p>
-                        <p article class="locatie"><img src="assets/img/img_4.png" width="15px" height="15px"
-                                                        alt="locatie">Zuid-Holland
-                        </p>
-                        <p article class="leeftijd"><img src="assets/img/img_7.png" width="15px" height="15px"
-                                                         alt="leeftijd">45 jaar
-                        </p>
-                        <button class="btn btn-profile">Profiel Inzien</button>
-                    </div>
+            <div class="card">
+                <img src="assets/img/img_8.png" alt="Profiel" style="width:100%"width="480" height="200">
+                <div class="card-container">
+                    <h4><b>Esmeralda Schiethout</b></h4>
+                    <p class="werk"><img src="assets/img/img_6.png" width="15px" height="15px" alt="werk">Architect
+                        &
+                        Engineer</p>
+                    <p class="locatie"><img src="assets/img/img_4.png" width="15px" height="15px" alt="locatie">Noord-Holland
+                    </p>
+                    <p class="leeftijd"><img src="assets/img/img_7.png" width="15px" height="15px" alt="leeftijd">55
+                        jaar
+                    </p>
+                    <button class="btn btn-profile">Profiel Inzien</button>
                 </div>
             </div>
-            <div class="grid-item">
-                <div class="card" style="width: 100%">
-                    <img src="assets/img/img_12.png" alt="Avatar" style="width:100%" width="600" height="200">
-                    <div class="card-container">
-                        <h4><b>John Doe</b></h4>
-                        <p article class="werk"><img src="assets/img/img_6.png" width="15px" height="15px" alt="werk">Architect
-                            &
-                            Engineer</p>
-                        <p article class="locatie"><img src="assets/img/img_4.png" width="15px" height="15px"
-                                                        alt="locatie">Zuid-Holland
-                        </p>
-                        <p article class="leeftijd"><img src="assets/img/img_7.png" width="15px" height="15px"
-                                                         alt="leeftijd">45 jaar
-                        </p>
-                        <button class="btn btn-profile">Profiel Inzien</button>
-                    </div>
+            <div class="card">
+                <img src="assets/img/img_9.png" alt="Profiel" style="width:100%"width="480" height="200">
+                <div class="card-container">
+                    <h4><b>John Doe</b></h4>
+                    <p class="werk"><img src="assets/img/img_6.png" width="15px" height="15px" alt="werk">Architect
+                        &
+                        Engineer</p>
+                    <p class="locatie"><img src="assets/img/img_4.png" width="15px" height="15px" alt="locatie">Noord-Holland
+                    </p>
+                    <p class="leeftijd"><img src="assets/img/img_7.png" width="15px" height="15px" alt="leeftijd">55
+                        jaar
+                    </p>
+                    <button class="btn btn-profile">Profiel Inzien</button>
                 </div>
             </div>
-            <div class="grid-item">
-                <div class="card" style="width: 100%">
-                    <img src="assets/img/img_13.png" alt="Avatar" style="width:100%" width="600" height="200">
-                    <div class="card-container">
-                        <h4><b>John Doe</b></h4>
-                        <p article class="werk"><img src="assets/img/img_6.png" width="15px" height="15px" alt="werk">Architect
-                            &
-                            Engineer</p>
-                        <p article class="locatie"><img src="assets/img/img_4.png" width="15px" height="15px"
-                                                        alt="locatie">Zuid-Holland
-                        </p>
-                        <p article class="leeftijd"><img src="assets/img/img_7.png" width="15px" height="15px"
-                                                         alt="leeftijd">45 jaar
-                        </p>
-                        <button class="btn btn-profile">Profiel Inzien</button>
-                    </div>
+            <div class="card">
+                <img src="assets/img/img_10.png" alt="Profiel" style="width:100%"width="480" height="200">
+                <div class="card-container">
+                    <h4><b>John Doe</b></h4>
+                    <p class="werk"><img src="assets/img/img_6.png" width="15px" height="15px" alt="werk">Architect
+                        &
+                        Engineer</p>
+                    <p class="locatie"><img src="assets/img/img_4.png" width="15px" height="15px" alt="locatie">Noord-Holland
+                    </p>
+                    <p class="leeftijd"><img src="assets/img/img_7.png" width="15px" height="15px" alt="leeftijd">55
+                        jaar
+                    </p>
+                    <button class="btn btn-profile">Profiel Inzien</button>
                 </div>
             </div>
-        </div>
+        </article>
     </section>
 </main>
-<footer>
-    <p>Aangedreven door corwithme</p>
-</footer>
+<script>
+                    var slidecontainer = document.getElementById("myRange");
+                    var output = document.getElementById("demo");
+
+                    output.innerHTML = slidecontainer.value;
+
+                    slidecontainer.oninput = function (e) {
+                        console.log(e.target.value);
+                    output.innerHTML = e.target.value;
+                   }
+               </script>
+</body>
+</html>
 
 </body>
 </html>
