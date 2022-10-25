@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profiel</title>
-    <link rel="stylesheet" href="assets/css/profile.css">
     <link rel="stylesheet" href="assets/css/default.css">
+    <link rel="stylesheet" href="assets/css/profile.css">
 </head>
 
 <body>
@@ -15,7 +15,7 @@
             <h4>Corwithme</h4>
         </header>
         <article>
-            <button class="btn btn-auth">Registreer</button>
+            <a class="link logInPage" href="Register.html"><button class="btn btn-auth">Registreer</button></a>
             <button class="btn btn-auth">Log in</button>
         </article>
     </article>
@@ -25,15 +25,16 @@
             <li class="navbar-link"><a class="link" href="travelers.html">Reizigers</a></li>
             <li class="navbar-link"><a class="link" href="about_us.html">Over ons</a></li>
             <li class="navbar-link"><a class="link" href="contact.html">Contact</a></li>
+            <li class="navbar-link"><a class="link" href="profile.html">Profiel</a></li>
         </ul>
     </article>
 </nav>
-    <main>
+    <main class="m-container profile">
         <!-- linker section -->
         <section>
             <article class="profile-cage">
                 <img src="assets/img/profile-pic.png" alt="profiel foto" class="profile-image" >
-                <h4 class="centered">Tom Janssen, 59</h4>    <!-- naam/age gebruiker -->
+                <h4 class="text-center">Tom Janssen, 59</h4>    <!-- naam/age gebruiker -->
                 <img src="assets/img/locatie-icon.png" alt="locatie icoon" class="small-icon">
                 <img src="assets/img/e-mail_icon.png" alt="e-mail icoon" class="small-icon">
                 <div class="info">
@@ -45,7 +46,7 @@
             <!-- biografie article met edit icoon -->
             <article class="bio">
                 <img src="assets/img/edit-icon.png" alt="edit icoon" class="edit-icon">
-                <p class="centered">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                <p class="bio-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
                     Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
                     Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
                     Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
@@ -73,7 +74,7 @@
             <!-- interesses informatie -->
             <div class="interesse-cage">
                 <img src="assets/img/edit-icon.png" alt="edit icoon" class="edit-icon2">
-                <h4 class="Interesses">Interesses</h4>
+                <h5 class="Interesses">Interesses</h5>
                 <hr>
                 <ul>
                     <li class="lijst">Zonnen</li>
