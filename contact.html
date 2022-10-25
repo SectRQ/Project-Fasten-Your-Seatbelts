@@ -1,74 +1,83 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!--koppeling stylesheet en naamgeving.-->
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact</title>
-  <link rel="stylesheet" href="assets/css/contact.css">
-  <link rel="stylesheet" href="assets/css/navbar.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/css/default.css">
+    <link rel="stylesheet" href="assets/css/contact.css">
+    <title>Contact</title>
 </head>
 <body>
-<!--standaard gegeven navigatie bar.-->
-<nav>
-  <ul class="topnav">
-    <li><a class="active" href="#">Home</a></li>
-    <li><a href="#">News</a></li>
-    <li><a href="#">Contact</a></li>
-    <li class="right"><a href="#">About</a></li>
-  </ul>
+<nav class="navbar">
+    <article class="top-navbar">
+        <header class="logo">
+            <h4>Corwithme</h4>
+        </header>
+        <article>
+            <button class="btn btn-auth">registreer</button>
+            <a class="link logInPage" href="Register.html"><button class="btn btn-auth">Log in </button></a>
+        </article>
+    </article>
+    <article class="bottom-navbar container">
+        <ul class="navbar-links">
+            <li class="navbar-link"><a class="link" href="index.html">Home</a></li>
+            <li class="navbar-link"><a class="link" href="travelers.html">Reizigers</a></li>
+            <li class="navbar-link"><a class="link" href="about_us.html">Over ons</a></li>
+            <li class="navbar-link"><a class="link" href="contact.html">Contact</a></li>
+            <li class="navbar-link"><a class="link" href="profile.html">Profiel</a></li>
+        </ul>
+    </article>
 </nav>
-<!--De FAQ aangegeven als article met knop erbij om verwarring te voorkomen.-->
-<article>
-<h1>FAQ</h1>
-<h2>Wat moet ik doen als ik niet kan inloggen?</h2>
-<p> Als u niet kunt inloggen, bestaat de mogelijkheid om via het knopje vergeten in te loggen uw wachtwoor te wijzigen. Zo niet kunt u Ons bereiken via het contactformulier, of eventueel ons bellen.</p>
-<hr noshade>
-<h2>Hoe kun je een reiziger berichten?</h2>
-<p>Als u naar uw profielfoto gaat kunt u zien dat er een chatfunctie is. Deze kunt u gebruiken. Zo niet kunt u Ons bereiken via het contactformulier, of eventueel ons bellen.</p>
-<hr noshade>
-<h2>Hoe pas ik mijn profiel aan?</h2>
-<p> U kunt via het knopje bewerken aanpassingen maken aan uw profielpagina. Deze vindt u rechtsboven in het scherm. Zo niet kunt u Ons bereiken via het contactformulier, of eventueel ons bellen. </p>
-<hr noshade>
-<h2>Ongepast gedrag?</h2>
-<p> U kunt simpelweg via de profiel van de ongepast gedrag vertonende reiziger deze rapporteren, dank kijken wij naar de situatie. Zo niet kunt u Ons bereiken via het contactformulier, of eventueel ons bellen.</p>
-<hr noshade>
-
-<input type="button" value="Meer informatie" />
-</article>
-<!--De contact sectie met formulier om gegevens in te vullen.-->
-<h1>Contact</h1>
-<section>
-<article class="container">
-    <label for="Vnaam">Voornaam</label>
-    <input type="text" id="Vnaam" name="Voornaam" placeholder="Naam">
-
-    <label for="E-mail">E-mail</label>
-    <input type="email" id="E-mail" name="E-mail" placeholder="Baskooistral@gmail.com">
-
-    <label for="Bericht">Bericht</label>
-    <textarea id="Bericht" name="Bericht" placeholder="Schrijf iets.." class="bericht-area"></textarea>
-
-    <input type="submit" value="Verzenden">
-
-  </article>
-  <div>
-    <label for="Anaam" class="dip-label">Achternaam</label>
-    <input type="text" id="Anaam" name="lastname" placeholder="Achternaam" class="dip">
-  </div>
-</section>
-<!-- Aan de rechter kant van de pagina verdere contactinformatie aangegeven in als inte.-->
-<div class="inte">
-  <p>Bedrijfsnaam: Corwithme</p>
-    <p>Adres: Ravelijn 12
-    2141 NH Vijfhuizen</p>
-  <p>
-    <p>Email: info@CWM.eu
-    Telefoon: 023 - 369 0000</p>
-<p>
-    <p>KvK-nummer: 66062284
-    Btw-nummer: NL856379827B0</p>
-</div>
+<main>
+    <section class="m-container">
+        <h2 class="pretty-title">FAQ</h2>
+        <article class="grid-container">
+            <article class="question">
+                <h5>Wat moet ik doen als ik niet kan inloggen?</h5>
+                <p>Als u niet kunt inloggen, bestaat de mogelijkheid om via het knopje vergeten in te loggen uw
+                    wachtwoor te
+                    wijzigen. Zo niet kunt u Ons bereiken via het contactformulier, of eventueel ons bellen.</p>
+            </article>
+            <article class="question">
+                <h5>Hoe kun je een reiziger berichten?</h5>
+                <p>Als u naar uw profielfoto gaat kunt u zien dat er een chatfunctie is. Deze kunt u gebruiken. Zo niet
+                    kunt u Ons
+                    bereiken via het contactformulier, of eventueel ons bellen.</p>
+            </article>
+            <article class="question">
+                <h5>Hoe pas ik mijn profiel aan?</h5>
+                <p> U kunt via het knopje bewerken aanpassingen maken aan uw profielpagina. Deze vindt u rechtsboven in
+                    het scherm.
+                    Zo niet kunt u Ons bereiken via het contactformulier, of eventueel ons bellen.</p>
+            </article>
+        </article>
+    </section>
+    <section class="m-container contact">
+        <article class="contact-container">
+            <form action="/" class="contact-form">
+                <h4>Contact</h4>
+                <label for="name">Naam</label>
+                <input type="text" id="name" name="name">
+                <label for="email">Naam</label>
+                <input type="text" id="email" name="email">
+                <label for="message">Bericht</label>
+                <textarea rows="4" cols="50" placeholder="Bericht" id="message" name="message"></textarea>
+                <button type="submit" class="btn btn-search">Verzenden</button>
+            </form>
+        </article>
+        <article>
+            <p>Adres: Ravelijn 12
+                2141 NH Vijfhuizen</p>
+            <p>Tel: 023 - 369 0000</p>
+            <p>Email: info@CWM.eu</p>
+            <p>KvK-nummer: 66062284</p>
+            <p> Btw-nummer: NL856379827B0</p>
+        </article>
+    </section>
+</main>
+<footer>
+    <p>Aangedreven door corwithme</p>
+</footer>
 
 
 </body>
