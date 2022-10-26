@@ -37,7 +37,11 @@
     margin-left: 5px;
 }
 
+.checkboxAlle{
+    margin-top: 20px;
+}
 .option {
+    padding-bottom: 5px;
     display: block;
     position: relative;
     padding-left: 35px;
@@ -121,7 +125,6 @@
 }
 
 .btn-submit {
-
     width: 100%;
     background: #0071C2;
     color: #fff;
@@ -158,7 +161,6 @@
 
 
 .btn-profile {
-
     display: flex;
     background: #0071c2;
     border-radius: 200px;
@@ -182,5 +184,5 @@
 }
 .btn-submit{
     margin-bottom: 1px;
-
+font-size: 18px;
 }
