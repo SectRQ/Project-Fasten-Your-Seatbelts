@@ -43,13 +43,15 @@
     <!--Het blokje van de logIn maken-->
     <section class="logInBlock">
         <section class="aanmeldenProcedure">
-            <h2>Log in</h2>
-            <input type="text" class="placeHolerMail" placeholder="Email of telefoonnummer">
-            <input type="password" class="placeHolerPassword" placeholder="Wachtwoord">
+            <form method="post" action="https://www.google.nl/">
+                <h2>Log in</h2>
+                <input type="email" class="placeHolerMail" placeholder="Email of telefoonnummer" required>
+                <input type="password" class="placeHolerPassword" placeholder="Wachtwoord" required>
 
-            <h3 id="logIn">
-                <button type="button" class="aanmelden">Aanmelden</button>
-            </h3>
+                <h3 id="logIn">
+                    <button type="submit" class="aanmelden">Aanmelden</button>
+                </h3>
+            </form>
         </section>
 
         <hr>

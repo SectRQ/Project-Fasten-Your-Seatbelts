@@ -128,9 +128,9 @@ input:required:after {
     content: " *";
 }
 
-input[type="email"]:invalid {
-    background: #f00;
-}
+/*input[type="email"]:invalid {*/
+/*    background: #f00;*/
+/*}*/
 
 .m-container {
     max-width: 1100px;
