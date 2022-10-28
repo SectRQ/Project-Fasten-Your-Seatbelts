@@ -34,7 +34,7 @@ mail vakje invoer
 heel het blokje van de login
  */
 .logInBlock {
-    padding: 25px 5px 50px 20px;
+    padding: 25px;
     background-color: #f2f2f2;
     margin: 80px 35px 120px 0;
     border-radius: 10px;
@@ -96,9 +96,8 @@ heel het blokje van de login
     background-color: #003580;
     border: none;
     border-radius: 8px;
-    width: 290px;
+    width: 275px;
     height: 40px;
-    margin-left: 50px;
     text-align: center;
     color: white;
 }
@@ -126,4 +125,8 @@ hr {
 
 .sideFunction h2 {
     color: #0056A9;
+}
+
+#logIn {
+    text-align: center;
 }
