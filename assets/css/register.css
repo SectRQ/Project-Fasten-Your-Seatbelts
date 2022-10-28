@@ -103,8 +103,6 @@ heel het blokje van de login
     /*text-decoration: none;  !* .loginblock h4 voorkomen*!*/
 }
 
-
-
 .makeAccount:hover {
     background-color: grey;
 }
@@ -124,7 +122,6 @@ heel het blokje van de login
     background-color: grey;
     cursor: pointer;
 }
-
 /*
 naast elkaar krijgen naam en inlog.
  */

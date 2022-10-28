@@ -1,12 +1,14 @@
+/*Foto's sorteren op het scherm*/
 .grid-container {
     grid-template-columns: auto auto auto;
     margin-bottom: 24px;
 }
-
+/* alles inclusief text fotos sorteren op het scherm.*/
 .gallery-over-ons {
     margin: 32px 0 32px 0;
 }
 
+/*Text style geven*/
 .textOverOns{
     text-align: center;
     margin-right: 250px;
