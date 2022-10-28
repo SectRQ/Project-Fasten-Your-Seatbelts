@@ -2,8 +2,7 @@
 <html lang="en" xmlns="http://www.w3.org/1999/html" xmlns="http://www.w3.org/1999/html">
 <head>
     <meta charset="UTF-8">
-    <title>Inlog Page</title>
-    <title>Regristreer</title>
+    <title>Register Page</title>
     <link rel="stylesheet" href="assets/css/default.css">
     <link rel="stylesheet" href="assets/css/logIn.css">
     <link rel="stylesheet" href="assets/css/register.css">
@@ -15,8 +14,12 @@
             <h4>Corwithme</h4>
         </header>
         <article>
-            <a href="register.html"><button class="btn btn-auth">Registreer</button></a>
-            <a href="login.html"><button class="btn btn-auth">Log in</button></a>
+            <a href="register.html">
+                <button class="btn btn-auth">Registreer</button>
+            </a>
+            <a href="login.html">
+                <button class="btn btn-auth">Log in</button>
+            </a>
         </article>
     </article>
     <article class="bottom-navbar container">
@@ -39,35 +42,32 @@
             geniet van een vakantie vol met gezelschap.
         </h5>
     </section>
-
-
+    <!-- Log in block. Alles wat in de aparte vkje staat. placeholders en buttons.-->
     <section class="logInBlock">
         <!--Alle invoerbare placeholders aanmaken-->
-        <form action="/">
-        <h2>Regristreer</h2>
-        <input type="text" class="placeHolerName" placeholder="Naam" required>
-        <div></div>
-        <input type="text" class="placeHolerLastname" placeholder="Achternaam" required>
-        <div></div>
-        <input type="email" class="placeHolerMail" placeholder="Email" required>
-        <div></div>
-        <input type="text" class="placeHolerNumber" placeholder="Telefoonnummer" required>
-        <div></div>
-        <input type="password" class="placeHolerPassword" placeholder="Wachtwoord" required>
-        <div></div>
-        <input type="password" class="placeHolerPasswordRepeat" placeholder="Wachtwoord herhalen" required>
-        <!--Nieuw account aanmaken button maken-->
-        <h4 id="chooseNewAccount">
-            <button type="submit" class="makeAccount">Nieuw account maken</button>
-        </h4>
+        <form method="post" action="https://www.google.nl/">
+            <h2>Regristreer</h2>
+            <input type="text" class="placeHolerName" placeholder="Naam" required>
+            <div></div>
+            <input type="text" class="placeHolerLastname" placeholder="Achternaam" required>
+            <div></div>
+            <input type="email" class="placeHolerMail" placeholder="Email" required>
+            <div></div>
+            <input type="text" class="placeHolerNumber" placeholder="Telefoonnummer" required>
+            <div></div>
+            <input type="password" class="placeHolerPassword" placeholder="Wachtwoord" required>
+            <div></div>
+            <input type="password" class="placeHolerPasswordRepeat" placeholder="Wachtwoord herhalen" required>
+            <!--Nieuw account aanmaken button maken-->
+            <h4 id="chooseNewAccount">
+                <button type="submit" class="makeAccount">Nieuw account maken</button>
+            </h4>
         </form>
     </section>
 </article>
 <footer class="footer">
     <p>Aangedreven door corwithme</p>
 </footer>
-
-
 <!--<script src="assets/js/logIn.js"></script>-->
 </body>
 </html>
