@@ -5,6 +5,8 @@
 /*
 mail vakje invoer
  */
+
+/*Place holder style gegeven*/
 .placeHolerMail {
     /*margin-right: 10px;*/
     border: 2px solid black;
@@ -64,6 +66,7 @@ heel het blokje van de login
     /*text-decoration: none;  !* .loginblock h4 voorkomen*!*/
 /*}*/
 
+/*Account aanmaken button stylen*/
 .makeAccount {
     background-color: #5FA8D3;
     border: none;
@@ -75,7 +78,6 @@ heel het blokje van de login
     cursor: pointer;
     max-width: 319px;
     border-radius: 4px;
-
 }
 
 .makeAccount:hover {
@@ -89,6 +91,7 @@ heel het blokje van de login
 /*    !*margin: auto;*!*/
 /*}*/
 
+/*Aanmelden button stylen*/
 .aanmelden {
     background-color: #003580;
     border: none;
@@ -108,11 +111,14 @@ heel het blokje van de login
 /*
 naast elkaar krijgen naam en inlog.
  */
+
+/*Alles inclsf log in en text sorteren op het scherm*/
 .inlogPage {
     display: flex;
     justify-content: space-evenly;
 }
 
+/*Lijn tussen aanmelden en eronder stylen*/
 hr {
     color: black;
     margin: 19px;

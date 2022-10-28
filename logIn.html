@@ -15,6 +15,7 @@
             <header class="logo">
                 <h4>Corwithme</h4>
             </header>
+            <!--login rn regristreer button (linken)-->
             <article>
                 <a href="register.html">
                     <button class="btn btn-auth">Regristreer</button>
@@ -36,6 +37,7 @@
 
 </main>
 <article class="inlogPage">
+    <!--De sidetext toevegen-->
     <section class="sideFunction">
         <h2>CorWithMe</h2>
         <h5>
@@ -44,26 +46,31 @@
         </h5>
     </section>
 
+    <!--Het blokje van de logIn maken-->
     <section class="logInBlock">
-        <h2>Log in</h2>
-        <input type="text" class="placeHolerMail" placeholder="Email of telefoonnummer">
-        <input type="password" class="placeHolerPassword" placeholder="Wachtwoord">
+        <section class="aanmeldenProcedure">
+            <h2>Log in</h2>
+            <input type="text" class="placeHolerMail" placeholder="Email of telefoonnummer">
+            <input type="password" class="placeHolerPassword" placeholder="Wachtwoord">
 
-        <h3 id="logIn">
-            <button type="button" class="aanmelden">Aanmelden</button>
-        </h3>
+            <h3 id="logIn">
+                <button type="button" class="aanmelden">Aanmelden</button>
+            </h3>
+        </section>
 
         <hr>
         <h4> Wachtwoord vergeten?</h4>
+        <!--Nieuw account button maken voor als je nog geen account hebt bij het inloggen-->
         <h4 id="chooseNewAccount">
             <button type="button" class="makeAccount">Nieuw account maken</button>
         </h4>
     </section>
+
 </article>
 <footer>
     <p>Aangedreven door corwithme</p>
 </footer>
 
-<script src="assets/js/Register.js"></script>
+<script src="assets/js/logIn.js"></script>
 </body>
 </html>

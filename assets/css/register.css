@@ -5,7 +5,7 @@
 /*
 mail vakje invoer
  */
-.placeHolerName {
+.placeHolerName{
     box-sizing: border-box;
     border: 2px solid black;
     border-radius: 4px;
@@ -41,7 +41,7 @@ mail vakje invoer
     font-size: medium;
 }
 
-.placeHolerLastname {
+.placeHolerLastname{
     border: 2px solid black;
     border-radius: 4px;
     max-width: 380px;
@@ -50,8 +50,7 @@ mail vakje invoer
     height: 40px;
     font-size: medium;
 }
-
-.placeHolerPasswordRepeat {
+.placeHolerPasswordRepeat{
     border: 2px solid black;
     border-radius: 4px;
     max-width: 380px;
@@ -60,8 +59,7 @@ mail vakje invoer
     height: 40px;
     font-size: medium;
 }
-
-.placeHolerNumber {
+.placeHolerNumber{
     border: 2px solid black;
     border-radius: 4px;
     max-width: 380px;
@@ -70,7 +68,6 @@ mail vakje invoer
     height: 40px;
     font-size: medium;
 }
-
 /*
 heel het blokje van de login
  */
@@ -125,7 +122,6 @@ heel het blokje van de login
     background-color: grey;
     cursor: pointer;
 }
-
 /*
 naast elkaar krijgen naam en inlog.
  */
