@@ -14,8 +14,12 @@
             <h4>Corwithme</h4>
         </header>
         <article>
-            <a href="register.html"><button class="btn btn-auth">Registreer</button></a>
-            <a href="login.html"><button class="btn btn-auth">Log in</button></a>
+            <a href="register.html">
+                <button class="btn btn-auth">Registreer</button>
+            </a>
+            <a href="login.html">
+                <button class="btn btn-auth">Log in</button>
+            </a>
         </article>
     </article>
     <article class="bottom-navbar container">
@@ -39,20 +43,18 @@
         </h5>
     </section>
 
-    <!--Het blokje van de logIn maken-->
+    <!--Het blokje van de logIn maken inslsf placeholdders en buttons-->
     <section class="logInBlock">
         <section class="aanmeldenProcedure">
             <form method="post" action="https://www.google.nl/">
                 <h2>Log in</h2>
                 <input type="email" class="placeHolerMail" placeholder="Email of telefoonnummer" required>
                 <input type="password" class="placeHolerPassword" placeholder="Wachtwoord" required>
-
-                <h3 id="logIn">
+                <article id="logIn">
                     <button type="submit" class="aanmelden">Aanmelden</button>
-                </h3>
+                </article>
             </form>
         </section>
-
         <hr>
         <h4> Wachtwoord vergeten?</h4>
         <!--Nieuw account button maken voor als je nog geen account hebt bij het inloggen-->
@@ -60,12 +62,10 @@
             <button type="button" class="makeAccount">Nieuw account maken</button>
         </h4>
     </section>
-
 </article>
 <footer class="footer">
     <p>Aangedreven door corwithme</p>
 </footer>
-
 <script src="assets/js/logIn.js"></script>
 </body>
 </html>

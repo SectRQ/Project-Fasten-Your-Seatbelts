@@ -5,7 +5,7 @@
 /*
 mail vakje invoer
  */
-.placeHolerName{
+.placeHolerName {
     box-sizing: border-box;
     border: 2px solid black;
     border-radius: 4px;
@@ -41,7 +41,7 @@ mail vakje invoer
     font-size: medium;
 }
 
-.placeHolerLastname{
+.placeHolerLastname {
     border: 2px solid black;
     border-radius: 4px;
     max-width: 380px;
@@ -50,7 +50,8 @@ mail vakje invoer
     height: 40px;
     font-size: medium;
 }
-.placeHolerPasswordRepeat{
+
+.placeHolerPasswordRepeat {
     border: 2px solid black;
     border-radius: 4px;
     max-width: 380px;
@@ -59,7 +60,8 @@ mail vakje invoer
     height: 40px;
     font-size: medium;
 }
-.placeHolerNumber{
+
+.placeHolerNumber {
     border: 2px solid black;
     border-radius: 4px;
     max-width: 380px;
@@ -68,11 +70,12 @@ mail vakje invoer
     height: 40px;
     font-size: medium;
 }
+
 /*
 heel het blokje van de login
  */
 .logInBlock {
-    padding: 25px 50px 50px 20px;
+    padding: 25px;
     background-color: #f2f2f2;
     margin: 80px 35px 120px 0;
     border-radius: 10px;
@@ -89,20 +92,6 @@ heel het blokje van de login
     text-decoration: underline;
 }
 
-/*.logInBlock h3{*/
-/*    background-color: deepskyblue;*/
-
-/*}*/
-#chooseNewAccount {
-    /*background-color: lawngreen;*/
-    /*max-width: 330px;*/
-    /*text-align: center;*/
-    /*margin: auto;*/
-    /*padding: 10px;*/
-    /*color: black;*/
-    /*text-decoration: none;  !* .loginblock h4 voorkomen*!*/
-}
-
 .makeAccount:hover {
     background-color: grey;
 }
@@ -113,7 +102,6 @@ heel het blokje van de login
     border-radius: 8px;
     width: 290px;
     height: 40px;
-    margin-left: 50px;
     text-align: center;
     color: white;
 }
@@ -122,6 +110,7 @@ heel het blokje van de login
     background-color: grey;
     cursor: pointer;
 }
+
 /*
 naast elkaar krijgen naam en inlog.
  */
@@ -130,6 +119,9 @@ naast elkaar krijgen naam en inlog.
     justify-content: space-evenly;
 }
 
+/*
+Lijn voegen.
+*/
 hr {
     color: black;
     margin: 19px;

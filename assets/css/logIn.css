@@ -2,10 +2,6 @@
     margin: 130px 200px 150px 80px;
 }
 
-/*
-mail vakje invoer
- */
-
 /*Place holder style gegeven*/
 .placeHolerMail {
     /*margin-right: 10px;*/
@@ -52,20 +48,6 @@ heel het blokje van de login
     text-decoration: underline;
 }
 
-/*.logInBlock h3{*/
-/*    background-color: deepskyblue;*/
-
-/*}*/
-/*#chooseNewAccount {*/
-    /*background-color: lawngreen;*/
-    /*max-width: 330px;*/
-    /*text-align: center;*/
-    /*margin: auto;*/
-    /*padding: 10px;*/
-    /*color: black;*/
-    /*text-decoration: none;  !* .loginblock h4 voorkomen*!*/
-/*}*/
-
 /*Account aanmaken button stylen*/
 .makeAccount {
     background-color: #5FA8D3;
@@ -84,13 +66,6 @@ heel het blokje van de login
     background-color: grey;
 }
 
-/*#logIn {*/
-/*    !*max-width: 330px;*!*/
-/*    !*text-align: center;*!*/
-/*    !*border-radius: 8px;*!*/
-/*    !*margin: auto;*!*/
-/*}*/
-
 /*Aanmelden button stylen*/
 .aanmelden {
     background-color: #003580;
@@ -106,10 +81,6 @@ heel het blokje van de login
     background-color: grey;
     cursor: pointer;
 }
-
-/*
-naast elkaar krijgen naam en inlog.
- */
 
 /*Alles inclsf log in en text sorteren op het scherm*/
 .inlogPage {
