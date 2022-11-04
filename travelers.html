@@ -1,13 +1,19 @@
 <!doctype html>
 <html lang="en">
 <head>
+    <title>Reizigers</title>
+
+    <!-- meta tags-->
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <!-- css tags-->
     <link rel="stylesheet" href="assets/css/default.css">
     <link rel="stylesheet" href="assets/css/travelers.css">
-    <title>Reizigers</title>
+
+
 </head>
 <body>
 <nav class="navbar">
@@ -46,20 +52,20 @@
                 <button class="btn btn-search">Zoeken</button>
             </article>
             <article class="checkboxAlle">
-                <h6>Interesses</h6>
-                <label class="option">Zon
+                <h5>Interesses</h5>
+                <label class="option">Strand
                     <input type="checkbox" checked="checked">
                     <span class="checkmark"></span>
                 </label>
-                <label class="option">Koud
+                <label class="option">Winter
                     <input type="checkbox" checked="checked">
                     <span class="checkmark"></span>
                 </label>
-                <label class="option">Cultureel
+                <label class="option">Cultuur
                     <input type="checkbox" checked="checked">
                     <span class="checkmark"></span>
                 </label>
-                <label class="option">Zomer
+                <label class="option">Bergen
                     <input type="checkbox" checked="checked">
                     <span class="checkmark"></span>
                 </label>
@@ -68,25 +74,67 @@
                     <span class="checkmark"></span>
                 </label>
             </article>
-            <div class="slidecontainer" id="myRange">
-                <input type="range" min="Willekeurig" max="7000" value="50" class="slide">
-                <p>rond dit budget (euros): <span id="demo"></span></p>
+
+            <h5 id="budget">Budget</h5>
+
+            <div class="inpbutton">
+                <h6 id="min"></h6>
+                <input type="text" placeholder="Min" class="inpbutton1"/>
+                <h6 id="Max"></h6>
+                <input type="text" placeholder="Min" class="inpbutton2"/>
             </div>
+
+
             <button type="submit" class="btn btn-submit">Zoeken</button>
         </form>
     </aside>
+
     <section class="content">
         <article class="grid-container">
             <div class="card">
-                <img src="assets/img/img_2.png" alt="Profiel" style="width:100%" width="480" height="200">
+                <div class="img">
+                    <img src="assets/img/img_24.png" alt="Profiel" id="img24">
+                </div>
                 <div class="card-container">
                     <h4><b>Dennis Moes</b></h4>
-                    <p class="werk"><img src="assets/img/img_6.png" width="15px" height="15px" alt="werk">HVA docent
+                    <p class="Activity"><img src="assets/img/img_22.png" width="15px" height="15px" alt="locatie">Last activity: 22s ago
                     </p>
                     <p class="locatie"><img src="assets/img/img_4.png" width="15px" height="15px" alt="locatie">Noord-Holland
                     </p>
                     <p class="leeftijd"><img src="assets/img/img_7.png" width="15px" height="15px" alt="leeftijd">58
                         jaar
+                    </p>
+                    <p class="Introduction">I want to do a work and travel year in Canada. And i decided to spend most
+                        of the time in BC. Im currently looking for a travlebuddy cause i like to share the joy that i
+                        find in the places i go to with others.
+
+                    </p>
+                    <a href="profiel_match.html">
+                        <div class="bi">
+                            <button class="btn btn-profile"><span>Profiel Inzien</span></button>
+                        <button class="btn btn-profile1">Profiel Inzien</button>
+                   </div>
+                    </a>
+
+                </div>
+            </div>
+            <div class="card">
+                <div class="img">
+                    <img src="assets/img/img_23.png" alt="Profiel" id="img14">
+                </div>
+                <div class="card-container">
+                    <h4><b>Dennis Moes</b></h4>
+                    <p class="Activity"><img src="assets/img/img_22.png" width="15px" height="15px" alt="locatie">Last activity: 22s ago
+                    </p>
+                    <p class="locatie"><img src="assets/img/img_4.png" width="15px" height="15px" alt="locatie">Noord-Holland
+                    </p>
+                    <p class="leeftijd"><img src="assets/img/img_7.png" width="15px" height="15px" alt="leeftijd">58
+                        jaar
+                    </p>
+                    <p class="Introduction">I want to do a work and travel year in Canada. And i decided to spend most
+                        of the time in BC. Im currently looking for a travlebuddy cause i like to share the joy that i
+                        find in the places i go to with others.
+
                     </p>
                     <a href="profiel_match.html">
                         <button class="btn btn-profile">Profiel Inzien</button>
@@ -94,122 +142,156 @@
                 </div>
             </div>
             <div class="card">
-                <img src="assets/img/img_11.png" alt="Profiel" style="width:100%" width="480" height="200">
-                <div class="card-container">
-                    <h4><b>Esme Celeste</b></h4>
-                    <p class="werk"><img src="assets/img/img_6.png" width="15px" height="15px" alt="werk">Software
-                        engineer</p>
-                    <p class="locatie"><img src="assets/img/img_4.png" width="15px" height="15px" alt="locatie">Noord-Holland
-                    </p>
-                    <p class="leeftijd"><img src="assets/img/img_7.png" width="15px" height="15px" alt="leeftijd">41
-                        jaar
-                    </p>
-                    <button class="btn btn-profile">Profiel Inzien</button>
+                <div class="img">
+                    <img src="assets/img/img_2.png" alt="Profiel" id="img2">
                 </div>
-            </div>
-            <div class="card">
-                <img src="assets/img/img_19.png" alt="Profiel" style="width:100%" width="480" height="200">
                 <div class="card-container">
-                    <h4><b>Anne de Jong</b></h4>
-                    <p class="werk"><img src="assets/img/img_6.png" width="15px" height="15px" alt="werk">Architect
-                        &
-                        Engineer</p>
+                    <h4><b>Dennis Moes</b></h4>
+                    <p class="Activity"><img src="assets/img/img_22.png" width="15px" height="15px" alt="locatie">Last activity: 22s ago
+                    </p>
                     <p class="locatie"><img src="assets/img/img_4.png" width="15px" height="15px" alt="locatie">Noord-Holland
                     </p>
-                    <p class="leeftijd"><img src="assets/img/img_7.png" width="15px" height="15px" alt="leeftijd">46
+                    <p class="leeftijd"><img src="assets/img/img_7.png" width="15px" height="15px" alt="leeftijd">58
                         jaar
                     </p>
+                    <p class="Introduction">I want to do a work and travel year in Canada. And i decided to spend most
+                        of the time in BC. Im currently looking for a travlebuddy cause i like to share the joy that i
+                        find in the places i go to with others.
 
-                    <a href="http://localhost:63342/corwithme/profile.html?_ijt=5dvkdh71msuvvgtorgf140uddi">
+                    </p>
+                    <a href="profiel_match.html">
                         <button class="btn btn-profile">Profiel Inzien</button>
                     </a>
                 </div>
             </div>
             <div class="card">
-                <img src="assets/img/img_13.png" alt="Profiel" style="width:100%" width="480" height="200">
+                <div class="img">
+                    <img src="assets/img/img_3.png" alt="Profiel">
+                </div>
                 <div class="card-container">
                     <h4><b>Hans van Trouw</b></h4>
-                    <p class="werk"><img src="assets/img/img_6.png" width="15px" height="15px" alt="werk">Distributie
-                        medewerker</p>
+                    <p class="Activity"><img src="assets/img/img_22.png" width="15px" height="15px" alt="locatie">Last activity: 22s ago
+                    </p>
                     <p class="locatie"><img src="assets/img/img_4.png" width="15px" height="15px" alt="locatie">Noord-Holland
                     </p>
                     <p class="leeftijd"><img src="assets/img/img_7.png" width="15px" height="15px" alt="leeftijd">65
                         jaar
                     </p>
-                    <button class="btn btn-profile">Profiel Inzien</button>
+                    <p class="Introduction">I want to do a work and travel year in Canada. And i decided to spend most
+                        of the time in BC. Im currently looking for a travlebuddy cause i like to share the joy that i
+                        find in the places i go to with others.
+
+
+                        <button class="btn btn-profile">Profiel Inzien</button>
                 </div>
             </div>
             <div class="card">
-                <img src="assets/img/img_20.png" alt="Profiel" style="width:100%" width="480" height="200">
+                <div class="img">
+                    <img src="assets/img/img_20.png" alt="Profiel" id="img20">
+                </div>
                 <div class="card-container">
                     <h4><b>Elizabeth Karachi</b></h4>
-                    <p class="werk"><img src="assets/img/img_6.png" width="15px" height="15px" alt="werk">HVA docent</p>
+                    <p class="Activity"><img src="assets/img/img_22.png" width="15px" height="15px" alt="locatie">Last activity: 22s ago
+                    </p>
                     <p class="locatie"><img src="assets/img/img_4.png" width="15px" height="15px" alt="locatie">Noord-Holland
                     </p>
                     <p class="leeftijd"><img src="assets/img/img_7.png" width="15px" height="15px" alt="leeftijd">42
                         jaar
                     </p>
-                    <button class="btn btn-profile">Profiel Inzien</button>
+                    <p class="Introduction">I want to do a work and travel year in Canada. And i decided to spend most
+                        of the time in BC. Im currently looking for a travlebuddy cause i like to share the joy that i
+                        find in the places i go to with others.
+
+
+                        <button class="btn btn-profile">Profiel Inzien</button>
                 </div>
             </div>
             <div class="card">
-                <img src="assets/img/img_15.png" alt="Profiel" style="width:100%" width="480" height="200">
+                <div class="img">
+                    <img src="assets/img/img_15.png" alt="Profiel" id="img15">
+                </div>
                 <div class="card-container">
                     <h4><b>Pieter mietha</b></h4>
-                    <p class="werk"><img src="assets/img/img_6.png" width="15px" height="15px" alt="werk">Cyber security
+                    <p class="Activity"><img src="assets/img/img_22.png" width="15px" height="15px" alt="locatie">Last activity: 22s ago
                     </p>
                     <p class="locatie"><img src="assets/img/img_4.png" width="15px" height="15px" alt="locatie">Noord-Holland
                     </p>
                     <p class="leeftijd"><img src="assets/img/img_7.png" width="15px" height="15px" alt="leeftijd">59
                         jaar
                     </p>
-                    <button class="btn btn-profile">Profiel Inzien</button>
+                    <p class="Introduction">I want to do a work and travel year in Canada. And i decided to spend most
+                        of the time in BC. Im currently looking for a travlebuddy cause i like to share the joy that i
+                        find in the places i go to with others.
+
+
+                        <button class="btn btn-profile">Profiel Inzien</button>
                 </div>
             </div>
             <div class="card">
-                <img src="assets/img/img_8.png" alt="Profiel" style="width:100%" width="480" height="200">
+                <div class="img">
+                    <img src="assets/img/img_8.png" alt="Profiel">
+                </div>
                 <div class="card-container">
                     <h4><b>Frank Schiethout</b></h4>
-                    <p class="werk"><img src="assets/img/img_6.png" width="15px" height="15px" alt="werk">Architect
-                        &
-                        Engineer</p>
                     <p class="locatie"><img src="assets/img/img_4.png" width="15px" height="15px" alt="locatie">Noord-Holland
                     </p>
                     <p class="leeftijd"><img src="assets/img/img_7.png" width="15px" height="15px" alt="leeftijd">69
                         jaar
                     </p>
-                    <button class="btn btn-profile">Profiel Inzien</button>
+                    <p class="Introduction">I want to do a work and travel year in Canada. And i decided to spend most
+                        of the time in BC. Im currently looking for a travlebuddy cause i like to share the joy that i
+                        find in the places i go to with others.
+
+
+                        <button class="btn btn-profile">Profiel Inzien</button>
                 </div>
             </div>
             <div class="card">
-                <img src="assets/img/img_9.png" alt="Profiel" style="width:100%" width="480" height="200">
+                <div class="img">
+                    <img src="assets/img/img_9.png" alt="Profiel">
+                </div>
                 <div class="card-container">
                     <h4><b>John Doe</b></h4>
-                    <p class="werk"><img src="assets/img/img_6.png" width="15px" height="15px" alt="werk">Architect
-                        &
-                        Engineer</p>
                     <p class="locatie"><img src="assets/img/img_4.png" width="15px" height="15px" alt="locatie">Noord-Holland
                     </p>
                     <p class="leeftijd"><img src="assets/img/img_7.png" width="15px" height="15px" alt="leeftijd">43
                         jaar
                     </p>
-                    <button class="btn btn-profile">Profiel Inzien</button>
+                    <p class="Introduction">I want to do a work and travel year in Canada. And i decided to spend most
+                        of the time in BC. Im currently looking for a travlebuddy cause i like to share the joy that i
+                        find in the places i go to with others.
+                        <button class="btn btn-profile">Profiel Inzien</button>
                 </div>
             </div>
             <div class="card">
-                <img src="assets/img/img_10.png" alt="Profiel" style="width:100%" width="480" height="200">
+                <div class="img">
+                    <img src="assets/img/img_10.png" alt="Profiel">
+                </div>
                 <div class="card-container">
                     <h4><b>Albert Einsteijn</b></h4>
-                    <p class="werk"><img src="assets/img/img_6.png" width="15px" height="15px" alt="werk">Beveiliger</p>
                     <p class="locatie"><img src="assets/img/img_4.png" width="15px" height="15px" alt="locatie">Noord-Holland
                     </p>
                     <p class="leeftijd"><img src="assets/img/img_7.png" width="15px" height="15px" alt="leeftijd">55
                         jaar
                     </p>
-                    <button class="btn btn-profile">Profiel Inzien</button>
+                    <p class="Introduction">I want to do a work and travel year in Canada. And i decided to spend most of the time in BC. Im currently looking for a travlebuddy cause i like to share the joy that i find in the places i go to with others.
+
+
+                        <button class="btn btn-profile">Profiel Inzien</button>
                 </div>
             </div>
         </article>
+
+        <div class="pagination">
+            <a href="#"><h4>&laquo;</h4></a>
+            <a class="active" href="#"><h5>1</h5></a>
+            <a href="#"><h5>2</h5></a>
+            <a href="#"><h5>3</h5></a>
+            <a href="#"><h5>4</h5></a>
+            <a href="#"><h5>5</h5></a>
+            <a href="#"><h5>6</h5></a>
+            <a href="#"><h4>&raquo;</h4></a>
+        </div>
     </section>
 
 </main>
@@ -217,16 +299,8 @@
 <footer class="footer">
     <p>Aangedreven door corwithme</p>
 </footer>
+
 <script>
-    var slidecontainer = document.getElementById("myRange");
-    var output = document.getElementById("demo");
-
-    output.innerHTML = "Alles";
-
-    slidecontainer.oninput = function (e) {
-        console.log(e.target.value);
-        output.innerHTML = e.target.value;
-    }
 </script>
 </body>
 </html>
