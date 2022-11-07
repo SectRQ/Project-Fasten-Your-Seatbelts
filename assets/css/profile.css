@@ -133,6 +133,17 @@ hr {
     height: 30px;
     cursor: pointer;
 }
+.btn-friend {
+    background-color: #5FA8D3;
+    color: #000000;
+    margin-left: 50px;
+    margin-top: 15px;
+    height: 40px;
+    width: 120px;
+    border-radius: 20px;
+    font-size: 17px;
+    font-weight: bold;
+}
 @media (max-width: 360px){
     main {
         flex-direction: column;
