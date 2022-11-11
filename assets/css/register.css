@@ -52,7 +52,7 @@
     border: 2px solid black;
     border-radius: 4px;
     max-width: 380px;
-    margin-bottom: 30px;
+    margin-bottom: 15px;
     text-align: left;
     height: 40px;
     font-size: medium;
@@ -156,4 +156,13 @@ hr {
 
 .pasword-container-repeat {
     position: relative;
+}
+
+.bevestigenText {
+    margin-left: 10%;
+    color: darkblue;
+}
+
+.registeerText {
+    color: darkblue;
 }

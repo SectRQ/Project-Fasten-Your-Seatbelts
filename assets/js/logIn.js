@@ -1,4 +1,3 @@
-
 const passwordField = document.querySelector("#placeHolerPassword");
 const eyeIcon= document.querySelector("#eye");
 
