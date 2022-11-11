@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="assets/css/default.css">
     <link rel="stylesheet" href="assets/css/logIn.css">
     <link rel="stylesheet" href="assets/css/register.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
 </head>
 <body>
 <nav class="navbar">
@@ -59,10 +60,14 @@
             <input type="email" class="placeHolerMail" placeholder="Email" required>
             <div></div>
             <input type="text" class="placeHolerNumber" placeholder="Telefoonnummer" required>
-            <div></div>
-            <input type="password" class="placeHolerPassword" placeholder="Wachtwoord" required>
-            <div></div>
-            <input type="password" class="placeHolerPasswordRepeat" placeholder="Wachtwoord herhalen" required>
+            <div class="password-container-register">
+                <input type="password" id="placeHolerPassword" placeholder="Wachtwoord" required>
+                <i class="fa-solid fa-eye"></i>
+            </div>
+            <div class="pasword-container-repeat">
+                <input type="password" id="placeHolerPasswordRepeat" placeholder="Wachtwoord herhalen" required>
+                <i class="fa-solid fa-eye"></i>
+            </div>
             <!--Nieuw account aanmaken button maken-->
             <h4 id="chooseNewAccount">
                 <button type="submit" class="makeAccount">Nieuw account maken</button>

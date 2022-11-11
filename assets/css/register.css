@@ -26,7 +26,7 @@
     font-size: medium;
 }
 
-.placeHolerPassword {
+#placeHolerPassword {
     box-sizing: border-box;
     border: 2px solid black;
     border-radius: 4px;
@@ -48,7 +48,7 @@
     font-size: medium;
 }
 
-.placeHolerPasswordRepeat {
+#placeHolerPasswordRepeat {
     border: 2px solid black;
     border-radius: 4px;
     max-width: 380px;
@@ -140,4 +140,19 @@ hr {
 .sideText {
     margin-left: 30px;
     margin-bottom: 19px;
+}
+
+.fa-eye{
+    position: absolute;
+    top: 18%;
+    right: 4%;
+    cursor: pointer;
+}
+
+.password-container-register {
+    position: relative;
+}
+
+.pasword-container-repeat {
+    position: relative;
 }
