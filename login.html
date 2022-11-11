@@ -5,6 +5,7 @@
     <title>Inlog Page</title>
     <link rel="stylesheet" href="assets/css/default.css">
     <link rel="stylesheet" href="assets/css/logIn.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
 </head>
 <body>
 
@@ -50,10 +51,11 @@
     <!--Het blokje van de logIn maken inslsf placeholdders en buttons-->
     <section class="logInBlock">
         <section class="aanmeldenProcedure">
-            <form>
+            <form method="post">
                 <h2>Log in</h2>
                 <input type="email" class="placeHolerMail" placeholder="Email of telefoonnummer" required>
-                <input type="password" class="placeHolerPassword" placeholder="Wachtwoord" required>
+                <input type="password" id="placeHolerPassword" placeholder="Wachtwoord" required>
+                <i class="fa-solid fa-eye" id="eye"></i>
                 <article id="logIn">
                     <button type="submit" class="aanmelden">Aanmelden</button>
                 </article>

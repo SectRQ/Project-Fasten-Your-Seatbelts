@@ -14,7 +14,7 @@
     font-size: medium;
 }
 
-.placeHolerPassword {
+#placeHolerPassword {
     box-sizing: border-box;
     border: 2px solid black;
     border-radius: 4px;
@@ -113,5 +113,10 @@ hr {
 .sideTextLogin {
     margin-left: 20px;
     margin-bottom: 30px;
+}
+
+form i {
+    margin-left: -30px;
+    cursor: pointer;
 }
 
