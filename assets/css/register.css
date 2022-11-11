@@ -1,10 +1,7 @@
 .sideFunction {
-    margin: 130px 200px 150px 80px;
+    margin: 100px 200px 150px 0;
 }
 
-/*
-mail vakje invoer
- */
 .placeHolerName {
     box-sizing: border-box;
     border: 2px solid black;
@@ -129,4 +126,8 @@ hr {
 
 .sideFunction h2 {
     color: #0056A9;
+}
+
+.fotoRegister {
+
 }
