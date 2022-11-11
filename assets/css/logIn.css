@@ -115,11 +115,12 @@ hr {
     margin-bottom: 30px;
 }
 
-.fa-eye{
+.bi-eye-slash {
     position: absolute;
-    top: 18%;
+    top: 8%;
     right: 4%;
     cursor: pointer;
+    color: black;
 }
 
 .password-container {

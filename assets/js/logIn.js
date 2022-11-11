@@ -1,18 +1,13 @@
 
-
-
-
-
-
-
 const passwordField = document.querySelector("#placeHolerPassword");
 const eyeIcon= document.querySelector("#eye");
 
 eyeIcon.addEventListener("click", function(){
-    this.classList.toggle("fa-eye-slash");
+    this.classList.toggle("bi-eye");
     const type = passwordField.getAttribute("type") === "password" ? "text" : "password";
     passwordField.setAttribute("type", type);
-})
+});
+
 
 
     // //Alle html variabelen van de html.
