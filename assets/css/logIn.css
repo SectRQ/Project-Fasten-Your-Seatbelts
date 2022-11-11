@@ -1,5 +1,5 @@
 .sideFunction {
-    margin: 130px 200px 150px 80px;
+    margin: 75px 150px 150px 0;
 }
 
 /*Place holder style gegeven*/
@@ -30,11 +30,10 @@
 heel het blokje van de login
  */
 .logInBlock {
-    padding: 25px;
+    padding: 22px;
     background-color: #f2f2f2;
     margin: 80px 35px 120px 0;
     border-radius: 10px;
-
     font-size: medium;
     box-shadow: 0 0 30px rgba(2, 2, 2, 0.25);
 }
@@ -101,3 +100,18 @@ hr {
 #logIn {
     text-align: center;
 }
+
+.fotoLogin {
+    box-shadow: 3px 7px 20px 2px rgba(0, 0, 0, 0.5);
+}
+
+.fotoLoginReal {
+    display: block;
+    border-radius: 2px;
+}
+
+.sideTextLogin {
+    margin-left: 20px;
+    margin-bottom: 30px;
+}
+
