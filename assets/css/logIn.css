@@ -115,8 +115,13 @@ hr {
     margin-bottom: 30px;
 }
 
-form i {
-    margin-left: -30px;
+.fa-eye{
+    position: absolute;
+    top: 18%;
+    right: 4%;
     cursor: pointer;
 }
 
+.password-container {
+    position: relative;
+}
