@@ -22,6 +22,7 @@ document.body.classList.remove("active");
 
 */
 
+/*
 
 const search = ()=>{
 const searchbox=document.getElementById("search-item").value.toUpperCase();
@@ -49,11 +50,20 @@ if(textvalue.toUpperCase().indexOf(searchbox) > -1){
 }
 
 
+*/
+
+/*
+
+
+document.getElementById("activity1").innerHTML =
+    Math.floor(Math.random() * 101);
+*/
 
 
 
-
-
-
-
-
+/*Unchecked*/
+document.getElementById("unchecked-checkbox1").checked = false;
+document.getElementById("unchecked-checkbox2").checked = false;
+document.getElementById("unchecked-checkbox3").checked = false;
+document.getElementById("unchecked-checkbox4").checked = false;
+document.getElementById("unchecked-checkbox5").checked = false;

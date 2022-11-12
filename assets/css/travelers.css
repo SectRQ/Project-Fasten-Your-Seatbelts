@@ -1,4 +1,3 @@
-
 /*Sidebar*/
 .s-container {
     display: flex;
@@ -38,13 +37,29 @@
     padding: 10px;
     margin-left: 5px;
 }
-.btn-search:active{
+
+.btn-search:hover {
+
+
+    text-shadow: 0px 0px 6px rgba(255, 255, 255, 1);
+    -webkit-box-shadow: 0px 5px 4px -10px rgba(0, 0, 0, 0.57);
+    -moz-box-shadow: 0px 5px 4px -10px rgba(0, 0, 0, 0.57);
+    transition: all 0.4s ease 0s;
+}
+
+
+.btn-search:active {
     transform: scale(0.98);
     box-shadow: 3px 2px 22px 1px rgba(0, 0, 0, 0.24);
 }
-.checkboxAlle {
 
+/*Checkbox in search*/
+.checkboxAlle {
     margin-top: 20px;
+}
+
+.option:hover {
+    color: red;
 }
 
 .option {
@@ -108,6 +123,7 @@
     transform: rotate(45deg);
 }
 
+/*Submit button*/
 .btn-submit {
     width: 100%;
     background: #0071C2;
@@ -116,11 +132,20 @@
     margin-bottom: 100px;
 }
 
+.btn-submit:hover {
+
+    text-shadow: 0px 0px 6px rgba(255, 255, 255, 1);
+    -webkit-box-shadow: 0px 5px 4px -10px rgba(0, 0, 0, 0.57);
+    -moz-box-shadow: 0px 5px 4px -10px rgba(0, 0, 0, 0.57);
+    transition: all 0.4s ease 0s;
+}
+
 .btn-submit:active {
     transform: scale(0.98);
     box-shadow: 3px 2px 22px 1px rgba(0, 0, 0, 0.24);
 }
 
+/*Kaarten*/
 .card {
     width: 300px;
     height: 500px;
@@ -142,17 +167,9 @@
     grid-gap: 10px;
 }
 
-.grid-item {
-}
 
-.foto {
-    height: 150px;
-}
-
-
+/*Buttons*/
 .btn-profile {
-
-
     display: flex;
     background: #0071c2;
     border-radius: 100px;
@@ -231,18 +248,18 @@
 }
 
 
-
 .card-container img {
     margin-right: 5px;
 }
 
-
+/*Submit button*/
 .btn-submit {
     margin-bottom: 1px;
     font-size: 18px;
 }
 
 
+/*Min max buttons*/
 .min {
 
     margin-top: 50px;
@@ -265,9 +282,12 @@ input[type=text] {
 }
 
 .inpbutton {
-
     padding: 25px;
     padding-bottom: 75px;
+}
+
+.inpbutton1:hover {
+    border: 1px solid darkblue;
 }
 
 .inpbutton1 {
@@ -283,7 +303,10 @@ input[type=text] {
     float: right;
     width: 110px;
     height: 40px;
+}
 
+.inpbutton2:hover {
+    border: 1px solid darkblue;
 }
 
 
@@ -292,8 +315,7 @@ h4 {
 }
 
 #budget {
-
-    padding-top: 10px;
+    padding-top: -20px;
     padding-left: 1px;
 }
 
@@ -314,6 +336,7 @@ h6 {
     font-family: "Noto Sans KR";
 }
 
+/*fotos*/
 .img {
     margin-top: 10px;
     margin-left: auto;
@@ -333,6 +356,7 @@ h6 {
     margin-bottom: 10px;
 }
 
+/*fotos*/
 #img14 {
     margin-top: 4px;
     margin-left: auto;
@@ -366,21 +390,44 @@ h6 {
     width: 280px;
 }
 
+/*Datum*/
+
+.flex-gap {
+padding-top: 30px;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 35px;
+}
+
+.flex-gap > div {
+margin-left: -15px;
+
+}
+
+
+
+.datum1 {
+
+}
+
 #datum11 {
 
     border: 2px solid deepskyblue;
     float: left;
-    width: 110px;
-    height: 30px;
-
+    width: 116px;
+    height: 35px;
+    font-size: 14px;
+    border-bottom-color: darkblue;
 }
 
 #datum12 {
+
     border: 2px solid deepskyblue;
     float: left;
-    width: 110px;
-    height: 30px;
-
+    width: 116px;
+    height: 35px;
+    font-size: 14px;
+    border-bottom-color: darkblue;
 }
 
 .datum2 {
@@ -398,13 +445,22 @@ h6 {
 }
 
 .tekstdatum {
-    padding-bottom: 5px;
+    margin-top: -10px;
+    padding-bottom: 1px;
     margin-left: -40px;
 }
 
+::-webkit-calendar-picker-indicator {
+    background-color: white;
+    padding: 5px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 17px;
+}
 
+
+/*Pagination*/
 .pagination {
-
     position: center;
     display: flex;
     padding-top: 30px;
@@ -412,7 +468,6 @@ h6 {
     margin: 30px 30px 60px;
     user-select: none;
 }
-
 
 .pagination li {
 
@@ -426,8 +481,9 @@ h6 {
     text-decoration: none;
     font-size: 1.5em;
     line-height: 40px;
-}
 
+
+}
 
 .previous-page, .next-page {
     background: #0071c2;
@@ -448,10 +504,9 @@ h6 {
 .current-page, .dots {
     background: #ccc;
     width: 45px;
-    border-radius: 50%;
+    border-radius: 35%;
     cursor: pointer;
 }
-
 
 .current-page:hover {
     transform: translateX(-2.5px);
@@ -459,7 +514,13 @@ h6 {
 
 .active {
     background: #0071c2;
+
+    text-shadow: 0 0 6px rgba(255, 255, 255, 1);
+    -webkit-box-shadow: 0 5px 4px -10px rgba(0, 0, 0, 0.57);
+    -moz-box-shadow: 0 5px 4px -10px rgba(0, 0, 0, 0.57);
+    transition: all 0.4s ease 0s;
 }
+
 
 .disable {
     background: #ccc;
@@ -470,25 +531,26 @@ h6 {
 }
 
 
-
-.buttons{
+/*Buttons in card*/
+.buttons {
     transform: scale(1) translate(-2%, -7%);
     -ms-transform: translateY(-50%);
 
-    position:relative;
-    float: left ;
+    position: relative;
+    float: left;
 }
-.buttons .btn-profile{
+
+.buttons .btn-profile {
     float: right;
     position: center;
 }
 
-.buttons .btn-profile-vriend{
+.buttons .btn-profile-vriend {
     float: right;
     position: center;
 }
 
-.btn-profile-vriend{
+.btn-profile-vriend {
 
     display: flex;
     background: #0071c2;
@@ -501,8 +563,6 @@ h6 {
     margin: 60px 10px 50px 0;
 
 }
-
-
 
 
 .btn-profile-vriend span {
@@ -530,16 +590,33 @@ h6 {
     right: 0;
 }
 
-.imgx{
+.imgx {
     display: none;
 }
 
+
+/*
 .active .imgx{
 position: relative;
     top: 20px;
     display: block;
     right: 20px;
     color: red;
+}*/
+/*
+
+#actief{
+
+}
+#activity1{
+padding-left: 100px;
+   margin-top: -17.5px;
 }
 
+.horizontaal{
 
+}
+
+#tijd{
+
+}*/
