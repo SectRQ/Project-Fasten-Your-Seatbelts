@@ -31,66 +31,91 @@
             <li class="navbar-link"><a class="link" href="contact.html">Contact</a></li>
             <li class="navbar-link"><a class="link" href="admin.html">Admin</a></li>
             <li class="navbar-link"><a class="link selected" href="profile.html">Profiel</a></li>
+            <li class="navbar-link"><a class="link" href="#">Vrienden</a></li>
         </ul>
     </article>
 </nav>
 <div class="header">
     <img src="assets/img/header.png" alt="banner" class="banner">
 </div>
-    <main class="m-container profile">
-        <!-- linker section -->
-        <section>
-            <div class="contain">
-                <img src="assets/img/profile-pic.png" alt="profiel foto" class="profile-image" >
-                <img src="assets/img/edit-icon.png" alt="edit icoon" class="edit-icon-3">
-            </div>
-                <div class="info">
-                    <h4>Tom Janssen, 59</h4>    <!-- naam/age gebruiker -->
-                    <p class="one"><img src="assets/img/locatie-icon.png" alt="locatie icoon" class="small-icon">Noord-holland</p>
-                    <p class="two"><img src="assets/img/e-mail_icon.png" alt="e-mail icoon" class="small-icon">Baskooistra1@gmail.com</p>
-                </div>
-            <!-- biografie article met edit icoon -->
-            <img src="assets/img/biografie.png" alt="biografie" class="bio-icon">
-            <article class="bio">
-                <img src="assets/img/edit-icon.png" alt="edit icoon" class="edit-icon">
-                <p class="bio-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                    Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-                    Duis aute irure dolor in reprehenderit in voluptate velit esse.</p>
-            </article>
-            <!-- interesses informatie -->
-            <div class="interesse-cage">
-                <img src="assets/img/edit-icon.png" alt="edit icoon" class="edit-icon2">
-                <h5 class="Interesses">Interesses</h5>
-                <hr>
-                <ul>
-                    <li class="lijst">Zonnen</li>
-                    <li class="lijst">Zwemmen</li>
-                    <li class="lijst">Wandelingen in een park</li>
-                    <li class="lijst">Musea</li>
-                </ul>
-            </div>
-        </section>
 
-        <!-- RECHTER SECTION -->
-        <section>
-            <div class="art-input">
-                <label for="naam">Naam</label>
-                <input type="text" id="naam" placeholder="Tom">
 
-                <label for="achternaam">Achternaam</label>
-                <input type="text" id="achternaam" placeholder="Janssen">
+<div class="dropdown">
+    <button class="drop-btn">verzoeken</button>
+    <div class="card dropdown-content">
+        <img src="assets/img/travelers2.png" alt="request">
+        <p class="info-drop"><b>Niko Amstel.</b></p>
+        <div class="button-block">
+            <div class="confirm">Confirm</div>
+            <div class="delete">Delete</div>
+        </div>
+    </div>
+    <div class="card dropdown-content">
+        <img src="assets/img/travelers20.png" alt="request">
+        <p class="info-drop"><b>Elizabeth Karachi.</b></p>
+        <div class="button-block">
+            <div class="confirm">Confirm</div>
+            <div class="delete">Delete</div>
+        </div>
+    </div>
+</div>
 
-                <label for="leeftijd">Geboortedatum</label>
-                <input type="date" id="leeftijd" >
 
-                <label for="mail">E-mail</label>
-                <input type="email" id="mail" placeholder="Baskooistral@gmail.com">
-                <input type="submit" value="Bevestig" class="button">
-            </div>
-        </section>
+<main class="m-container profile">
+    <!-- linker section -->
+    <section>
+        <div class="info">
+            <h4>Tom Janssen, 59</h4>    <!-- naam/age gebruiker -->
+            <p class="one"><img src="assets/img/locatie-icon.png" alt="locatie icoon" class="small-icon">Noord-holland</p>
+            <p class="two"><img src="assets/img/e-mail_icon.png" alt="e-mail icoon" class="small-icon">Baskooistra1@gmail.com</p>
+        </div>
+        <article>
+            <img src="assets/img/profile-pic.png" alt="profiel foto" class="profile-image">
+            <img src="assets/img/edit-icon.png" alt="edit icoon" class="edit-icon-3">
+        </article>
+        <!-- biografie article met edit icoon -->
+        <img src="assets/img/biografie.png" alt="biografie" class="bio-icon">
+        <article class="bio">
+            <img src="assets/img/edit-icon.png" alt="edit icoon" class="edit-icon">
+            <p class="bio-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                incididunt ut labore et dolore magna aliqua.
+                Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+                consequat.
+                Duis aute irure dolor in reprehenderit in voluptate velit esse.</p>
+        </article>
+        <!-- interesses informatie -->
+        <div class="interesse-cage">
+            <img src="assets/img/edit-icon.png" alt="edit icoon" class="edit-icon2">
+            <h5 class="Interesses">Interesses</h5>
+            <hr>
+            <ul>
+                <li class="lijst">Zonnen</li>
+                <li class="lijst">Zwemmen</li>
+                <li class="lijst">Wandelingen in een park</li>
+                <li class="lijst">Musea</li>
+            </ul>
+        </div>
+    </section>
 
-    </main>
-<footer>
+    <!-- RECHTER SECTION -->
+    <section>
+        <div class="art-input">
+            <label for="naam">Naam</label>
+            <input type="text" id="naam" placeholder="Tom">
+
+            <label for="achternaam">Achternaam</label>
+            <input type="text" id="achternaam" placeholder="Janssen">
+
+            <label for="leeftijd">Geboortedatum</label>
+            <input type="date" id="leeftijd">
+
+            <label for="mail">E-mail</label>
+            <input type="email" id="mail" placeholder="Baskooistral@gmail.com">
+            <input type="submit" value="Bevestig" class="button">
+        </div>
+    </section>
+</main>
+<footer class="footer">
     <p>Aangedreven door corwithme</p>
 </footer>
 </body>
