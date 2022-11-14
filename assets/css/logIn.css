@@ -62,7 +62,8 @@ heel het blokje van de login
 }
 
 .makeAccount:hover {
-    background-color: grey;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 1);
+
 }
 
 /*Aanmelden button stylen*/
@@ -77,7 +78,7 @@ heel het blokje van de login
 }
 
 .aanmelden:hover {
-    background-color: grey;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 1);
     cursor: pointer;
 }
 
