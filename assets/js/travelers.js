@@ -69,23 +69,3 @@ document.getElementById("unchecked-checkbox4").checked = false;
 document.getElementById("unchecked-checkbox5").checked = false;
 
 
-
-addEventListener('DOMContentLoaded', (event) => {
-    console.log('The DOM is fully loaded.');
-});
-
-addEventListener('load', (event) => {
-    console.log('The page is fully loaded.');
-});
-
-addEventListener('beforeunload', (event) => {
-    // show the confirmation dialog
-    event.preventDefault();
-    // Google Chrome requires returnValue to be set.
-    event.returnValue = '';
-});
-
-addEventListener('unload', (event) => {
-    // send analytic data
-});
-

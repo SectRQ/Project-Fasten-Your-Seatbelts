@@ -427,7 +427,7 @@ margin-left: -15px;
 }
 
 .budgetall {
-    padding-top: 50px;
+    padding-top: 30px;
 }
 
 .datumalles {
@@ -612,3 +612,89 @@ padding-left: 100px;
 #tijd{
 
 }*/
+.flex-gap-budget{
+    display: flex;
+    gap: 20px;
+
+}
+.min-max {
+    border: 1px solid #ccc;
+    padding: 7px 14px 9px;
+    transition: 0.4s;
+
+}
+
+:focus {
+    outline: none;
+}
+
+.budget {
+    float: left;
+    width: 140%;
+    margin: 30px 3%;
+    position: relative;
+}
+
+/* necessary to give position: relative to parent. */
+input[type="text"] {
+    font: 15px/24px "Lato", Arial, sans-serif;
+    color: #333;
+    height: 100%;
+
+    box-sizing: border-box;
+    letter-spacing: 1px;
+}
+
+
+.min-max ~ .focus-border:before,
+.min-max ~ .focus-border:after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #3399FF;
+    transition: 0.3s;
+}
+
+.min-max ~ .focus-border:after {
+    top: auto;
+    bottom: 0;
+    left: auto;
+    right: 0;
+}
+
+.min-max ~ .focus-border i:before,
+.min-max ~ .focus-border i:after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: 0;
+    background-color: #3399FF;
+    transition: 0.4s;
+}
+
+.min-max ~ .focus-border i:after {
+    left: auto;
+    right: 0;
+    top: auto;
+    bottom: 0;
+}
+
+.min-max:focus ~ .focus-border:before,
+.min-max:focus ~ .focus-border:after {
+    width: 100%;
+    transition: 0.3s;
+}
+
+.min-max:focus ~ .focus-border i:before,
+.min-max:focus ~ .focus-border i:after {
+    height: 100%;
+    transition: 0.4s;
+}
+
+
+
