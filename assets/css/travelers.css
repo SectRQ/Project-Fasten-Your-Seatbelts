@@ -280,7 +280,7 @@ input[type=text] {
     padding: 10px;
 
 }
-
+/*Invoer budget*/
 .inpbutton {
     padding: 25px;
     padding-bottom: 75px;
@@ -309,22 +309,14 @@ input[type=text] {
     border: 1px solid darkblue;
 }
 
-
-h4 {
-    font-size: 25px;
-}
-
 #budget {
     padding-top: -20px;
     padding-left: 1px;
 }
 
-#min {
 
-}
-
-#max {
-
+h4 {
+    font-size: 25px;
 }
 
 p {
@@ -334,6 +326,16 @@ p {
 
 h6 {
     font-family: "Noto Sans KR";
+}
+
+/*Introducite van de mensen*/
+.Introduction {
+    padding-top: 10px;
+    word-break: normal;
+
+    font-size: 16px;
+    padding-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 /*fotos*/
@@ -347,16 +349,6 @@ h6 {
     -ms-transform: translateY(-50%);
 }
 
-.Introduction {
-    padding-top: 10px;
-    word-break: normal;
-
-    font-size: 16px;
-    padding-bottom: 12px;
-    margin-bottom: 10px;
-}
-
-/*fotos*/
 #img14 {
     margin-top: 4px;
     margin-left: auto;
