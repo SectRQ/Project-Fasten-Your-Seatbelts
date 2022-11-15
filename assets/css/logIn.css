@@ -30,7 +30,7 @@
 heel het blokje van de login
  */
 .logInBlock {
-    padding: 22px 22px 2px 22px;
+    padding: 22px 22px 0 22px;
     background-color: #f2f2f2;
     margin: 80px 35px 5% 0;
     border-radius: 10px;
@@ -52,8 +52,7 @@ heel het blokje van de login
     background-color: #5FA8D3;
     border: none;
     text-align: center;
-    margin: auto;
-    padding: 10px 90px 10px 90px;
+    padding: 10px 75px 10px 75px;
     color: white;
     text-decoration: none;
     cursor: pointer;
@@ -62,7 +61,12 @@ heel het blokje van de login
 }
 
 .makeAccount:hover {
-    background-color: grey;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 1);
+}
+
+.aanmakenText {
+    margin-top: 5px;
+    color: black;
 }
 
 /*Aanmelden button stylen*/
@@ -77,7 +81,7 @@ heel het blokje van de login
 }
 
 .aanmelden:hover {
-    background-color: grey;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 1);
     cursor: pointer;
 }
 
@@ -90,7 +94,7 @@ heel het blokje van de login
 /*Lijn tussen aanmelden en eronder stylen*/
 hr {
     color: black;
-    margin: 19px;
+    margin: 19px 0 13px 0
 }
 
 .sideFunction h2 {
@@ -126,3 +130,8 @@ hr {
 .password-container {
     position: relative;
 }
+
+#headText {
+    text-shadow: 0 0 6px rgb(0 0 0);
+}
+
