@@ -12,6 +12,7 @@
     <!-- css tags-->
     <link rel="stylesheet" href="assets/css/default.css">
     <link rel="stylesheet" href="assets/css/travelers.css">
+    <link rel="stylesheet" href="https://www.flaticon.com/free-icon/euro_798045?term=euro&page=1&position=1&page=1&position=1&related_id=798045&origin=tag">
 
 <!--Log in, registreer en logo-->
 </head>
@@ -43,8 +44,8 @@
         </ul>
     </article>
 </nav>
-
 <main class="s-container">
+
     <aside class="sidebar">
         <form action="/">
             <article class="search">
@@ -97,7 +98,7 @@
 <!--Budget-->
 
 
-
+<span class="icon"><i class="fa fa-envelope"></i></span>
             <article class="budgetall">
                 <h5 id="budget">Budget</h5>
                 <!--<div class="inpbutton">
@@ -108,22 +109,20 @@
                 </div>-->
                 <div class="flex-gap-budget">
                 <div class="budget">
-                    <input class="min-max" type="text" placeholder="Min">
+                    <input class="min-max" type="text" placeholder="Min"
+                    oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');">
                     <span class="focus-border">
             	<i></i>
                     </span>
                         </div>
                         <div class="budget">
-                    <input class="min-max" type="text" placeholder="Max">
+                    <input class="min-max" type="text" placeholder="Max"
+                            oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');">
                     <span class="focus-border">
             	<i></i>
             </span>
 
                 </div>
-
-
-
-
                 </div></article>
             <button type="submit" class="btn btn-submit">Zoeken</button>
         </form>

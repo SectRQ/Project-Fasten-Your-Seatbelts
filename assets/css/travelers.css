@@ -202,7 +202,10 @@
 .btn-profile:hover span {
     padding-right: 15px;
 }
-
+.btn-profile:active{
+    transform: scale(0.98);
+    box-shadow: 3px 2px 8px 1px rgba(0, 0, 0, 0.24);;
+}
 .btn-profile:hover span:after {
     opacity: 1;
     right: 0;
@@ -385,14 +388,14 @@ h6 {
 /*Datum*/
 
 .flex-gap {
-padding-top: 30px;
+padding-top: 10px;
     display: inline-flex;
     flex-wrap: wrap;
-    gap: 35px;
+    gap: 70px;
 }
 
 .flex-gap > div {
-margin-left: -15px;
+margin-left: -30px;
 
 }
 
@@ -403,12 +406,11 @@ margin-left: -15px;
 }
 
 #datum11 {
-
     border: 2px solid deepskyblue;
     float: left;
-    width: 116px;
-    height: 35px;
-    font-size: 14px;
+    width: 120px;
+    height: 40px;
+    font-size: 15px;
     border-bottom-color: darkblue;
 }
 
@@ -416,9 +418,9 @@ margin-left: -15px;
 
     border: 2px solid deepskyblue;
     float: left;
-    width: 116px;
-    height: 35px;
-    font-size: 14px;
+    width: 120px;
+    height: 40px;
+    font-size: 15px;
     border-bottom-color: darkblue;
 }
 
@@ -555,8 +557,6 @@ margin-left: -15px;
     margin: 60px 10px 50px 0;
 
 }
-
-
 .btn-profile-vriend span {
     cursor: pointer;
     display: inline-block;
@@ -581,6 +581,13 @@ margin-left: -15px;
     opacity: 1;
     right: 0;
 }
+
+
+.btn-profile-vriend:active{
+    box-shadow: 3px 2px 8px 1px rgba(0, 0, 0, 0.24);;
+}
+
+
 
 .imgx {
     display: none;
@@ -613,6 +620,7 @@ padding-left: 100px;
 
 }*/
 .flex-gap-budget{
+  margin-top: -15px;
     display: flex;
     gap: 20px;
 
@@ -695,6 +703,19 @@ input[type="text"] {
     height: 100%;
     transition: 0.4s;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

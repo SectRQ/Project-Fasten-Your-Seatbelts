@@ -69,3 +69,18 @@ document.getElementById("unchecked-checkbox4").checked = false;
 document.getElementById("unchecked-checkbox5").checked = false;
 
 
+
+
+$(window).load(function(){
+    $(".col-3 input").val("");
+
+    $(".input-effect input").focusout(function(){
+        if($(this).val() != ""){
+            $(this).addClass("has-content");
+        }else{
+            $(this).removeClass("has-content");
+        }
+    })
+});
+
+
