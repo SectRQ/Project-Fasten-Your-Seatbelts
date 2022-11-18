@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/Corwithme.iml" filepath="$PROJECT_DIR$/Corwithme.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/FYS.iml" filepath="$PROJECT_DIR$/.idea/FYS.iml" />
     </modules>
   </component>
 </project>
