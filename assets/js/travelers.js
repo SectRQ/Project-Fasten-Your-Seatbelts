@@ -60,27 +60,27 @@ document.getElementById("activity1").innerHTML =
 */
 
 
-
 /*Unchecked*/
 document.getElementById("unchecked-checkbox1").checked = false;
 document.getElementById("unchecked-checkbox2").checked = false;
 document.getElementById("unchecked-checkbox3").checked = false;
 document.getElementById("unchecked-checkbox4").checked = false;
 document.getElementById("unchecked-checkbox5").checked = false;
+//
+//
+//
+//
+// $(window).load(function(){
+//     $(".col-3 input").val("");
+//
+//     $(".input-effect input").focusout(function(){
+//         if($(this).val() != ""){
+//             $(this).addClass("has-content");
+//         }else{
+//             $(this).removeClass("has-content");
+//         }
+//     })
+// });
 
-
-
-
-$(window).load(function(){
-    $(".col-3 input").val("");
-
-    $(".input-effect input").focusout(function(){
-        if($(this).val() != ""){
-            $(this).addClass("has-content");
-        }else{
-            $(this).removeClass("has-content");
-        }
-    })
-});
 
 
