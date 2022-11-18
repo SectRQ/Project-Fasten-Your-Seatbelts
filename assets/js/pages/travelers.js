@@ -60,12 +60,6 @@ document.getElementById("activity1").innerHTML =
 */
 
 
-/*Unchecked*/
-document.getElementById("unchecked-checkbox1").checked = false;
-document.getElementById("unchecked-checkbox2").checked = false;
-document.getElementById("unchecked-checkbox3").checked = false;
-document.getElementById("unchecked-checkbox4").checked = false;
-document.getElementById("unchecked-checkbox5").checked = false;
 //
 //
 //
