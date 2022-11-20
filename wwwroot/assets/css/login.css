@@ -242,8 +242,8 @@ hr {
 #leaveButton {
     color: red;
     font-size: 70%;
-    bottom: 100px;
     cursor: pointer;
+    text-indent: 100%;
 }
 
 
