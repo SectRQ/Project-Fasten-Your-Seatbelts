@@ -16,3 +16,7 @@
     margin-left: 22%;
     margin-bottom: 5%;
 }
+
+p {
+    word-break: normal;
+}

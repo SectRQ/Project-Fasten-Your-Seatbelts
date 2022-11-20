@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/html" xmlns="http://www.w3.org/1999/html">
 <head>
-    <meta charset="UTF-8">
     <title>Inlog Page</title>
+
+    <meta charset="UTF-8">
+
     <link rel="stylesheet" href="assets/css/default.css">
     <link rel="stylesheet" href="assets/css/login.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css"/>
+
     <script src="https://cdn.fys.cloud/fyscloud/0.0.4/fyscloud.min.js"></script>
     <script src="assets/js/config.js"></script>
 </head>
@@ -54,7 +57,7 @@
         <section class="aanmeldenProcedure">
             <form method="post">
                 <h2>Log in</h2>
-                <input type="email" class="placeHolerMail" placeholder="Email of telefoonnummer" required>
+                <input type="email" class="placeHolerMail" placeholder="Email" required>
                 <div class="password-container">
                 <input type="password" id="placeHolerPassword" placeholder="Wachtwoord" required>
                     <i class="bi bi-eye-slash" id="eye"></i>
@@ -63,9 +66,46 @@
                     <button type="submit" class="aanmelden">Aanmelden</button>
                 </article>
             </form>
+            <div id="overlay">
+                <article id="text">
+                    <div class="extraText">
+                        <h3 class=textHeader>Wachtwoord vergeten?</h3>
+                        <br>
+                        <h5>Vul uw gegevens in en
+                            <br>
+                             bevestig het via uw mail.
+                    </h5>
+                    </div>
+<!--                    onclick="off()"-->
+
+                    <form method="post">
+
+                        <article class="mail">
+                        <h6>Email:</h6>
+                        <input type="email" class="placeHolerMailForget" placeholder="Email" required>
+                </article>
+                        <article class="password">
+                            <h6>Wachtwoord:</h6>
+                        <input type="password" id="placeHolerPasswordForget" placeholder="Nieuw wachtwoord" required>
+                        </article>
+                        <article class="passwordRepeat">
+                            <h6>Herhaal wachtwoord:</h6>
+                        <input type="password" id="placeHolerPasswordForgetRepeat"
+                               placeholder="Herhaal nieuw wachtwoord" required>
+                        </article>
+                        <article id="verzendPassword">
+                            <button type="submit" class="verzendPassword">Verzend</button>
+                        </article>
+                    </form>
+
+                </article>
+            </div>
         </section>
         <hr>
-        <a href="" ><h4> Wachtwoord vergeten?</h4></a>
+<!--        <a href="" ><h4> Wachtwoord vergeten?</h4></a>-->
+        <div class="wachtwoordVergeten">
+        <button class="wwVergeten" onclick="on()">Wachtwoord vergeten?</button>
+        </div>
         <h6 class="aanmakenText">Nog geen account? Maak hier uw gratis <br> account aan!</h6>
         <!--Nieuw account button maken voor als je nog geen account hebt bij het inloggen-->
         <h4 id="chooseNewAccount">
