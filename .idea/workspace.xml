@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="cc58a972-4e0f-45d8-ac23-3a39441caeac" name="Changes" comment="idk test">
+    <list default="true" id="cc58a972-4e0f-45d8-ac23-3a39441caeac" name="Changes" comment="mijn css van oog (voor javaScript) aangepast naar wat ik alleen gebruik.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/assets/css/about_us.css" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/css/about_us.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/wwwroot/assets/css/login.css" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/css/login.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/login.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/login.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/wwwroot/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/login.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -15,10 +15,22 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
+  </component>
+  <component name="ProjectId" id="2Hnnn2aCdn4sHMdielf051VlFTz" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "WebServerToolWindowFactoryState": "false"
+  }
+}]]></component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task id="LOCAL-00001" summary="idk test">
       <created>1668778983087</created>
@@ -27,8 +39,26 @@
       <option name="project" value="LOCAL" />
       <updated>1668778983087</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="mijn css van oog (voor javaScript) aangepast naar wat ik alleen gebruik.">
+      <created>1668798517822</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1668798517822</updated>
+    </task>
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="cc58a972-4e0f-45d8-ac23-3a39441caeac" name="Changes" comment="mijn css van oog (voor javaScript) aangepast naar wat ik alleen gebruik." />
+      <created>1668929881993</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1668929881993</updated>
+      <workItem from="1668929881993" duration="3377000" />
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
     <option name="TAB_STATES">
@@ -43,6 +73,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="idk test" />
-    <option name="LAST_COMMIT_MESSAGE" value="idk test" />
+    <MESSAGE value="mijn css van oog (voor javaScript) aangepast naar wat ik alleen gebruik." />
+    <option name="LAST_COMMIT_MESSAGE" value="mijn css van oog (voor javaScript) aangepast naar wat ik alleen gebruik." />
   </component>
 </project>

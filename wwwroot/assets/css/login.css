@@ -40,7 +40,6 @@ heel het blokje van de login
 
 .logInBlock h4 {
     color: -webkit-link;
-    font-size: large;
     margin: 8px 0 8px 0;
     text-align: center;
     border-radius: 8px;
@@ -130,5 +129,77 @@ hr {
 .password-container {
     position: relative;
 }
+
+#overlay {
+    position: fixed; /* Sit on top of the page content */
+    display: none; /* Hidden by default */
+    width: 100%; /* Full width (cover the whole page) */
+    height: 100%; /* Full height (cover the whole page) */
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0,0,0,0.5); /* Black background with opacity */
+    z-index: 2; /* Specify a stack order in case you're using a different order for other elements */
+}
+
+.wwVergeten {
+    padding: 10px 65px 10px 65px;
+    text-decoration: underline;
+    border-radius: 6px;
+    background-color: lightslategrey;
+    cursor: pointer;
+}
+
+#text{
+    position: absolute;
+    top: 38%;
+    left: 50%;
+    font-size: 50px;
+    transform: translate(-50%,-50%);
+    -ms-transform: translate(-50%,-50%);
+
+    padding: 0px 0px 0 22px;
+    background-color: #f2f2f2;
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(2, 2, 2, 0.25);
+    color: black;
+}
+
+#placeHolerPasswordForget {
+    box-sizing: border-box;
+    border: 2px solid black;
+    border-radius: 4px;
+    max-width: 75%;
+    margin-bottom: 1%;
+    padding: 2px;
+    text-align: left;
+    height: 40px;
+    font-size: medium;
+}
+
+#placeHolerPasswordForgetRepeat {
+    box-sizing: border-box;
+    border: 2px solid black;
+    border-radius: 4px;
+    max-width: 75%;
+    margin-bottom: 1%;
+    padding: 2px;
+    text-align: left;
+    height: 40px;
+    font-size: medium;
+}
+
+.placeHolerMailForget {
+    border: 2px solid black;
+    border-radius: 4px;
+    max-width: 75%;
+    text-align: left;
+    height: 40px;
+    font-size: medium;
+    margin-bottom: 1%;
+}
+
+
 
 

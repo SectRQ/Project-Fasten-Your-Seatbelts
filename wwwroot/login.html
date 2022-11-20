@@ -66,9 +66,24 @@
                     <button type="submit" class="aanmelden">Aanmelden</button>
                 </article>
             </form>
+            <div id="overlay" onclick="off()">
+                <article id="text">
+                    <div><h3>Wachtwoord vergeten?</h3></div>
+                    <form method="post">
+                        <input type="email" class="placeHolerMailForget" placeholder="Email of telefoonnummer" required>
+                        <input type="password" id="placeHolerPasswordForget" placeholder="Nieuw wachtwoord" required>
+                        <input type="password" id="placeHolerPasswordForgetRepeat"
+                               placeholder="Herhaal nieuw wachtwoord" required>
+                    </form>
+
+                </article>
+            </div>
         </section>
         <hr>
-        <a href="" ><h4> Wachtwoord vergeten?</h4></a>
+<!--        <a href="" ><h4> Wachtwoord vergeten?</h4></a>-->
+        <div class="wachtwoordVergeten">
+        <button class="wwVergeten" onclick="on()">Wachtwoord vergeten?</button>
+        </div>
         <h6 class="aanmakenText">Nog geen account? Maak hier uw gratis <br> account aan!</h6>
         <!--Nieuw account button maken voor als je nog geen account hebt bij het inloggen-->
         <h4 id="chooseNewAccount">
