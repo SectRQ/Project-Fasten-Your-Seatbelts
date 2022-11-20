@@ -234,4 +234,19 @@ hr {
     cursor: pointer;
 }
 
+#leaveButton {
+    color: red;
+    text-decoration: none;
+    font-size: 55%;
+    bottom: 100px;
+    cursor: pointer;
+
+}
+
+#wachtwoordText {
+    justify-content: space-evenly;
+    display: flex;
+
+}
+
 
