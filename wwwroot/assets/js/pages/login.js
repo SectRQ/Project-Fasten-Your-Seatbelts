@@ -1,7 +1,7 @@
 const passwordField = document.querySelector("#placeHolerPassword");
-const eyeIcon= document.querySelector("#eye");
+const eyeIcon = document.querySelector("#eye");
 
-eyeIcon.addEventListener("click", function(){
+eyeIcon.addEventListener("click", function () {
     this.classList.toggle("bi-eye");
     const type = passwordField.getAttribute("type") === "password" ? "text" : "password";
     passwordField.setAttribute("type", type);
