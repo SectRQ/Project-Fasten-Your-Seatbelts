@@ -527,7 +527,7 @@ margin-left: -30px;
 
 /*Buttons in card*/
 .buttons {
-    transform: scale(1) translate(-2%, -7%);
+    transform: scale(1) translate(-2%, 10%);
     -ms-transform: translateY(-50%);
 
     position: relative;
@@ -704,19 +704,5 @@ input[type="text"] {
     height: 100%;
     transition: 0.4s;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
