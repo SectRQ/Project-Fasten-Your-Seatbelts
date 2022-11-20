@@ -57,7 +57,7 @@
         <section class="aanmeldenProcedure">
             <form method="post">
                 <h2>Log in</h2>
-                <input type="email" class="placeHolerMail" placeholder="Email of telefoonnummer" required>
+                <input type="email" class="placeHolerMail" placeholder="Email" required>
                 <div class="password-container">
                 <input type="password" id="placeHolerPassword" placeholder="Wachtwoord" required>
                     <i class="bi bi-eye-slash" id="eye"></i>
@@ -66,14 +66,36 @@
                     <button type="submit" class="aanmelden">Aanmelden</button>
                 </article>
             </form>
-            <div id="overlay" onclick="off()">
+            <div id="overlay">
                 <article id="text">
-                    <div><h3>Wachtwoord vergeten?</h3></div>
+                    <div class="extraText">
+                        <h3 class=textHeader>Wachtwoord vergeten?</h3>
+                        <br>
+                        <h5>Vul uw gegevens in en
+                            <br>
+                             bevestig het via uw mail.
+                    </h5>
+                    </div>
+<!--                    onclick="off()"-->
+
                     <form method="post">
-                        <input type="email" class="placeHolerMailForget" placeholder="Email of telefoonnummer" required>
+
+                        <article class="mail">
+                        <h6>Email:</h6>
+                        <input type="email" class="placeHolerMailForget" placeholder="Email" required>
+                </article>
+                        <article class="password">
+                            <h6>Wachtwoord:</h6>
                         <input type="password" id="placeHolerPasswordForget" placeholder="Nieuw wachtwoord" required>
+                        </article>
+                        <article class="passwordRepeat">
+                            <h6>Herhaal wachtwoord:</h6>
                         <input type="password" id="placeHolerPasswordForgetRepeat"
                                placeholder="Herhaal nieuw wachtwoord" required>
+                        </article>
+                        <article id="verzendPassword">
+                            <button type="submit" class="verzendPassword">Verzend</button>
+                        </article>
                     </form>
 
                 </article>
