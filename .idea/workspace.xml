@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="cc58a972-4e0f-45d8-ac23-3a39441caeac" name="Changes" comment="Wachtwoord vergeten knop grotendeels gemaakt. nog niet af.">
+    <list default="true" id="5b07cb9f-5789-4d0e-8b94-eadf8c1e9915" name="Changes" comment="sad">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/assets/css/login.css" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/css/login.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/login.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/assets/css/default.css" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/css/default.css" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,13 +21,13 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "WebServerToolWindowFactoryState": "false"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;
   }
-}]]></component>
+}</component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task id="LOCAL-00001" summary="idk test">
@@ -46,12 +45,21 @@
       <updated>1668798517822</updated>
     </task>
     <task active="true" id="Default" summary="Default task">
-      <changelist id="cc58a972-4e0f-45d8-ac23-3a39441caeac" name="Changes" comment="mijn css van oog (voor javaScript) aangepast naar wat ik alleen gebruik." />
+      <changelist id="5b07cb9f-5789-4d0e-8b94-eadf8c1e9915" name="Changes" comment="sad" />
       <created>1668929881993</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1668929881993</updated>
       <workItem from="1668929881993" duration="6599000" />
+      <workItem from="1668941865437" duration="12000" />
+      <workItem from="1668955909091" duration="617000" />
+      <workItem from="1668961998991" duration="72000" />
+      <workItem from="1668975215672" duration="1650000" />
+      <workItem from="1668984404885" duration="1030000" />
+      <workItem from="1668985794115" duration="546000" />
+      <workItem from="1669019872126" duration="92000" />
+      <workItem from="1669020607884" duration="239000" />
+      <workItem from="1669027648214" duration="1430000" />
     </task>
     <task id="LOCAL-00003" summary="Wachtwoord vergeten knop grotendeels gemaakt. nog niet af.">
       <created>1668934002501</created>
