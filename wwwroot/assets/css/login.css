@@ -69,7 +69,7 @@ heel het blokje van de login
 }
 
 /*Aanmelden button stylen*/
-.aanmelden {
+#aanmelden {
     background-color: #003580;
     border: none;
     border-radius: 8px;
@@ -79,7 +79,7 @@ heel het blokje van de login
     color: white;
 }
 
-.aanmelden:hover {
+#aanmelden:hover {
     text-shadow: 0 0 6px rgba(255, 255, 255, 1);
     cursor: pointer;
 }

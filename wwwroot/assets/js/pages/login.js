@@ -15,4 +15,13 @@ function off() {
     document.getElementById("overlay").style.display = "none";
 }
 
+document.addEventListener("DOMContentLoaded", function() {
+    document.querySelector("#loginButton").addEventListener("click", function() {
+        FYSCloud.Session.set("loggedin", true);
+
+        FYSCloud.URL.redirect("index.html");
+    });
+});
+
+
 
