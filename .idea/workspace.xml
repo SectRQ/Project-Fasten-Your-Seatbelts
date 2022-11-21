@@ -3,15 +3,26 @@
   <component name="ChangeListManager">
     <list default="true" id="cc58a972-4e0f-45d8-ac23-3a39441caeac" name="Changes" comment="Wachtwoord vergeten overlay volledig af alleen nog het css moet verbeterd worden.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/assets/css/login.css" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/css/login.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/login.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/login.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/login.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/travelers.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/travelers.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/app.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/app.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/config.dev.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/config.dev.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/config.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/config.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/config.live.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/config.live.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/config.mockup.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/config.mockup.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/contact.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/contact.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/index.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="JavaScript File" />
+        <option value="HTML File" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -20,17 +31,26 @@
     <option name="stateVersion" value="1" />
   </component>
   <component name="ProjectId" id="2Hnnn2aCdn4sHMdielf051VlFTz" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="1" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "DefaultHtmlFileTemplate": "HTML File",
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "WebServerToolWindowFactoryState": "false"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/wwwroot/assets/js/pages" />
+    </key>
+  </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task id="LOCAL-00001" summary="idk test">
@@ -54,6 +74,7 @@
       <option name="presentableId" value="Default" />
       <updated>1668929881993</updated>
       <workItem from="1668929881993" duration="8769000" />
+      <workItem from="1669028399368" duration="1807000" />
     </task>
     <task id="LOCAL-00003" summary="Wachtwoord vergeten knop grotendeels gemaakt. nog niet af.">
       <created>1668934002501</created>
