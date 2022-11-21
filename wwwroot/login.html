@@ -11,6 +11,10 @@
 
     <script src="https://cdn.fys.cloud/fyscloud/0.0.4/fyscloud.min.js"></script>
     <script src="assets/js/config.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script defer src="assets/js/pages/login.js"></script>
+
+
 </head>
 <body>
 <nav class="navbar">
@@ -49,7 +53,7 @@
             </h5>
         </section>
         <section class="fotoLogin">
-            <img src="assets/img/sier-foto.png" alt="" width="440px" height="300px" class="fotoLoginReal">
+            <img src="assets/img/walking.jpg" alt="" width="440px" height="300px" class="fotoLoginReal">
         </section>
     </article>
     <!--Het blokje van de logIn maken inslsf placeholdders en buttons-->
@@ -74,9 +78,9 @@
                             <span onclick="off()" id="leaveButton">X</span>
                         </div>
                         <br>
-                        <h5>Vul uw gegevens in en
+                        <h5>Vul uw mail in en verander
                             <br>
-                            bevestig het via uw mail.
+                            uw wachtwoord via uw mail.
                         </h5>
                     </article>
                     <!--                    onclick="off()"-->
@@ -87,16 +91,16 @@
                             <h6>Email:</h6>
                             <input type="email" class="placeHolerMailForget" placeholder="Email" required>
                         </article>
-                        <article class="password">
-                            <h6>Wachtwoord:</h6>
-                            <input type="password" id="placeHolerPasswordForget" placeholder="Nieuw wachtwoord"
-                                   required>
-                        </article>
-                        <article class="passwordRepeat">
-                            <h6>Herhaal wachtwoord:</h6>
-                            <input type="password" id="placeHolerPasswordForgetRepeat"
-                                   placeholder="Herhaal nieuw wachtwoord" required>
-                        </article>
+<!--                        <article class="password">-->
+<!--                            <h6>Wachtwoord:</h6>-->
+<!--                            <input type="password" id="placeHolerPasswordForget" placeholder="Nieuw wachtwoord"-->
+<!--                                   required>-->
+<!--                        </article>-->
+<!--                        <article class="passwordRepeat">-->
+<!--                            <h6>Herhaal wachtwoord:</h6>-->
+<!--                            <input type="password" id="placeHolerPasswordForgetRepeat"-->
+<!--                                   placeholder="Herhaal nieuw wachtwoord" required>-->
+<!--                        </article>-->
                         <article id="verzendPassword">
                             <button type="submit" class="verzendPassword">Verzend</button>
                         </article>
@@ -120,6 +124,6 @@
 <footer class="footer">
     <p>Aangedreven door corwithme</p>
 </footer>
-<script src="assets/js/pages/login.js"></script>
+
 </body>
 </html>
