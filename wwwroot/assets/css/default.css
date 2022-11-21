@@ -182,7 +182,6 @@ sub, sup {
 .grid-container {
     display: grid;
 }
-
 .pretty-title:before {
     display: inline;
     content: "";
