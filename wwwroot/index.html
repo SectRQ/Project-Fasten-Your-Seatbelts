@@ -4,236 +4,213 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home</title>
+
+    <!-- Stylesheets -->
     <link rel="stylesheet" href="assets/css/default.css">
     <link rel="stylesheet" href="assets/css/index.css">
+
+    <!-- Javascript -->
+    <script src="https://cdn.fys.cloud/fyscloud/0.0.4/fyscloud.min.js"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/pages/index.js"></script>
 </head>
 <body>
-<nav class="navbar">
-    <article class="top-navbar">
-        <header class="logo">
-            <h4>Corwithme</h4>
-        </header>
-        <article>
-            <a href="register.html">
-                <button class="btn btn-auth">Registreer</button>
-            </a>
-            <a href="login.html">
-                <button class="btn btn-auth">Log in</button>
-            </a>
-        </article>
+    <article class="hero">
+        <section class="container">
+            <header>
+                <h3>Zoek uw reismaatje</h3>
+                Het is niet waar u heen gaat, het is wie u naast u heeft.
+            </header>
+            <article>
+                <form action="travelers.html" class="filter">
+                    <select class="filter-input" name="privacy" id="privacy">
+                        <option value="">Kamer privacy</option>
+                        <option value="private">Alleen</option>
+                        <option value="shared">Gedeeld</option>
+                    </select>
+                    <select class="filter-input" name="budget" id="budget">
+                        <option value="">Budget</option>
+                        <option value="1000">0 - 1000</option>
+                        <option value="2000">1000 - 2000</option>
+                        <option value="3000">2000 - 3000</option>
+                        <option value="4000">3000 - 4000</option>
+                        <option value="5000">4000 - 5000</option>
+                        <option value="anders">Meer dan 5000</option>
+                    </select>
+                    <select class="filter-input filter-input-final" name="interests" id="interests" multiple>
+                        <option value="">Interesses</option>
+                        <option value="">Strand</option>
+                        <option value="">Winter</option>
+                        <option value="">Cultuur</option>
+                        <option value="">Bergen</option>
+                    </select>
+                    <button type="submit" class="btn btn-search">Zoeken</button>
+                </form>
+            </article>
+        </section>
     </article>
-    <article class="bottom-navbar container">
-        <ul class="navbar-links">
-            <li class="navbar-link"><a class="link selected" href="index.html">Home</a></li>
-            <li class="navbar-link"><a class="link" href="travelers.html">Reizigers</a></li>
-            <li class="navbar-link"><a class="link" href="about_us.html">Over ons</a></li>
-            <li class="navbar-link"><a class="link" href="contact.html">Contact</a></li>
-            <li class="navbar-link"><a class="link" href="admin.html">Admin</a></li>
-            <li class="navbar-link"><a class="link" href="profile.html">Profiel</a></li>
-        </ul>
-    </article>
-</nav>
-<article class="hero">
-    <section class="container">
-        <header>
-            <h3>Zoek uw reismaatje</h3>
-            Het is niet waar u heen gaat, het is wie u naast u heeft.
-        </header>
-        <article>
-            <form action="travelers.html" class="filter">
-                <select class="filter-input" name="privacy" id="privacy">
-                    <option value="">Kamer privacy</option>
-                    <option value="private">Alleen</option>
-                    <option value="shared">Gedeeld</option>
-                </select>
-                <select class="filter-input" name="budget" id="budget">
-                    <option value="">Budget</option>
-                    <option value="1000">0 - 1000</option>
-                    <option value="2000">1000 - 2000</option>
-                    <option value="3000">2000 - 3000</option>
-                    <option value="4000">3000 - 4000</option>
-                    <option value="5000">4000 - 5000</option>
-                    <option value="anders">Meer dan 5000</option>
-                </select>
-                <select class="filter-input filter-input-final" name="interests" id="interests" multiple>
-                    <option value="">Interesses</option>
-                    <option value="">Strand</option>
-                    <option value="">Winter</option>
-                    <option value="">Cultuur</option>
-                    <option value="">Bergen</option>
-                </select>
-                <button type="submit" class="btn btn-search">Zoeken</button>
-            </form>
-        </article>
-    </section>
-</article>
-<main class="content">
-    <section class="interests m-container">
-        <header>
-            <h4 class="pretty-title">Populaire Interesses</h4>
-        </header>
-        <article class="grid-container">
-            <a href="travelers.html">
-                <article class="grid-item">
-                    <figure>
-                        <img src="assets/img/interest-1.jpg" alt="Culturele activiteiten">
-                        <figcaption><b>Culturele activiteiten</b></figcaption>
-                    </figure>
-                </article>
-            </a>
-            <a href="travelers.html">
-                <article class="grid-item">
-                    <figure>
-                        <img src="assets/img/interest-2.jpg" alt="Skiën">
-                        <figcaption><b>Skiën</b></figcaption>
-                    </figure>
-                </article>
-            </a>
-            <a href="travelers.html">
-                <article class="grid-item">
-                    <figure>
-                        <img src="assets/img/interest-4.jpg" alt="Het strand">
-                        <figcaption><b>Voetbal</b></figcaption>
-                    </figure>
-                </article>
-            </a>
-            <a href="travelers.html">
-                <article class="grid-item">
-                    <figure>
-                        <img src="assets/img/interest-3.jpg" alt="Het strand">
-                        <figcaption><b>Het strand</b></figcaption>
-                    </figure>
-                </article>
-            </a>
-        </article>
-    </section>
-    <section class="travelers m-container">
-        <header>
-            <h4 class="pretty-title">Onlangs toegevoegde reizigers</h4>
-        </header>
-        <article class="grid-container">
-            <a href="profiel_match.html">
-                <article class="grid-item">
-                    <figure>
-                        <img src="assets/img/traveler-1.jpg" alt="Angela">
-                        <figcaption>
-                            <p><b>Angela</b></p>
-                            <sub>Nederland, Noord Holland</sub>
-                        </figcaption>
-                    </figure>
-                </article>
-            </a>
-            <a href="profiel_match.html">
-                <article class="grid-item">
-                    <figure>
-                        <img src="assets/img/traveler-3.jpg" alt="Miranda">
-                        <figcaption>
-                            <p><b>Miranda</b></p>
-                            <sub>Utrecht, Zeist</sub>
-                        </figcaption>
-                    </figure>
-                </article>
-            </a>
-            <a href="profiel_match.html">
-                <article class="grid-item">
-                    <figure>
-                        <img src="assets/img/traveler-5.jpg" alt="Sophie">
-                        <figcaption>
-                            <p><b>Sophie</b></p>
-                            <sub>Zeeland, Goes</sub>
-                        </figcaption>
-                    </figure>
-                </article>
-            </a>
-            <a href="profiel_match.html">
-                <article class="grid-item">
-                    <figure>
-                        <img src="assets/img/traveler-6.jpg" alt="Sophie">
-                        <figcaption>
-                            <p><b>Omar</b></p>
-                            <sub>Gelderland, Apeldoorn</sub>
-                        </figcaption>
-                    </figure>
-                </article>
-            </a>
-        </article>
-    </section>
-    <section class="certainties">
-        <article class="container">
-            <article class="security">
-                <figure class="icon">
-                    <img src="assets/img/icon-check.png" alt="Check icon" width="25">
-                </figure>
-                <header>
-                    <h6>Veiligheid</h6>
-                    <p>Uw veiligheid is altijd een prioriteit</p>
-                </header>
+    <main class="content">
+        <section class="interests m-container">
+            <header>
+                <h4 class="pretty-title">Populaire Interesses</h4>
+            </header>
+            <article class="grid-container">
+                <a href="travelers.html">
+                    <article class="grid-item">
+                        <figure>
+                            <img src="assets/img/interest-1.jpg" alt="Culturele activiteiten">
+                            <figcaption><b>Culturele activiteiten</b></figcaption>
+                        </figure>
+                    </article>
+                </a>
+                <a href="travelers.html">
+                    <article class="grid-item">
+                        <figure>
+                            <img src="assets/img/interest-2.jpg" alt="Skiën">
+                            <figcaption><b>Skiën</b></figcaption>
+                        </figure>
+                    </article>
+                </a>
+                <a href="travelers.html">
+                    <article class="grid-item">
+                        <figure>
+                            <img src="assets/img/interest-4.jpg" alt="Het strand">
+                            <figcaption><b>Voetbal</b></figcaption>
+                        </figure>
+                    </article>
+                </a>
+                <a href="travelers.html">
+                    <article class="grid-item">
+                        <figure>
+                            <img src="assets/img/interest-3.jpg" alt="Het strand">
+                            <figcaption><b>Het strand</b></figcaption>
+                        </figure>
+                    </article>
+                </a>
             </article>
-            <article class="security">
-                <figure class="icon">
-                    <img src="assets/img/icon-check.png" alt="Check icon" width="25">
-                </figure>
-                <header>
-                    <h6>Advertenties</h6>
-                    <p>Geen zinloze advertenties</p>
-                </header>
+        </section>
+        <section class="travelers m-container">
+            <header>
+                <h4 class="pretty-title">Onlangs toegevoegde reizigers</h4>
+            </header>
+            <article class="grid-container">
+                <a href="profiel_match.html">
+                    <article class="grid-item">
+                        <figure>
+                            <img src="assets/img/traveler-1.jpg" alt="Angela">
+                            <figcaption>
+                                <p><b>Angela</b></p>
+                                <sub>Nederland, Noord Holland</sub>
+                            </figcaption>
+                        </figure>
+                    </article>
+                </a>
+                <a href="profiel_match.html">
+                    <article class="grid-item">
+                        <figure>
+                            <img src="assets/img/traveler-3.jpg" alt="Miranda">
+                            <figcaption>
+                                <p><b>Miranda</b></p>
+                                <sub>Utrecht, Zeist</sub>
+                            </figcaption>
+                        </figure>
+                    </article>
+                </a>
+                <a href="profiel_match.html">
+                    <article class="grid-item">
+                        <figure>
+                            <img src="assets/img/traveler-5.jpg" alt="Sophie">
+                            <figcaption>
+                                <p><b>Sophie</b></p>
+                                <sub>Zeeland, Goes</sub>
+                            </figcaption>
+                        </figure>
+                    </article>
+                </a>
+                <a href="profiel_match.html">
+                    <article class="grid-item">
+                        <figure>
+                            <img src="assets/img/traveler-6.jpg" alt="Sophie">
+                            <figcaption>
+                                <p><b>Omar</b></p>
+                                <sub>Gelderland, Apeldoorn</sub>
+                            </figcaption>
+                        </figure>
+                    </article>
+                </a>
             </article>
-            <article class="security">
-                <figure class="icon">
-                    <img src="assets/img/icon-check.png" alt="Check icon" width="25">
-                </figure>
-                <header>
-                    <h6>Reizigers</h6>
-                    <p>Meer dan 2000 reizigers</p>
-                </header>
+        </section>
+        <section class="certainties">
+            <article class="container">
+                <article class="security">
+                    <figure class="icon">
+                        <img src="assets/img/icon-check.png" alt="Check icon" width="25">
+                    </figure>
+                    <header>
+                        <h6>Veiligheid</h6>
+                        <p>Uw veiligheid is altijd een prioriteit</p>
+                    </header>
+                </article>
+                <article class="security">
+                    <figure class="icon">
+                        <img src="assets/img/icon-check.png" alt="Check icon" width="25">
+                    </figure>
+                    <header>
+                        <h6>Advertenties</h6>
+                        <p>Geen zinloze advertenties</p>
+                    </header>
+                </article>
+                <article class="security">
+                    <figure class="icon">
+                        <img src="assets/img/icon-check.png" alt="Check icon" width="25">
+                    </figure>
+                    <header>
+                        <h6>Reizigers</h6>
+                        <p>Meer dan 2000 reizigers</p>
+                    </header>
+                </article>
             </article>
-        </article>
-    </section>
-    <section class="faq m-container">
-        <header>
-            <h4 class="pretty-title">Veelgestelde vragen</h4>
-        </header>
-        <article class="grid-container">
-            <article class="grid-item">
-                <header>
-                    <h6>Wat moet ik doen als ik niet kan inloggen?</h6>
-                    <p>
-                        Als u niet kunt inloggen, bestaat de mogelijkheid om via het knopje vergeten in te loggen uw
-                        wachtwoord te wijzigen. Zo niet kunt u ons bereiken via het contactformulier, of eventueel ons
-                        bellen.
-                    </p>
-                </header>
+        </section>
+        <section class="faq m-container">
+            <header>
+                <h4 class="pretty-title">Veelgestelde vragen</h4>
+            </header>
+            <article class="grid-container">
+                <article class="grid-item">
+                    <header>
+                        <h6>Wat moet ik doen als ik niet kan inloggen?</h6>
+                        <p>
+                            Als u niet kunt inloggen, bestaat de mogelijkheid om via het knopje vergeten in te loggen uw
+                            wachtwoord te wijzigen. Zo niet kunt u ons bereiken via het contactformulier, of eventueel ons
+                            bellen.
+                        </p>
+                    </header>
+                </article>
+                <article class="grid-item">
+                    <header>
+                        <h6>Hoe pas ik mijn profiel aan?</h6>
+                        <p>
+                            U kunt via het knopje bewerken aanpassingen maken aan uw profielpagina. Deze vindt u rechtsboven
+                            in
+                            het scherm. Zo niet kunt u Ons bereiken via het contactformulier, of eventueel ons bellen.
+                        </p>
+                    </header>
+                </article>
+                <article class="grid-item">
+                    <header>
+                        <h6>Hoe pas ik mijn profiel aan?</h6>
+                        <p>
+                            U kunt simpelweg via de profiel van de ongepast gedrag vertonende reiziger deze rapporteren,
+                            dank
+                            kijken wij naar de situatie. Zo niet kunt u Ons bereiken via het contactformulier, of eventueel
+                            ons
+                            bellen.
+                        </p>
+                    </header>
+                </article>
             </article>
-            <article class="grid-item">
-                <header>
-                    <h6>Hoe pas ik mijn profiel aan?</h6>
-                    <p>
-                        U kunt via het knopje bewerken aanpassingen maken aan uw profielpagina. Deze vindt u rechtsboven
-                        in
-                        het scherm. Zo niet kunt u Ons bereiken via het contactformulier, of eventueel ons bellen.
-                    </p>
-                </header>
-            </article>
-            <article class="grid-item">
-                <header>
-                    <h6>Hoe pas ik mijn profiel aan?</h6>
-                    <p>
-                        U kunt simpelweg via de profiel van de ongepast gedrag vertonende reiziger deze rapporteren,
-                        dank
-                        kijken wij naar de situatie. Zo niet kunt u Ons bereiken via het contactformulier, of eventueel
-                        ons
-                        bellen.
-                    </p>
-                </header>
-            </article>
-        </article>
-    </section>
-<!--    <section class="quote m-container text-center">-->
-<!--        <q class="quote">Het is niet waar u heen gaat, het is wie u naast u heeft.</q>-->
-<!--    </section>-->
-</main>
-<footer class="footer">
-    <p>Aangedreven door corwithme</p>
-</footer>
+        </section>
+    </main>
 </body>
 </html>
