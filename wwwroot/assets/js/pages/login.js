@@ -1,27 +1,30 @@
-const passwordField = document.querySelector("#placeHolerPassword");
-const eyeIcon = document.querySelector("#eye");
 
-eyeIcon.addEventListener("click", function () {
-    this.classList.toggle("bi-eye");
-    const type = passwordField.getAttribute("type") === "password" ? "text" : "password";
-    passwordField.setAttribute("type", type);
-});
+    const passwordField = document.querySelector("#placeHolerPassword");
+    const eyeIcon = document.querySelector("#eye");
 
-function on() {
-    document.getElementById("overlay").style.display = "block";
-}
+    eyeIcon.addEventListener("click", function () {
+        this.classList.toggle("bi-eye");
+        const type = passwordField.getAttribute("type") === "password" ? "text" : "password";
+        passwordField.setAttribute("type", type);
+    });
 
-function off() {
-    document.getElementById("overlay").style.display = "none";
-}
+    function on() {
+        document.getElementById("overlay").style.display = "block";
+    }
 
-document.addEventListener("DOMContentLoaded", function() {
-    document.querySelector("#loginButton").addEventListener("click", function() {
+    function off() {
+        document.getElementById("overlay").style.display = "none";
+    }
+
+
+    // naar index pagina gaan als je klikt op aanmelden.
+    document.getElementById("aanmelden").addEventListener("click", function () {
         FYSCloud.Session.set("loggedin", true);
-
         FYSCloud.URL.redirect("index.html");
     });
-});
+
+
+
 
 
 

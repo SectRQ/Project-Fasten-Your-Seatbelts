@@ -47,7 +47,7 @@ heel het blokje van de login
 }
 
 /*Account aanmaken button stylen*/
-.makeAccount {
+.login {
     background-color: #5FA8D3;
     border: none;
     text-align: center;
@@ -59,7 +59,7 @@ heel het blokje van de login
     border-radius: 4px;
 }
 
-.makeAccount:hover {
+.login:hover {
     text-shadow: 0 0 6px rgba(255, 255, 255, 1);
 }
 
