@@ -5,8 +5,13 @@
     text-decoration: underline;
     text-align: center;
     transform: translateX(-50%);
+
 }
 
 body {
     background-color: lightblue;
+}
+
+.geboorteDatum {
+    height: 100px;
 }
