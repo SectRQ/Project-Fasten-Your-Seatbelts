@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="cc58a972-4e0f-45d8-ac23-3a39441caeac" name="Changes" comment="Footer en header dynamisch toegevoegd">
+    <list default="true" id="cc58a972-4e0f-45d8-ac23-3a39441caeac" name="Changes" comment="&#10;.\">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/_header.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/_header.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/index.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -37,7 +40,10 @@
     &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;
   }
 }</component>
   <component name="RecentsManager">
@@ -70,6 +76,8 @@
       <workItem from="1668929881993" duration="8769000" />
       <workItem from="1669028399368" duration="2434000" />
       <workItem from="1669032684199" duration="14000" />
+      <workItem from="1669032741384" duration="5524000" />
+      <workItem from="1669061831973" duration="2836000" />
     </task>
     <task id="LOCAL-00003" summary="Wachtwoord vergeten knop grotendeels gemaakt. nog niet af.">
       <created>1668934002501</created>
@@ -106,7 +114,14 @@
       <option name="project" value="LOCAL" />
       <updated>1669032510370</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="Footer en header dynamisch toegevoegd">
+      <created>1669032748615</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1669032748615</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
