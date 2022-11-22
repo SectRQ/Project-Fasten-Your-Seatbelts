@@ -1,32 +1,67 @@
+
+
+
 const supportsTemplate = function() {
     //create a template element and make sure it has a 'content' property
     return 'content' in document.createElement('template');
 }
 
 document.addEventListener('DOMContentLoaded',async function () {
+
+    try {
+        const sqlData = await FYSCloud.API.queryDatabase("SELECT * FROM  fys_is106_4_local.traveler;");
+
+        handleData(sqlData);
+    } catch (reason) {
+        console.log(reason);
+    }
+
+
+    //Get the same accommodations again, but this time from a local JSON-file.
+    try {
+        const jsonData = await FYSCloud.Utils.fetchJson("data/ fys_is106_4_local.traveler;.json");
+
+        handleData(jsonData);
+    } catch (reason) {
+        console.log(reason);
+    }
+    function handleData(data) {
+    const template = document.querySelector("#template").innerHTML;
+        const match = data[i];
+        template.dataset.id = match.id;
+
     if (supportsTemplate()) {
 
         let t1, t2, div1, div2, cln
         t1 = document.getElementById('grid-container');
         div1 = document.querySelector('.card');
         for (let i = 0; i < 8; i++) {
-            console.log('Templates are supported.');
-            let temp = document.getElementById('template');
-            let content = temp.content;
-            console.log(content);
-            document.body.appendChild(content.cloneNode(true));
+            const template = FYSCloud.Utils.parseHtml(template)[0];
+            const match = data[i];
+            matchTemplate.dataset.id = match.id;
+
+            template.querySelector(".namen").innerHTML = match.naam;
+            template.querySelector(".locatie").innerHTML = match.plaats;
+            template.querySelector(".locatie").innerHTML = match.land;
+            template.querySelector(".datumalles").innerHTML = new Date(match.beschikbaarVanaf).toLocaleDateString();
+
+            template.addEventListener("click", function () {
+                const matchId = this.dataset.id;
+
+                FYSCloud.URL.redirect("travelers.html", {
+                    id: matchId
+                });
+            });
+
+            document.querySelector(".matches").appendChild(matchTemplate);
+        }
+
+
+    }
 
         }
-    }
-        //We can use the template element in our HTML
-        console.log('Templates are supported.');
-        let temp = document.getElementById('template');
-        let content = temp.content;
-        console.log(content);
+    })
 
-
-
-    } )
 
 
 
