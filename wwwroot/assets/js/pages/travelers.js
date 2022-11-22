@@ -1,80 +1,99 @@
+const supportsTemplate = function() {
+    //create a template element and make sure it has a 'content' property
+    return 'content' in document.createElement('template');
+}
+
+document.addEventListener('DOMContentLoaded',async function () {
+    if (supportsTemplate()) {
+
+        let t1, t2, div1, div2, cln
+        t1 = document.getElementById('grid-container');
+        div1 = document.querySelector('.card');
+        for (let i = 0; i < 8; i++) {
+            console.log('Templates are supported.');
+            let temp = document.getElementById('template');
+            let content = temp.content;
+            console.log(content);
+            document.body.appendChild(content.cloneNode(true));
+
+        }
+    }
+        //We can use the template element in our HTML
+        console.log('Templates are supported.');
+        let temp = document.getElementById('template');
+        let content = temp.content;
+        console.log(content);
+
+
+
+    } )
+
+
+
+/*
+const init = function() {
+    let t1, t2, div1, temp, div2, cln
+    t1 = document.getElementById('grid-container');
+    t2 = document.getElementById('target2');
+
+    div1 = document.querySelector('.card');
+    for (let i = 0; i < 8; i++) {
+        t1.appendChild(div1.cloneNode(true));
+
+    }
+}
+    document.addEventListener('DOMContentLoaded', init)
+*/
 
 
 /*
 
-function showicon(){
+document.addEventListener("DOMContentLoaded", async function () {
+    //Do a SQL-query to get all accommodations from the database
+    try {
+        const sqlData = await FYSCloud.API.queryDatabase("SELECT * FROM ");
 
-    const username=document.querySelector(".username").value;
-const img =document.querySelector(".imgx")
+        handleData(sqlData);
+    } catch (reason) {
+        console.log(reason);
+    }
 
-    if(username.length<=0) document.body.classList.remove(".active");
-else document.body.classList.add("active");
+    //Get the same accommodations again, but this time from a local JSON-file.
+    try {
+        const jsonData = await FYSCloud.Utils.fetchJson("data/accommodations.json");
 
-img.addEventListener("click",() => {
-document.querySelector("click",() =>{
-document.querySelector(".username").value ="";
-document.body.classList.remove("active");
+        handleData(jsonData);
+    } catch (reason) {
+        console.log(reason);
 
-})
+    }
 
+    //Add each accommodation to the page using a template
+    function handleData(data) {
+        const template = document.querySelector("#matchTemplate").innerHTML;
 
-})}
+        for (let i = 0; i < data.length; i++) {
+            const template1 = FYSCloud.Utils.parseHtml(template)[0];
+            const match = data[i];
 
+            template1.dataset.id = match.id;
+
+            template1.querySelector(".namen").innerHTML = match.naam;
+            template1.querySelector(".locatie").innerHTML = match.plaats;
+
+            template1.querySelector(".date").innerHTML = new Date(match.beschikbaarVanaf).toLocaleDateString();
+            template1.querySelector(".numberOfPersons").innerHTML = match.minimaalAantalPersonen;
+
+            template1.addEventListener("click", function () {
+                const matchId = this.dataset.id;
+
+                FYSCloud.URL.redirect("match.html", {
+                    id: matchId
+                });
+            });
+
+            document.querySelector(".matches").appendChild(template1);
+        }
+    }
+});
 */
-
-/*
-
-const search = ()=>{
-const searchbox=document.getElementById("search-item").value.toUpperCase();
-const storeitems=document.getElementById("gridcontainer")
-const product=document.querySelectorAll("card")
-const pname=storeitems.getElementsByTagName("h4")
-
-
-for (var i=0; i<pname.length; i++){
-    let match=product[i].getElementsByTagName('h2')[0];
-
-if(match){
-    let textvalue= match.textContent || match.innerHTML
-
-if(textvalue.toUpperCase().indexOf(searchbox) > -1){
-    product[i].style.display="";
-}else {
-    product[i].style.display="none";
-}
-
-}
-
-}
-
-}
-
-
-*/
-
-/*
-
-
-document.getElementById("activity1").innerHTML =
-    Math.floor(Math.random() * 101);
-*/
-
-
-//
-//
-//
-//
-// $(window).load(function(){
-//     $(".col-3 input").val("");
-//
-//     $(".input-effect input").focusout(function(){
-//         if($(this).val() != ""){
-//             $(this).addClass("has-content");
-//         }else{
-//             $(this).removeClass("has-content");
-//         }
-//     })
-// });
-
-
-
