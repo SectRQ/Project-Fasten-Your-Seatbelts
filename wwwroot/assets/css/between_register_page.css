@@ -1,5 +1,12 @@
-h2 {
+.verifyText{
     top: 50%;
+    position: absolute;
     left: 50%;
-    color: red;
+    text-decoration: underline;
+    text-align: center;
+    transform: translateX(-50%);
+}
+
+body {
+    background-color: lightblue;
 }

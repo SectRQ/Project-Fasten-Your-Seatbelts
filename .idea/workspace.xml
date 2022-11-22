@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="cc58a972-4e0f-45d8-ac23-3a39441caeac" name="Changes" comment="cs van js map naar cs map verplaatst">
+    <list default="true" id="cc58a972-4e0f-45d8-ac23-3a39441caeac" name="Changes" comment="Button gefixt van register page">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/assets/css/register.css" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/css/register.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/assets/css/between_register_page.css" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/css/between_register_page.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/between_register_page.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/between_register_page.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -14,8 +15,8 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="JavaScript File" />
-        <option value="HTML File" />
         <option value="CSS File" />
+        <option value="HTML File" />
       </list>
     </option>
   </component>
@@ -74,7 +75,7 @@
       <workItem from="1668929881993" duration="8769000" />
       <workItem from="1669028399368" duration="2434000" />
       <workItem from="1669032684199" duration="14000" />
-      <workItem from="1669110752895" duration="3366000" />
+      <workItem from="1669110752895" duration="4671000" />
     </task>
     <task id="LOCAL-00003" summary="Wachtwoord vergeten knop grotendeels gemaakt. nog niet af.">
       <created>1668934002501</created>
@@ -146,7 +147,14 @@
       <option name="project" value="LOCAL" />
       <updated>1669129781780</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="Button gefixt van register page">
+      <created>1669130353873</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1669130353873</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -174,6 +182,7 @@
     <MESSAGE value="Kleine aanpassing" />
     <MESSAGE value="Naam veranderd en login css weg van mijn register page" />
     <MESSAGE value="cs van js map naar cs map verplaatst" />
-    <option name="LAST_COMMIT_MESSAGE" value="cs van js map naar cs map verplaatst" />
+    <MESSAGE value="Button gefixt van register page" />
+    <option name="LAST_COMMIT_MESSAGE" value="Button gefixt van register page" />
   </component>
 </project>
