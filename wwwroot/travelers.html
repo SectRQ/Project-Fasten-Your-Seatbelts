@@ -21,33 +21,6 @@
     <!--Log in, registreer en logo-->
 </head>
 <body>
-<nav class="navbar">
-    <article class="top-navbar">
-        <header class="logo">
-            <h4>Corwithme</h4>
-        </header>
-        <article>
-            <a href="register.html">
-                <button class="btn btn-auth">Registreer</button>
-            </a>
-            <a href="login.html">
-                <button class="btn btn-auth">Log in</button>
-            </a>
-        </article>
-    </article>
-
-    <!--Navigation links-->
-    <article class="bottom-navbar container">
-        <ul class="navbar-links">
-            <li class="navbar-link"><a class="link" href="index.html">Home</a></li>
-            <li class="navbar-link"><a class="link selected" href="travelers.html">Reizigers</a></li>
-            <li class="navbar-link"><a class="link" href="about_us.html">Over ons</a></li>
-            <li class="navbar-link"><a class="link" href="contact.html">Contact</a></li>
-            <li class="navbar-link"><a class="link" href="admin.html">Admin</a></li>
-            <li class="navbar-link"><a class="link" href="profile.html">Profiel</a></li>
-        </ul>
-    </article>
-</nav>
 <main class="s-container">
     <aside class="sidebar">
         <form action="/">
@@ -136,7 +109,9 @@
     </aside>
     <!--Kaarten -->
     <section class="content">
-        <article class="grid-container">
+
+        <article class="grid-container" id="grid-container">
+            <template id="template">
             <div class="card">
                 <div class="img">
                     <img src="assets/img/travelers24.png" alt="Profiel" id="img24">
@@ -161,11 +136,13 @@
 
                 </div>
             </div>
-            <div class="card">
+</template>
+
+           <!-- <div class="card">
                 <div class="img">
                     <img src="assets/img/travelers23.png" alt="Profiel">
                 </div>
-                <!--Kaart van een persoon-->
+                &lt;!&ndash;Kaart van een persoon&ndash;&gt;
                 <div class="card-container">
                     <h4><b>Victoria Fruit</b></h4>
 
@@ -186,12 +163,12 @@
 
 
                 </div>
-            </div>
-            <div class="card">
+            </div>-->
+          <!--  <div class="card">
                 <div class="img">
                     <img src="assets/img/travelers2.png" alt="Profiel" id="img2">
                 </div>
-                <!--Kaart van een persoon-->
+                &lt;!&ndash;Kaart van een persoon&ndash;&gt;
                 <div class="card-container">
                     <h4><b>Niko Amstel</b></h4>
 
@@ -215,7 +192,7 @@
                 <div class="img">
                     <img src="assets/img/travelers3.png" alt="Profiel">
                 </div>
-                <!--Kaart van een persoon-->
+                &lt;!&ndash;Kaart van een persoon&ndash;&gt;
                 <div class="card-container">
                     <h4><b>Hans van Trouw</b></h4>
 
@@ -233,7 +210,7 @@
                     </div>
                 </div>
             </div>
-            <!--Kaart van een persoon-->
+            &lt;!&ndash;Kaart van een persoon&ndash;&gt;
             <div class="card">
                 <div class="img">
                     <img src="assets/img/travelers20.png" alt="Profiel" id="img20">
@@ -259,7 +236,7 @@
                 <div class="img">
                     <img src="assets/img/travelers15.png" alt="Profiel" id="img15">
                 </div>
-                <!--Kaart van een persoon-->
+                &lt;!&ndash;Kaart van een persoon&ndash;&gt;
                 <div class="card-container">
                     <h4><b>Pieter mietha</b></h4>
 
@@ -277,7 +254,7 @@
                     </div>
                 </div>
             </div>
-            <!--Kaart van een persoon-->
+            &lt;!&ndash;Kaart van een persoon&ndash;&gt;
             <div class="card">
                 <div class="img">
                     <img src="assets/img/travelers8.png" alt="Profiel">
@@ -300,7 +277,7 @@
                     </div>
                 </div>
             </div>
-            <!--Kaart van een persoon-->
+            &lt;!&ndash;Kaart van een persoon&ndash;&gt;
             <div class="card">
                 <div class="img">
                     <img src="assets/img/travelers9.png" alt="Profiel">
@@ -325,7 +302,7 @@
                 <div class="img">
                     <img src="assets/img/travelers.png" alt="Profiel">
                 </div>
-                <!--Kaart van een persoon-->
+                &lt;!&ndash;Kaart van een persoon&ndash;&gt;
                 <div class="card-container">
                     <h4><b>Albert Einsteijn</b></h4>
 
@@ -342,7 +319,7 @@
                         <button class="btn btn-profile"><span>Profiel Inzien</span></button>
                     </div>
                 </div>
-            </div>
+            </div>-->
         </article>
         <!--Pagination-->
         <div class="pagination">
@@ -360,10 +337,7 @@
     </section>
 
 </main>
-<!--Footer-->
-<footer class="footer">
-    <p>Aangedreven door corwithme</p>
-</footer>
+
 <script src="assets/js/pages/travelers.js"></script>
 </body>
 </html>

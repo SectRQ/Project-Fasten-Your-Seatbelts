@@ -163,7 +163,7 @@
 }
 
 .grid-container {
-    grid-template-columns: auto auto auto;
+    grid-template-columns:auto auto auto;
     grid-gap: 10px;
 }
 
@@ -704,6 +704,3 @@ input[type="text"] {
     height: 100%;
     transition: 0.4s;
 }
-
-
-

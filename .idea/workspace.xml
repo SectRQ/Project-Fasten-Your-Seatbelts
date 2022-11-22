@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="5b07cb9f-5789-4d0e-8b94-eadf8c1e9915" name="Changes" comment="sad">
+    <list default="true" id="5b07cb9f-5789-4d0e-8b94-eadf8c1e9915" name="Changes" comment="sadlsdi">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/wwwroot/assets/css/travelers.css" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/css/travelers.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/travelers.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/travelers.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/wwwroot/travelers.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/travelers.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -60,7 +61,11 @@
       <workItem from="1668985794115" duration="546000" />
       <workItem from="1669019872126" duration="92000" />
       <workItem from="1669020607884" duration="239000" />
-      <workItem from="1669027648214" duration="3273000" />
+      <workItem from="1669027648214" duration="4375000" />
+      <workItem from="1669042569446" duration="1321000" />
+      <workItem from="1669055955193" duration="5827000" />
+      <workItem from="1669106076357" duration="2328000" />
+      <workItem from="1669117608052" duration="2084000" />
     </task>
     <task id="LOCAL-00003" summary="Wachtwoord vergeten knop grotendeels gemaakt. nog niet af.">
       <created>1668934002501</created>
@@ -83,7 +88,14 @@
       <option name="project" value="LOCAL" />
       <updated>1669029676355</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="sadlsdi">
+      <created>1669032861718</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1669032861718</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -105,6 +117,7 @@
     <MESSAGE value="mijn css van oog (voor javaScript) aangepast naar wat ik alleen gebruik." />
     <MESSAGE value="Wachtwoord vergeten knop grotendeels gemaakt. nog niet af." />
     <MESSAGE value="sad" />
-    <option name="LAST_COMMIT_MESSAGE" value="sad" />
+    <MESSAGE value="sadlsdi" />
+    <option name="LAST_COMMIT_MESSAGE" value="sadlsdi" />
   </component>
 </project>
