@@ -166,3 +166,19 @@ hr {
 .registeerText {
     color: darkblue;
 }
+
+.makeAccount {
+    background-color: #5FA8D3;
+    border: none;
+    text-align: center;
+    padding: 10px 75px 10px 75px;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+    max-width: 319px;
+    border-radius: 4px;
+}
+
+.makeAccount:hover{
+    text-shadow: 0 0 6px rgba(255, 255, 255, 1);
+}
