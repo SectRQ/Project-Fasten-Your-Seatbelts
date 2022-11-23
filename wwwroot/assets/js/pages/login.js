@@ -1,4 +1,10 @@
 
+
+document.getElementById("aanmelden").addEventListener("click", function () {
+    FYSCloud.Session.set("loggedin", true);
+    FYSCloud.URL.redirect("index.html");
+});
+
     const passwordField = document.querySelector("#placeHolerPassword");
     const eyeIcon = document.querySelector("#eye");
 
@@ -18,10 +24,7 @@
 
 
     // naar index pagina gaan als je klikt op aanmelden.
-    document.getElementById("aanmelden").addEventListener("click", function () {
-        FYSCloud.Session.set("loggedin", true);
-        FYSCloud.URL.redirect("index.html");
-    });
+
 
 
 
