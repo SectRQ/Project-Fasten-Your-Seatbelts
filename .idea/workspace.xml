@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="5b07cb9f-5789-4d0e-8b94-eadf8c1e9915" name="Changes" comment="testen met code schoonmaken">
+    <list default="true" id="5b07cb9f-5789-4d0e-8b94-eadf8c1e9915" name="Changes" comment="a">
+      <change afterPath="$PROJECT_DIR$/wwwroot/assets/templates/cardTemplate.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/travelers.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/travelers.js" afterDir="false" />
     </list>
@@ -9,6 +10,13 @@
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="HTML File" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -23,6 +31,7 @@
   </component>
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
+    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
     &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;
@@ -66,6 +75,12 @@
       <workItem from="1669117608052" duration="7452000" />
       <workItem from="1669129207977" duration="1057000" />
       <workItem from="1669130518785" duration="271000" />
+      <workItem from="1669137330190" duration="773000" />
+      <workItem from="1669196195287" duration="765000" />
+      <workItem from="1669196996240" duration="146000" />
+      <workItem from="1669198622381" duration="673000" />
+      <workItem from="1669213632620" duration="3121000" />
+      <workItem from="1669230257005" duration="2515000" />
     </task>
     <task id="LOCAL-00003" summary="Wachtwoord vergeten knop grotendeels gemaakt. nog niet af.">
       <created>1668934002501</created>
@@ -102,7 +117,14 @@
       <option name="project" value="LOCAL" />
       <updated>1669121273396</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="a">
+      <created>1669137372803</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1669137372803</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -126,6 +148,7 @@
     <MESSAGE value="sad" />
     <MESSAGE value="sadlsdi" />
     <MESSAGE value="testen met code schoonmaken" />
-    <option name="LAST_COMMIT_MESSAGE" value="testen met code schoonmaken" />
+    <MESSAGE value="a" />
+    <option name="LAST_COMMIT_MESSAGE" value="a" />
   </component>
 </project>

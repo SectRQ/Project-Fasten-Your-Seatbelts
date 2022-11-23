@@ -1,12 +1,12 @@
+// const supportsTemplate = function () {
+//     //create a template element and make sure it has a 'content' property
+//     return 'content' in document.createElement('template');
+// }
 
 
 
-const supportsTemplate = function() {
-    //create a template element and make sure it has a 'content' property
-    return 'content' in document.createElement('template');
-}
 
-document.addEventListener('DOMContentLoaded',async function () {
+document.addEventListener('DOMContentLoaded', async function () {
 
     try {
         const sqlData = await FYSCloud.API.queryDatabase("SELECT * FROM  fys_is106_4_local.traveler;");
@@ -25,42 +25,60 @@ document.addEventListener('DOMContentLoaded',async function () {
     } catch (reason) {
         console.log(reason);
     }
-    function handleData(data) {
-    const template = document.querySelector("#template").innerHTML;
-        const match = data[i];
-        template.dataset.id = match.id;
 
-    if (supportsTemplate()) {
+    async function handleData(data) {
+        console.log(data)
 
-        let t1, t2, div1, div2, cln
-        t1 = document.getElementById('grid-container');
-        div1 = document.querySelector('.card');
-        for (let i = 0; i < 8; i++) {
-            const template = FYSCloud.Utils.parseHtml(template)[0];
-            const match = data[i];
-            matchTemplate.dataset.id = match.id;
+        const userTemplate = document.querySelector("#template").innerHTML;
 
-            template.querySelector(".namen").innerHTML = match.naam;
-            template.querySelector(".locatie").innerHTML = match.plaats;
-            template.querySelector(".locatie").innerHTML = match.land;
-            template.querySelector(".datumalles").innerHTML = new Date(match.beschikbaarVanaf).toLocaleDateString();
+        // const match = data[i];
+        // template.dataset.id = match.id;
 
-            template.addEventListener("click", function () {
-                const matchId = this.dataset.id;
+        // if (supportsTemplate()) {
+            let t1, t2, div1, div2, cln
+            t1 = document.getElementById('grid-container');
+            div1 = document.querySelector('.card');
 
-                FYSCloud.URL.redirect("travelers.html", {
-                    id: matchId
+            for (let i = 0; i < 8; i++) {
+                const template = FYSCloud.Utils.parseHtml(userTemplate)[0];
+
+                t1.appendChild(template)
+
+                console.log(template)
+
+
+                const match = data[i];
+                matchTemplate.dataset.id = match.id;
+
+                template.querySelector(".namen").innerHTML = match.name;
+                template.querySelector(".locatie").innerHTML = match.location;
+                template.querySelector(".leeftijd").innerHTML = match.date_of_birth;
+                template.querySelector(".datumalles").innerHTML = new Date(match.beschikbaarVanaf).toLocaleDateString();
+
+                template.addEventListener("click", function () {
+                    const matchId = this.dataset.id;
+
+                    FYSCloud.URL.redirect("travelers.html", {
+                        id: matchId
+                    });
                 });
-            });
 
-            document.querySelector(".matches").appendChild(matchTemplate);
-        }
+                document.querySelector(".matches").appendChild(matchTemplate);
+            }
 
+
+        // }
 
     }
+})
 
-        }
-    })
+
+
+
+
+
+
+
 
 
 
