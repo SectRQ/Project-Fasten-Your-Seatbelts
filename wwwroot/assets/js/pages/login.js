@@ -5,7 +5,9 @@ document.getElementById("aanmelden").addEventListener("click", function () {
     FYSCloud.URL.redirect("index.html");
 });
 
-    const passwordField = document.querySelector("#placeHolerPassword");
+
+
+   const passwordField = document.querySelector("#placeHolerPassword");
     const eyeIcon = document.querySelector("#eye");
 
     eyeIcon.addEventListener("click", function () {
