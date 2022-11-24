@@ -33,6 +33,10 @@ document.querySelector("#makeAccount").addEventListener('click', async function 
         return;
     }
 
+    if (wachtwoord !== wachtwoordRepeat) {
+        alert("Wachtwoorden komen niet met elkaar overeen!")
+        return;
+    }
 
 
     if (email || naam|| achternaam|| wachtwoord|| wachtwoordRepeat|| geboorteDatum) {
