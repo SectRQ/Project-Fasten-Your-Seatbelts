@@ -33,32 +33,32 @@ document.querySelector("#makeAccount").addEventListener('click', async function 
         return;
     }
 
+
+
     if (email || naam|| achternaam|| wachtwoord|| wachtwoordRepeat|| geboorteDatum) {
         alert("Verifieer uw account via uw mail");
-        return;
+
+        FYSCloud.API.sendEmail({
+            from: {
+                name: "CorWithMe",
+                address: "group@fys.cloud"
+            },
+            to: [
+                {
+                    name: naam, achternaam,
+                    address: email,
+                    text: "lol",
+                    subject: "RE: Verifieer je account",
+                    html: "<h1>Hello Lennard!</h1><p>This is an email :)</p>",
+
+                }
+            ]
+        }).then(function (data) {
+            console.log('data');
+        }).catch(function (err) {
+            console.log(err);
+        });
     }
-
-
-    FYSCloud.API.sendEmail({
-        from: {
-            name: "CorWithMe",
-            address: "group@fys.cloud"
-        },
-        to: [
-            {
-                name: naam, achternaam,
-                address: email,
-                text: "lol",
-                subject: "RE: Verifieer je account",
-                html: "<h1>Hello Lennard!</h1><p>This is an email :)</p>",
-
-            }
-        ]
-    }).then(function (data) {
-        console.log('data');
-    }).catch(function (err) {
-        console.log(err);
-    });
 
     // try {
     //     const emailResponse = FYSCloud.API.sendEmail({
