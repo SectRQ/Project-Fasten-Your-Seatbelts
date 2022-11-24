@@ -25,6 +25,7 @@ document.querySelector("#makeAccount").addEventListener('click', async function 
     const wachtwoord = document.querySelector('#placeHolerPassword').value;
     const wachtwoordRepeat = document.querySelector('#placeHolerPasswordRepeat').value;
     const geboorteDatum = document.querySelector('#geboorteDatum').value;
+    const minimumKarakters = 8;
 
 
 
@@ -34,7 +35,12 @@ document.querySelector("#makeAccount").addEventListener('click', async function 
     }
 
     if (wachtwoord !== wachtwoordRepeat) {
-        alert("Wachtwoorden komen niet met elkaar overeen!")
+        alert("Wachtwoorden komen niet met elkaar overeen!");
+        return;
+    }
+
+    if (wachtwoord.length < minimumKarakters){
+        alert("Wachtwoord moet minimaal 8 tekens hebben");
         return;
     }
 
