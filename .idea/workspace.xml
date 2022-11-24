@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="cc58a972-4e0f-45d8-ac23-3a39441caeac" name="Changes" comment="bug gefixt van js">
+    <list default="true" id="cc58a972-4e0f-45d8-ac23-3a39441caeac" name="Changes" comment="Mail proberen fixen klein beetje gedaan">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/login.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/login.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/register.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/register.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/login.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/wwwroot/register.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/register.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -79,7 +80,8 @@
       <workItem from="1669110752895" duration="7445000" />
       <workItem from="1669189488300" duration="2042000" />
       <workItem from="1669213767972" duration="3351000" />
-      <workItem from="1669225855040" duration="318000" />
+      <workItem from="1669225855040" duration="4277000" />
+      <workItem from="1669271670126" duration="1484000" />
     </task>
     <task id="LOCAL-00003" summary="Wachtwoord vergeten knop grotendeels gemaakt. nog niet af.">
       <created>1668934002501</created>
@@ -172,7 +174,14 @@
       <option name="project" value="LOCAL" />
       <updated>1669191342856</updated>
     </task>
-    <option name="localTasksCounter" value="16" />
+    <task id="LOCAL-00016" summary="Mail proberen fixen klein beetje gedaan">
+      <created>1669226450318</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1669226450318</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -203,6 +212,7 @@
     <MESSAGE value="Button gefixt van register page" />
     <MESSAGE value="paar kleine nieuwe pagina's erbij." />
     <MESSAGE value="bug gefixt van js" />
-    <option name="LAST_COMMIT_MESSAGE" value="bug gefixt van js" />
+    <MESSAGE value="Mail proberen fixen klein beetje gedaan" />
+    <option name="LAST_COMMIT_MESSAGE" value="Mail proberen fixen klein beetje gedaan" />
   </component>
 </project>

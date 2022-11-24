@@ -22,8 +22,22 @@ document.querySelector("#makeAccount").addEventListener('click', async function 
     const email = document.querySelector("#email").value;
     const naam = document.querySelector("#firstName").value;
     const achternaam = document.querySelector("#lastName").value;
+    const wachtwoord = document.querySelector('#placeHolerPassword').value;
+    const wachtwoordRepeat = document.querySelector('#placeHolerPasswordRepeat').value;
+    const geboorteDatum = document.querySelector('#geboorteDatum').value;
 
-    // INSERT INTO `user`(`email`, `pasword`) VALUES ()
+
+
+    if (!email || !naam|| !achternaam|| !wachtwoord|| !wachtwoordRepeat|| !geboorteDatum) {
+        alert("Niet alle velden zijn ingevuld!");
+        return;
+    }
+
+    if (email || naam|| achternaam|| wachtwoord|| wachtwoordRepeat|| geboorteDatum) {
+        alert("Verifieer uw account via uw mail");
+        return;
+    }
+
 
     FYSCloud.API.sendEmail({
         from: {
@@ -34,14 +48,16 @@ document.querySelector("#makeAccount").addEventListener('click', async function 
             {
                 name: naam, achternaam,
                 address: email,
+                text: "lol",
                 subject: "RE: Verifieer je account",
-                html: `<a href='https://google.com'/>link</a>`
+                html: "<h1>Hello Lennard!</h1><p>This is an email :)</p>",
+
             }
-        ],
+        ]
     }).then(function (data) {
         console.log('data');
     }).catch(function (err) {
-        alert(err);
+        console.log(err);
     });
 
     // try {

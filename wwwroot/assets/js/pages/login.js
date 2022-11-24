@@ -23,13 +23,39 @@ document.getElementById("aanmelden").addEventListener("click", function () {
     function off() {
         document.getElementById("overlay").style.display = "none";
     }
-
-
-    // naar index pagina gaan als je klikt op aanmelden.
-
-
-
-
-
-
-
+//
+// document.querySelector("#aanmelden").addEventListener('click', async function (e) {
+//     console.log("0");
+//     e.preventDefault();
+//
+//     const email = document.querySelector("#mail").value;
+//
+//     // INSERT INTO `user`(`email`, `pasword`) VALUES ()
+//
+//     FYSCloud.API.sendEmail({
+//         from: {
+//             name: "CorWithMe",
+//             address: "group@fys.cloud"
+//         },
+//         to: [
+//             {
+//                 name: email,
+//                 address: email,
+//                 subject: "RE: Verifieer je account",
+//                 html: "<h1>Hello"+ "</h1><p>This is an email :)</p>"
+//             }
+//         ],
+//     }).then(function (data) {
+//         console.log('data');
+//     }).catch(function (err) {
+//         console.log(err);
+//     });
+//
+//
+//
+//
+//
+//
+//
+//
+//
