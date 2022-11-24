@@ -58,6 +58,41 @@ function on() {
 function off() {
     document.getElementById("overlay").style.display = "none";
 }
+document.querySelector("#sendPassword").addEventListener('click', async function (e) {
+    console.log("0");
+    e.preventDefault();
+
+    const mail = document.querySelector('#mailForget').value;
+    if (!mail) {
+        alert("Vul een mail in!");
+        return;
+    }
+    if (mail) {
+        alert("Chek uw mail")
+    }
+
+    // INSERT INTO `user`(`email`, `pasword`) VALUES ()
+
+    FYSCloud.API.sendEmail({
+        from: {
+            name: "CorWithMe",
+            address: "group@fys.cloud"
+        },
+        to: [
+            {
+                name: mail,
+                address: mail,
+                subject: "RE: Wachtwoord veranderen",
+                html: "<h1>Hello" + "</h1><p>This is an email :)</p>"
+            }
+        ],
+    }).then(function (data) {
+        console.log('data');
+    }).catch(function (err) {
+        console.log(err);
+    });
+
+})
 
 //
 //
