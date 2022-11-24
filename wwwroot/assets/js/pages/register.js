@@ -22,27 +22,53 @@ document.querySelector("#makeAccount").addEventListener('click', async function 
     const email = document.querySelector("#email").value;
     const naam = document.querySelector("#firstName").value;
     const achternaam = document.querySelector("#lastName").value;
+    const wachtwoord = document.querySelector('#placeHolerPassword').value;
+    const wachtwoordRepeat = document.querySelector('#placeHolerPasswordRepeat').value;
+    const geboorteDatum = document.querySelector('#geboorteDatum').value;
+    const minimumKarakters = 8;
 
-    // INSERT INTO `user`(`email`, `pasword`) VALUES ()
 
-    FYSCloud.API.sendEmail({
-        from: {
-            name: "CorWithMe",
-            address: "group@fys.cloud"
-        },
-        to: [
-            {
-                name: naam, achternaam,
-                address: email,
-                subject: "RE: Verifieer je account",
-                html: `<a href='https://google.com'/>link</a>`
-            }
-        ],
-    }).then(function (data) {
-        console.log('data');
-    }).catch(function (err) {
-        alert(err);
-    });
+
+    if (!email || !naam|| !achternaam|| !wachtwoord|| !wachtwoordRepeat|| !geboorteDatum) {
+        alert("Niet alle velden zijn ingevuld!");
+        return;
+    }
+
+    if (wachtwoord !== wachtwoordRepeat) {
+        alert("Wachtwoorden komen niet met elkaar overeen!");
+        return;
+    }
+
+    if (wachtwoord.length < minimumKarakters){
+        alert("Wachtwoord moet minimaal 8 tekens hebben");
+        return;
+    }
+
+
+    if (email || naam|| achternaam|| wachtwoord|| wachtwoordRepeat|| geboorteDatum) {
+        alert("Verifieer uw account via uw mail");
+
+        FYSCloud.API.sendEmail({
+            from: {
+                name: "CorWithMe",
+                address: "group@fys.cloud"
+            },
+            to: [
+                {
+                    name: naam, achternaam,
+                    address: email,
+                    text: "lol",
+                    subject: "RE: Verifieer je account",
+                    html: "<h1>Hello Lennard!</h1><p>This is an email :)</p>",
+
+                }
+            ]
+        }).then(function (data) {
+            console.log('data');
+        }).catch(function (err) {
+            console.log(err);
+        });
+    }
 
     // try {
     //     const emailResponse = FYSCloud.API.sendEmail({
