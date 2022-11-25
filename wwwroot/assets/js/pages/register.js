@@ -26,10 +26,10 @@ document.querySelector("#makeAccount").addEventListener('click', async function 
     const wachtwoordRepeat = document.querySelector('#placeHolerPasswordRepeat').value;
     const geboorteDatum = document.querySelector('#geboorteDatum').value;
     const minimumKarakters = 8;
+    const datum = new Date();
 
 
-
-    if (!email || !naam|| !achternaam|| !wachtwoord|| !wachtwoordRepeat|| !geboorteDatum) {
+    if (!email || !naam || !achternaam || !wachtwoord || !wachtwoordRepeat || !geboorteDatum) {
         alert("Niet alle velden zijn ingevuld!");
         return;
     }
@@ -39,14 +39,17 @@ document.querySelector("#makeAccount").addEventListener('click', async function 
         return;
     }
 
-    if (wachtwoord.length < minimumKarakters){
+    if (wachtwoord.length < minimumKarakters) {
         alert("Wachtwoord moet minimaal 8 tekens hebben");
         return;
     }
 
 
-    if (email || naam|| achternaam|| wachtwoord|| wachtwoordRepeat|| geboorteDatum) {
+    if (email || naam || achternaam || wachtwoord || wachtwoordRepeat || geboorteDatum) {
         alert("Verifieer uw account via uw mail");
+
+        // Insert Query met de fyscloud querydatabase
+
 
         FYSCloud.API.sendEmail({
             from: {
@@ -55,20 +58,31 @@ document.querySelector("#makeAccount").addEventListener('click', async function 
             },
             to: [
                 {
-                    name: naam, achternaam,
+                    name: naam,
                     address: email,
-                    text: "lol",
-                    subject: "RE: Verifieer je account",
-                    html: "<h1>Hello Lennard!</h1><p>This is an email :)</p>",
-
                 }
-            ]
+            ],
+            subject: "RE: Verifieer uw account",
+            html: `<h2>Beste ${naam},</h2> <h4>fijn dat je bij ons een account wilt aanmaken! <br> klik op deze </h4>
+<h3><a href="http://localhost:63342/CorWithMe/FYS/wwwroot/verify.html?_ijt=r4kn0h11hmdumnjaqvu6lgl2ji?code=JK3S12IW">
+LINK</a></h3>
+<h4>en bevestig uw account!</h4> Namens, CorWithMe`,
         }).then(function (data) {
-            console.log('data');
+            console.log(data);
         }).catch(function (err) {
             console.log(err);
         });
+
+        FYSCloud.API.queryDatabase(
+            "INSERT INTO user (email, password, created_at, name, last_name, birth) VALUES (?, ?, ?, ?, ?,?)",
+            [email, wachtwoord, datum, naam, achternaam, geboorteDatum],
+        ).then(function (data) {
+                console.log(data);
+            }).catch(function (reason) {
+            console.log(reason);
+        })
     }
+
 
     // try {
     //     const emailResponse = FYSCloud.API.sendEmail({
