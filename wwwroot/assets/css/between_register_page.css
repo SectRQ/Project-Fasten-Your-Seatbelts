@@ -1,0 +1,17 @@
+.verifyText{
+    top: 50%;
+    position: absolute;
+    left: 50%;
+    text-decoration: underline;
+    text-align: center;
+    transform: translateX(-50%);
+
+}
+
+body {
+    background-color: lightblue;
+}
+
+.geboorteDatum {
+    height: 100px;
+}
