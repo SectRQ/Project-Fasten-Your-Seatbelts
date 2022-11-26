@@ -56,10 +56,9 @@
                 <option value="Zeeland">Zeeland</option>
                 <option value="Zuid-Holland">Zuid-Holland</option>
             </select>
-
             <div></div>
             <input id="geboorteDatum" type="text" class="placeHolerNumber" placeholder="Geboortedatum bijv, 1960-10-25"
-                   required>
+                   oninput="this.value = this.value.replace(/[^0-9.-]/g, '').replace(/(\..*)\./g, '$1');" required>
             <div class="password-container-register">
                 <input id="placeHolerPassword" type="password" placeholder="Wachtwoord" required>
                 <i class="bi bi-eye-slash" id="eye0"></i>
