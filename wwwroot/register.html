@@ -41,8 +41,25 @@
             <input id="email" type="email" class="placeHolerMail" placeholder="Email" value="hakanbektas934@gmail.com"
                    required/>
             <div></div>
-            <input id="geboorteDatum" type="date" class="placeHolerNumber" placeholder="Geboortedatum" max="2004-12-31"
-            required>
+            <select class="filter-input-provincie" name="provincie" id="provincie">
+                <option value="">Kies uw provincie</option>
+                <option value="Drenthe">Drenthe</option>
+                <option value="Flevoland">Flevoland</option>
+                <option value="Friesland">Friesland</option>
+                <option value="Gelderland">Gelderland</option>
+                <option value="Groningen">Groningen</option>
+                <option value="Limburg">Limburg</option>
+                <option value="Noord-Brabant">Noord-Brabant</option>
+                <option value="Noord-Holland">Noord-Holland</option>
+                <option value="Overijssel">Overijssel</option>
+                <option value="Utrecht">Utrecht</option>
+                <option value="Zeeland">Zeeland</option>
+                <option value="Zuid-Holland">Zuid-Holland</option>
+            </select>
+
+            <div></div>
+            <input id="geboorteDatum" type="text" class="placeHolerNumber" placeholder="Geboortedatum bijv, 1960-10-25"
+                   required>
             <div class="password-container-register">
                 <input id="placeHolerPassword" type="password" placeholder="Wachtwoord" required>
                 <i class="bi bi-eye-slash" id="eye0"></i>
