@@ -15,6 +15,23 @@
     width: 400px;
 }
 
+.filter-input-provincie {
+    box-sizing: border-box;
+    border: 2px solid black;
+    border-radius: 4px;
+    max-width: 380px;
+    margin-bottom: 30px;
+    padding: 2px;
+    text-align: left;
+    height: 40px;
+    font-size: medium;
+    width: 400px;
+}
+
+.filter-input-provincie {
+    cursor: pointer;
+}
+
 .placeHolerMail {
     /*margin-right: 10px;*/
     border: 2px solid black;

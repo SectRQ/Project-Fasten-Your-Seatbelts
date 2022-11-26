@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="e27c04e2-5c5a-416d-8c4c-f4e24b57697e" name="Changes" comment="">
+    <list default="true" id="e27c04e2-5c5a-416d-8c4c-f4e24b57697e" name="Changes" comment="vanaf 2004 geboorte datum kunnen invullen ipv 2100">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/assets/css/register.css" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/css/register.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/register.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/register.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/wwwroot/register.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/register.html" afterDir="false" />
     </list>
@@ -37,8 +38,16 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1669389153803</updated>
-      <workItem from="1669389155975" duration="6821000" />
+      <workItem from="1669389155975" duration="11754000" />
     </task>
+    <task id="LOCAL-00001" summary="vanaf 2004 geboorte datum kunnen invullen ipv 2100">
+      <created>1669449929783</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1669449929783</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -54,5 +63,9 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="vanaf 2004 geboorte datum kunnen invullen ipv 2100" />
+    <option name="LAST_COMMIT_MESSAGE" value="vanaf 2004 geboorte datum kunnen invullen ipv 2100" />
   </component>
 </project>
