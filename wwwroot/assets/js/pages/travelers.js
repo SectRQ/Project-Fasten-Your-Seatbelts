@@ -1,33 +1,217 @@
-const supportsTemplate = function() {
-    //create a template element and make sure it has a 'content' property
-    return 'content' in document.createElement('template');
+
+
+/*
+document.addEventListener("DOMContentLoaded", function () {
+    FYSCloud.API.queryDatabase(
+        "SELECT * FROM traveler"
+    ).then(function (data) {
+        data.forEach(element => {
+            handleData(element);
+        });
+    }).catch(function (reason) {
+        console.log(reason);
+    });
+});
+
+function handleData(data) {
+    // const template = document.querySelector("#matchTemplate").innerHTML;
+    // const matchTemplate = FYSCloud.Utils.parseHtml(template)[0];
+    for (let i = 0; i <1 ; i++) {
+
+
+        FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
+            .then(function (xhtml) {
+                const template = xhtml[0];
+                template.querySelector(".img").innerHTML = data["image"];
+
+                template.querySelector(".name").innerHTML = data["name"];
+                template.querySelector(".locatie").innerHTML = data["location"];
+                template.querySelector(".leeftijd").innerHTML = data["date_of_birth"];
+                template.querySelector(".Introduction").innerHTML = data["interest1"] + ", " + data["interest2"] + ", " +
+                    data["interest3"] + ", " + data["interest4"];
+
+                document.querySelector(".grid-container").appendChild(template);
+            })
+    }*/
+
+
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    FYSCloud.API.queryDatabase(
+        "SELECT * FROM user"
+    ).then(function (data) {
+        data.forEach(element => {
+            handleData(element);
+        });
+    }).catch(function (reason) {
+        console.log(reason);
+    });
+});
+
+function handleData(data) {
+    // const template = document.querySelector("#matchTemplate").innerHTML;
+    // const matchTemplate = FYSCloud.Utils.parseHtml(template)[0];
+    for (let i = 0; i <1 ; i++) {
+
+
+        FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
+            .then(function (xhtml) {
+                const template = xhtml[0];
+                template.querySelector(".img").innerHTML = data["image"];
+
+                template.querySelector(".name").innerHTML = data["name"]+", "+ data["last_name"];
+                template.querySelector(".locatie").innerHTML = data["state"];
+                template.querySelector(".leeftijd").innerHTML = data["birth"];
+                template.querySelector(".Introduction").innerHTML = data["interest1"] + ", " + data["interest2"] + ", " +
+                    data["interest3"] + ", " + data["interest4"];
+                const date = new Date(data["date_of_birth"]);
+                const today=new Date();
+                const yearOld=today.getFullYear() - date.getFullYear();
+
+// const today = new Date();
+// console.log(date);
+//
+// const yearOld = today.getFullYear() - date.getFullYear();
+                document.querySelector(".grid-container").appendChild(template);
+            })
+    }
+
+
+
+
+
+
+    // const template = document.querySelector("#matchTemplate").innerHTML;
+    //     const matchTemplate = FYSCloud.Utils.parseHtml(template)[0];
+    //
+    //     matchTemplate.querySelector(".name").innerHTML = data["name"];
+    // matchTemplate.querySelector(".locatie").innerHTML = data["location"];
+    // matchTemplate.querySelector(".leeftijd").innerHTML = data["date_of_birth"];
+    // matchTemplate.querySelector(".Introduction").innerHTML = data["interest1"] + ", " + data["interest2"] + ", " +
+    //     data["interest3"] + ", " + data["interest4"];
+
+    // document.querySelector(".grid-container").appendChild(matchTemplate);
 }
 
-document.addEventListener('DOMContentLoaded',async function () {
-    if (supportsTemplate()) {
+// function createCard(elementment) {
+//     FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
+//         .then(function (data) {
+//             console.log(data[0].outerHTML);
+// const template = data[0];
+// const match = element[0];
+// const date = new Date(element["date_of_birth"]);
+// const today = new Date();
+// console.log(date);
+//
+// const yearOld = today.getFullYear() - date.getFullYear();
+//
+// template.querySelector("#namen").innerHTML = match.name;
+// template.querySelector('#locatie').innerHTML = match.location;
+// template.querySelector('#leeftijd').innerHTML = `${yearOld} jaar oud`;
+// template.querySelector('#introduction').innerHTML = match.interest1;
+// template.querySelector('#introduction').innerHTML = match.interest2;
+// document.querySelector(".matches").appendChild(template);
 
-        let t1, t2, div1, div2, cln
-        t1 = document.getElementById('grid-container');
-        div1 = document.querySelector('.card');
-        for (let i = 0; i < 8; i++) {
-            console.log('Templates are supported.');
-            let temp = document.getElementById('template');
-            let content = temp.content;
-            console.log(content);
-            document.body.appendChild(content.cloneNode(true));
-
-        }
-    }
-        //We can use the template element in our HTML
-        console.log('Templates are supported.');
-        let temp = document.getElementById('template');
-        let content = temp.content;
-        console.log(content);
+// })
+// }
 
 
+// const supportsTemplate = function () {
+//     //create a template element and make sure it has a 'content' property
+//     return 'content' in document.createElement('template');
+// }
 
-    } )
+// document.addEventListener('DOMContentLoaded', async function () {
+//
+//     try {
+//         const sqlData = await FYSCloud.API.queryDatabase("SELECT * FROM  fys_is106_4_local.traveler;");
+//         handleData(sqlData);
+//     } catch (reason) {
+//         console.log(reason);
+//     }
 
+
+//Get the same accommodations again, but this time from a local JSON-file.
+
+/* try {
+     const jsonData = await FYSCloud.Utils.fetchJson("data/ fys_is106_4_local.traveler;.json");
+
+     handleData(jsonData);
+ } catch (reason) {
+     console.log(reason);
+ }
+*/
+// function handleData(travelers) {
+//     console.log(travelers);
+//     FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
+//         .then(function (data) {
+//             const template = data[0];
+//             const match = travelers[0];
+//
+//             const date = new Date(match.date_of_birth);
+//             const today = new Date();
+//
+//             const yearOld = today.getFullYear() - date.getFullYear();
+//
+//             template.querySelector("#namen").innerHTML = match.name;
+//             template.querySelector('#locatie').innerHTML = match.location;
+//             template.querySelector('#leeftijd').innerHTML = `${yearOld} jaar oud`;
+//             template.querySelector('#introduction').innerHTML = match.interest1;
+//             template.querySelector('#introduction').innerHTML = match.interest2;
+//             document.querySelector(".matches").appendChild(template);
+//
+//         })
+
+// const match = data[i];
+// template.dataset.id = match.id;
+
+// if (supportsTemplate()) {
+//
+// let t1, t2, div1, div2, cln
+// t1 = document.getElementById('grid-container');
+// div1 = document.querySelector('.card');
+
+/*for (let i = 0; i < 8; i++) {
+    const template = FYSCloud.Utils.parseHtml(userTemplate)[0];
+
+    t1.appendChild(template)
+
+    console.log(template)
+
+
+    const match = data[i];
+    matchTemplate.dataset.id = match.id;
+
+    template.querySelector(".namen").innerHTML = match.name;
+    template.querySelector(".locatie").innerHTML = match.location;
+    template.querySelector(".leeftijd").innerHTML = match.date_of_birth;
+    template.querySelector(".datumalles").innerHTML = new Date(match.beschikbaarVanaf).toLocaleDateString();*/
+
+
+/**
+ * gecommend om de foutmeldingen weg te halen
+ * */
+/*   template.addEventListener("click", function () {
+       const matchId = this.dataset.id;
+
+       FYSCloud.URL.redirect("travelers.html", {
+           id: matchId
+       });
+   });*/
+
+/*
+            document.querySelector(".matches").appendChild(matchTemplate);
+*/
+
+// }
+
+
+// }
+
+
+// })
 
 
 /*
