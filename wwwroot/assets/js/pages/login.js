@@ -29,10 +29,12 @@ document.querySelector("#aanmelden").addEventListener('click', async function (e
                 {
                     name: mail,
                     address: mail,
-                    subject: "RE: Verifieer je account",
-                    html: "<h1>Hello" + "</h1><p>This is an email :)</p>"
                 }
             ],
+            subject: "RE: Nieuwe login!",
+            html: `<h3>Beste gebruiker,<br>Er is een nieuw login op uw account!, was u dit niet? Verander meteen uw account
+via deze link <a href="http://localhost:63342/CorWithMe/FYS/wwwroot/login.html">
+LINK</a> en dan 'Wachtwoord vergeten.'<br>Namens, CorWithMe</h3>`,
         }).then(function (data) {
             console.log('data');
         }).catch(function (err) {
@@ -58,41 +60,48 @@ function on() {
 function off() {
     document.getElementById("overlay").style.display = "none";
 }
-document.querySelector("#sendPassword").addEventListener('click', async function (e) {
-    console.log("0");
-    e.preventDefault();
-
-    const mail = document.querySelector('#mailForget').value;
-    if (!mail) {
-        alert("Vul een mail in!");
-        return;
-    }
-    if (mail) {
-        alert("Chek uw mail")
-    }
-
-    // INSERT INTO `user`(`email`, `pasword`) VALUES ()
-
-    FYSCloud.API.sendEmail({
-        from: {
-            name: "CorWithMe",
-            address: "group@fys.cloud"
-        },
-        to: [
-            {
-                name: mail,
-                address: mail,
-                subject: "RE: Wachtwoord veranderen",
-                html: "<h1>Hello" + "</h1><p>This is an email :)</p>"
-            }
-        ],
-    }).then(function (data) {
-        console.log('data');
-    }).catch(function (err) {
-        console.log(err);
-    });
-
-})
+//
+// document.querySelector("#sendPassword").addEventListener('click', async function (e) {
+//     console.log("0");
+//     e.preventDefault();
+//
+//     const minimumKarakters1 = 8;
+//     const password = document.querySelector('#placeHolerPassword').value;
+//     const mail = document.querySelector('#mailForget').value;
+//     if (!mail) {
+//         alert("Vul een mail in!");
+//         return;
+//     }
+//     if (mail) {
+//         alert("Chek uw mail")
+//     }
+//
+//     if (password.length < minimumKarakters1) {
+//         alert("Wachtwoord moet minimaal 8 tekens hebben");
+//         return;
+//     }
+//     // INSERT INTO `user`(`email`, `pasword`) VALUES ()
+//
+//     FYSCloud.API.sendEmail({
+//         from: {
+//             name: "CorWithMe",
+//             address: "group@fys.cloud"
+//         },
+//         to: [
+//             {
+//                 name: mail,
+//                 address: mail,
+//                 subject: "RE: Wachtwoord veranderen",
+//                 html: "<h1>Hello" + "</h1><p>This is an email :)</p>"
+//             }
+//         ],
+//     }).then(function (data) {
+//         console.log('data');
+//     }).catch(function (err) {
+//         console.log(err);
+//     });
+//
+// })
 
 //
 //
