@@ -66,7 +66,14 @@ function handleData(data) {
                 template.querySelector(".leeftijd").innerHTML = data["birth"];
                 template.querySelector(".Introduction").innerHTML = data["interest1"] + ", " + data["interest2"] + ", " +
                     data["interest3"] + ", " + data["interest4"];
+                const date = new Date(data["date_of_birth"]);
+                const today=new Date();
+                const yearOld=today.getFullYear() - date.getFullYear();
 
+// const today = new Date();
+// console.log(date);
+//
+// const yearOld = today.getFullYear() - date.getFullYear();
                 document.querySelector(".grid-container").appendChild(template);
             })
     }
