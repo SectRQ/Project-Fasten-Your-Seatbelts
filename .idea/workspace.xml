@@ -1,27 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="cc58a972-4e0f-45d8-ac23-3a39441caeac" name="Changes" comment="Wachtwoord moet minimaal 8 karakters hebben. Anders alert.">
+    <list default="true" id="e27c04e2-5c5a-416d-8c4c-f4e24b57697e" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/login.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/login.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/register.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/register.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/login.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/wwwroot/register.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/register.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/verify.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/verify.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
-  </component>
-  <component name="FileTemplateManagerImpl">
-    <option name="RECENT_TEMPLATES">
-      <list>
-        <option value="HTML File" />
-        <option value="CSS File" />
-        <option value="JavaScript File" />
-      </list>
-    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -29,203 +17,28 @@
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
   </component>
-  <component name="ProjectId" id="2Hnnn2aCdn4sHMdielf051VlFTz" />
-  <component name="ProjectLevelVcsManager">
-    <ConfirmationsSetting value="1" id="Add" />
-  </component>
+  <component name="ProjectId" id="2I2ogTc7lb5GwT4Jv6Tzl8q4bX2" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
-    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "WebServerToolWindowFactoryState": "false"
   }
-}</component>
-  <component name="RecentsManager">
-    <key name="MoveFile.RECENT_KEYS">
-      <recent name="C:\Users\hakan\OneDrive\Documenten\FYS\CorWithMe\wwwroot\assets\css" />
-      <recent name="$PROJECT_DIR$/wwwroot/assets/js/pages" />
-    </key>
-  </component>
-  <component name="RunManager">
-    <configuration name="login.js" type="NodeJSConfigurationType" nameIsGenerated="true" path-to-js-file="login.js" working-dir="$PROJECT_DIR$/wwwroot/assets/js/pages">
-      <method v="2" />
-    </configuration>
-  </component>
+}]]></component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
-    <task id="LOCAL-00001" summary="idk test">
-      <created>1668778983087</created>
-      <option name="number" value="00001" />
-      <option name="presentableId" value="LOCAL-00001" />
-      <option name="project" value="LOCAL" />
-      <updated>1668778983087</updated>
-    </task>
-    <task id="LOCAL-00002" summary="mijn css van oog (voor javaScript) aangepast naar wat ik alleen gebruik.">
-      <created>1668798517822</created>
-      <option name="number" value="00002" />
-      <option name="presentableId" value="LOCAL-00002" />
-      <option name="project" value="LOCAL" />
-      <updated>1668798517822</updated>
-    </task>
     <task active="true" id="Default" summary="Default task">
-      <changelist id="cc58a972-4e0f-45d8-ac23-3a39441caeac" name="Changes" comment="mijn css van oog (voor javaScript) aangepast naar wat ik alleen gebruik." />
-      <created>1668929881993</created>
+      <changelist id="e27c04e2-5c5a-416d-8c4c-f4e24b57697e" name="Changes" comment="" />
+      <created>1669389153803</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1668929881993</updated>
-      <workItem from="1668929881993" duration="8769000" />
-      <workItem from="1669028399368" duration="2434000" />
-      <workItem from="1669032684199" duration="14000" />
-      <workItem from="1669110752895" duration="7445000" />
-      <workItem from="1669189488300" duration="2042000" />
-      <workItem from="1669213767972" duration="3351000" />
-      <workItem from="1669225855040" duration="4277000" />
-      <workItem from="1669271670126" duration="6886000" />
-      <workItem from="1669290376385" duration="1339000" />
-      <workItem from="1669300104729" duration="16085000" />
-      <workItem from="1669388106154" duration="327000" />
+      <updated>1669389153803</updated>
+      <workItem from="1669389155975" duration="6821000" />
     </task>
-    <task id="LOCAL-00003" summary="Wachtwoord vergeten knop grotendeels gemaakt. nog niet af.">
-      <created>1668934002501</created>
-      <option name="number" value="00003" />
-      <option name="presentableId" value="LOCAL-00003" />
-      <option name="project" value="LOCAL" />
-      <updated>1668934002501</updated>
-    </task>
-    <task id="LOCAL-00004" summary="Wachtwoord vergeten open overlay effect bijna klaar. Alleen nog een x button toevegen om weg te kunnen.">
-      <created>1668939472374</created>
-      <option name="number" value="00004" />
-      <option name="presentableId" value="LOCAL-00004" />
-      <option name="project" value="LOCAL" />
-      <updated>1668939472374</updated>
-    </task>
-    <task id="LOCAL-00005" summary="Wachtwoord vergeten overlay volledig af alleen nog het css moet verbeterd worden.">
-      <created>1668940984255</created>
-      <option name="number" value="00005" />
-      <option name="presentableId" value="LOCAL-00005" />
-      <option name="project" value="LOCAL" />
-      <updated>1668940984255</updated>
-    </task>
-    <task id="LOCAL-00006" summary="Footer en header dynamisch toegevoegd">
-      <created>1669032220431</created>
-      <option name="number" value="00006" />
-      <option name="presentableId" value="LOCAL-00006" />
-      <option name="project" value="LOCAL" />
-      <updated>1669032220431</updated>
-    </task>
-    <task id="LOCAL-00007" summary="Footer en header dynamisch toegevoegd">
-      <created>1669032510370</created>
-      <option name="number" value="00007" />
-      <option name="presentableId" value="LOCAL-00007" />
-      <option name="project" value="LOCAL" />
-      <updated>1669032510370</updated>
-    </task>
-    <task id="LOCAL-00008" summary="dubbele footers weggehaald en gelinkt via de js. Daarnast extra js probereed">
-      <created>1669034111573</created>
-      <option name="number" value="00008" />
-      <option name="presentableId" value="LOCAL-00008" />
-      <option name="project" value="LOCAL" />
-      <updated>1669034111573</updated>
-    </task>
-    <task id="LOCAL-00009" summary="Kleine aanpassing">
-      <created>1669128523645</created>
-      <option name="number" value="00009" />
-      <option name="presentableId" value="LOCAL-00009" />
-      <option name="project" value="LOCAL" />
-      <updated>1669128523645</updated>
-    </task>
-    <task id="LOCAL-00010" summary="Naam veranderd en login css weg van mijn register page">
-      <created>1669129325248</created>
-      <option name="number" value="00010" />
-      <option name="presentableId" value="LOCAL-00010" />
-      <option name="project" value="LOCAL" />
-      <updated>1669129325248</updated>
-    </task>
-    <task id="LOCAL-00011" summary="Naam veranderd en login css weg van mijn register page">
-      <created>1669129595028</created>
-      <option name="number" value="00011" />
-      <option name="presentableId" value="LOCAL-00011" />
-      <option name="project" value="LOCAL" />
-      <updated>1669129595028</updated>
-    </task>
-    <task id="LOCAL-00012" summary="cs van js map naar cs map verplaatst">
-      <created>1669129781780</created>
-      <option name="number" value="00012" />
-      <option name="presentableId" value="LOCAL-00012" />
-      <option name="project" value="LOCAL" />
-      <updated>1669129781780</updated>
-    </task>
-    <task id="LOCAL-00013" summary="Button gefixt van register page">
-      <created>1669130353873</created>
-      <option name="number" value="00013" />
-      <option name="presentableId" value="LOCAL-00013" />
-      <option name="project" value="LOCAL" />
-      <updated>1669130353873</updated>
-    </task>
-    <task id="LOCAL-00014" summary="paar kleine nieuwe pagina's erbij.">
-      <created>1669131660461</created>
-      <option name="number" value="00014" />
-      <option name="presentableId" value="LOCAL-00014" />
-      <option name="project" value="LOCAL" />
-      <updated>1669131660461</updated>
-    </task>
-    <task id="LOCAL-00015" summary="bug gefixt van js">
-      <created>1669191342856</created>
-      <option name="number" value="00015" />
-      <option name="presentableId" value="LOCAL-00015" />
-      <option name="project" value="LOCAL" />
-      <updated>1669191342856</updated>
-    </task>
-    <task id="LOCAL-00016" summary="Mail proberen fixen klein beetje gedaan">
-      <created>1669226450318</created>
-      <option name="number" value="00016" />
-      <option name="presentableId" value="LOCAL-00016" />
-      <option name="project" value="LOCAL" />
-      <updated>1669226450318</updated>
-    </task>
-    <task id="LOCAL-00017" summary="Je krijgt nu pas je mail als je alle gegevens hebt ingevuld en niet alleen je mail. Daarnaast geef ik nu een alert als niet alle gegevens zijn ingevuld. Ik ga de between page verwijderen denk ik.">
-      <created>1669273490149</created>
-      <option name="number" value="00017" />
-      <option name="presentableId" value="LOCAL-00017" />
-      <option name="project" value="LOCAL" />
-      <updated>1669273490149</updated>
-    </task>
-    <task id="LOCAL-00018" summary="Log in pagina ook gedaan mail als je inlogt.">
-      <created>1669281572533</created>
-      <option name="number" value="00018" />
-      <option name="presentableId" value="LOCAL-00018" />
-      <option name="project" value="LOCAL" />
-      <updated>1669281572533</updated>
-    </task>
-    <task id="LOCAL-00019" summary="Je krijgt mail als je wachtwoord vergeet je mail invoert.">
-      <created>1669282369492</created>
-      <option name="number" value="00019" />
-      <option name="presentableId" value="LOCAL-00019" />
-      <option name="project" value="LOCAL" />
-      <updated>1669282369492</updated>
-    </task>
-    <task id="LOCAL-00020" summary="Je krijgt een alert melding en geen mail als je wachtwoord en wachtwoord herhalen bij registratie niet overeenkomen.">
-      <created>1669282747329</created>
-      <option name="number" value="00020" />
-      <option name="presentableId" value="LOCAL-00020" />
-      <option name="project" value="LOCAL" />
-      <updated>1669282747329</updated>
-    </task>
-    <task id="LOCAL-00021" summary="Wachtwoord moet minimaal 8 karakters hebben. Anders alert.">
-      <created>1669283347827</created>
-      <option name="number" value="00021" />
-      <option name="presentableId" value="LOCAL-00021" />
-      <option name="project" value="LOCAL" />
-      <updated>1669283347827</updated>
-    </task>
-    <option name="localTasksCounter" value="22" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -241,27 +54,5 @@
         </entry>
       </map>
     </option>
-  </component>
-  <component name="VcsManagerConfiguration">
-    <MESSAGE value="idk test" />
-    <MESSAGE value="mijn css van oog (voor javaScript) aangepast naar wat ik alleen gebruik." />
-    <MESSAGE value="Wachtwoord vergeten knop grotendeels gemaakt. nog niet af." />
-    <MESSAGE value="Wachtwoord vergeten open overlay effect bijna klaar. Alleen nog een x button toevegen om weg te kunnen." />
-    <MESSAGE value="Wachtwoord vergeten overlay volledig af alleen nog het css moet verbeterd worden." />
-    <MESSAGE value="Footer en header dynamisch toegevoegd" />
-    <MESSAGE value="dubbele footers weggehaald en gelinkt via de js. Daarnast extra js probereed" />
-    <MESSAGE value="Kleine aanpassing" />
-    <MESSAGE value="Naam veranderd en login css weg van mijn register page" />
-    <MESSAGE value="cs van js map naar cs map verplaatst" />
-    <MESSAGE value="Button gefixt van register page" />
-    <MESSAGE value="paar kleine nieuwe pagina's erbij." />
-    <MESSAGE value="bug gefixt van js" />
-    <MESSAGE value="Mail proberen fixen klein beetje gedaan" />
-    <MESSAGE value="Je krijgt nu pas je mail als je alle gegevens hebt ingevuld en niet alleen je mail. Daarnaast geef ik nu een alert als niet alle gegevens zijn ingevuld. Ik ga de between page verwijderen denk ik." />
-    <MESSAGE value="Log in pagina ook gedaan mail als je inlogt." />
-    <MESSAGE value="Je krijgt mail als je wachtwoord vergeet je mail invoert." />
-    <MESSAGE value="Je krijgt een alert melding en geen mail als je wachtwoord en wachtwoord herhalen bij registratie niet overeenkomen." />
-    <MESSAGE value="Wachtwoord moet minimaal 8 karakters hebben. Anders alert." />
-    <option name="LAST_COMMIT_MESSAGE" value="Wachtwoord moet minimaal 8 karakters hebben. Anders alert." />
   </component>
 </project>
