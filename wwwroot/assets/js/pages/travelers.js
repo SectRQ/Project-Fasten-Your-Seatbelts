@@ -46,28 +46,34 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 function handleData(data) {
-    // const template = document.querySelector("#matchTemplate").innerHTML;
-    // const matchTemplate = FYSCloud.Utils.parseHtml(template)[0];
-    for (let i = 0; i < 1; i++) {
+
+
+    for (let i = 0; i <2 ; i++) {
 
 
         FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
+
+
             .then(function (xhtml) {
                 const template = xhtml[0];
                 template.querySelector(".img").innerHTML = data["image"];
-template.querySelector(".l")
                 template.querySelector(".name").innerHTML = data["name"] + ", " + data["last_name"];
                 template.querySelector(".locatie").innerHTML = data["state"];
-                template.querySelector(".Introduction").innerHTML = "Interesses: "+ data["interest1"] + ", " + data["interest2"] + ", " +
+                template.querySelector(".Introduction").innerHTML = "Interesses: " + data["interest1"] + ", " + data["interest2"] + ", " +
                     data["interest3"] + ", " + data["interest4"];
 
                 const date = new Date(data["birth"]);
                 const today = new Date();
                 const yearOld = today.getFullYear() - date.getFullYear();
-
+                var x = document.getElementById("locatie_icon");
                 template.querySelector('#leeftijd').innerHTML = `${yearOld} jaar oud`;
-                document.querySelector(".grid-container").appendChild(template);
+
+
+                    document.querySelector(".grid-container").appendChild(template);
+
+
             })
+
     }
 
 
@@ -269,3 +275,4 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 });
 */
+
