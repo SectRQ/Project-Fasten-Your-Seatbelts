@@ -2,10 +2,19 @@ document.addEventListener("DOMContentLoaded", () => {
     FYSCloud.API.queryDatabase(
         "SELECT * FROM user;"
     ).then(function (data) {
-        console.log(data[0]);
+        // console.log(data[0]);
     }).catch(function (reason) {
         console.log(reason);
     });
+
+    FYSCloud.API.queryDatabase(
+        "INSERT INTO user (email, pasword,  name, last_name, birth, state) VALUES (?, ?, ?,?, ?, ?)",
+        ["Fahim@test.nl", "Welkom123", "Fahim", "Faqiri", yourDate, "Noord-Holland"]
+    ).then(function (data) {
+        console.log(data + "Deze console log");
+    }).catch(function (reason) {
+        console.log(reason);
+    })
 
     createUser();
 })
@@ -40,7 +49,6 @@ eyeIcon0.addEventListener("click", function () {
 })
 
 document.querySelector("#makeAccount").addEventListener('click', async function (e) {
-    console.log("0")
     e.preventDefault();
 
     const email = document.querySelector("#email").value;
@@ -49,6 +57,7 @@ document.querySelector("#makeAccount").addEventListener('click', async function 
     const wachtwoord = document.querySelector('#placeHolerPassword').value;
     const wachtwoordRepeat = document.querySelector('#placeHolerPasswordRepeat').value;
     const geboorteDatum = document.querySelector('#geboorteDatum').value;
+    console.log(geboorteDatum)
     const minimumKarakters = 8;
     const datum = new Date();
     const provincie = document.querySelector('.filter-input-provincie').value;

@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="e27c04e2-5c5a-416d-8c4c-f4e24b57697e" name="Changes" comment="Je kan alleen getallen en streepje invoeren bij geboorte datum.">
-      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/profile.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/profile.js" afterDir="false" />
+    <list default="true" id="e27c04e2-5c5a-416d-8c4c-f4e24b57697e" name="Changes" comment="Je moet nu ook een hoofdletter en nummer doen in de password. Design register beetje veranderd.">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/login.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/login.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/register.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/register.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/register.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/register.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -37,6 +40,8 @@
       <updated>1669389153803</updated>
       <workItem from="1669389155975" duration="15229000" />
       <workItem from="1669554845969" duration="878000" />
+      <workItem from="1669635762514" duration="1510000" />
+      <workItem from="1669637458963" duration="1419000" />
     </task>
     <task id="LOCAL-00001" summary="vanaf 2004 geboorte datum kunnen invullen ipv 2100">
       <created>1669449929783</created>
@@ -59,7 +64,14 @@
       <option name="project" value="LOCAL" />
       <updated>1669475092951</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="Je moet nu ook een hoofdletter en nummer doen in de password. Design register beetje veranderd.">
+      <created>1669627519279</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1669627519279</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -80,6 +92,7 @@
     <MESSAGE value="vanaf 2004 geboorte datum kunnen invullen ipv 2100" />
     <MESSAGE value="Ik heb date weggehaald. Ik heb provincie gevoegd. Je kan het nu zelf kiezen als optie welk provincie en het is op alfabetisch volgorde. Daarnaast kom je niet in de database als je geen geldige provincie kiest. Je krijgt een WAARSCHUWING en je moet t aanpassen" />
     <MESSAGE value="Je kan alleen getallen en streepje invoeren bij geboorte datum." />
-    <option name="LAST_COMMIT_MESSAGE" value="Je kan alleen getallen en streepje invoeren bij geboorte datum." />
+    <MESSAGE value="Je moet nu ook een hoofdletter en nummer doen in de password. Design register beetje veranderd." />
+    <option name="LAST_COMMIT_MESSAGE" value="Je moet nu ook een hoofdletter en nummer doen in de password. Design register beetje veranderd." />
   </component>
 </project>
