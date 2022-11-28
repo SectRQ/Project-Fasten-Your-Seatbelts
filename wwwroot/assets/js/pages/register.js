@@ -75,6 +75,27 @@ document.querySelector("#makeAccount").addEventListener('click', async function 
     }
 
 
+
+    var pass = wachtwoord;
+    var regex = new RegExp(/^(.*[A-Z].*)$/);
+    var valid = regex.test(pass);
+    var regex2 = new RegExp( /[0-9]/);
+    var valid2 = regex2.test(pass);
+
+    if (valid ) {
+    } else {
+        alert("Uw wachtwoord moet minimaal 1 hoofdletter hebben.");
+        return;
+    }
+
+    if (valid2) {
+    } else {
+        alert("Uw wachtwoord moet minimaal 1 nummer hebben.");
+        return;
+    }
+
+
+
     // insert user
 
 

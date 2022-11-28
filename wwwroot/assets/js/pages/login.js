@@ -1,4 +1,16 @@
+document.addEventListener("DOMContentLoaded", () => {
+    const mail = document.querySelector('#mail').value;
+    const wachtwoord = document.querySelector('#placeHolerPassword').value
 
+    FYSCloud.API.queryDatabase(
+        "SELECT * FROM User WHERE email = ? and pasword = ?",
+        [mail, wachtwoord]
+    ).then(function (data) {
+        console.log(data);
+    }).catch(function (reason) {
+        console.log(reason);
+    });
+});
 
 
 document.getElementById("register").addEventListener("click", function () {
@@ -16,6 +28,8 @@ document.querySelector("#aanmelden").addEventListener('click', async function (e
         alert("Niet alle gegevens zijn ingevuld")
         return
     }
+
+
     FYSCloud.URL.redirect("index.html");
 
         // INSERT INTO `user`(`email`, `pasword`) VALUES ()
