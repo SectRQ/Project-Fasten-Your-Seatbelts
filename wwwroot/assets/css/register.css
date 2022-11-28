@@ -6,13 +6,18 @@
     box-sizing: border-box;
     border: 2px solid black;
     border-radius: 4px;
-    max-width: 380px;
+    max-width: 170px;
     margin-bottom: 30px;
     padding: 2px;
     text-align: left;
     height: 40px;
     font-size: medium;
     width: 400px;
+}
+
+.fullName {
+    display: flex;
+    justify-content: space-between;
 }
 
 .filter-input-provincie {
@@ -58,7 +63,7 @@
 .placeHolerLastname {
     border: 2px solid black;
     border-radius: 4px;
-    max-width: 380px;
+    max-width: 170px;
     margin-bottom: 30px;
     text-align: left;
     height: 40px;
