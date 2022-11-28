@@ -2,7 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
     FYSCloud.API.queryDatabase(
         "SELECT * FROM user;"
     ).then(function (data) {
-        console.log(data[0]);
+        // console.log(data[0]);
     }).catch(function (reason) {
         console.log(reason);
     });
@@ -10,6 +10,10 @@ document.addEventListener("DOMContentLoaded", () => {
     createUser();
 })
 
+/**
+ * Function to create a user
+ * @param user
+ */
 function createUser(user) {
     console.log(user);
     FYSCloud.API.queryDatabase(
@@ -40,19 +44,24 @@ eyeIcon0.addEventListener("click", function () {
 })
 
 document.querySelector("#makeAccount").addEventListener('click', async function (e) {
-    console.log("0")
     e.preventDefault();
 
+    // Dit zijn alle variabelen die de value pakken van de placeholder.
     const email = document.querySelector("#email").value;
     const naam = document.querySelector("#firstName").value;
     const achternaam = document.querySelector("#lastName").value;
     const wachtwoord = document.querySelector('#placeHolerPassword').value;
     const wachtwoordRepeat = document.querySelector('#placeHolerPasswordRepeat').value;
     const geboorteDatum = document.querySelector('#geboorteDatum').value;
+    console.log(geboorteDatum)
     const minimumKarakters = 8;
     const datum = new Date();
     const provincie = document.querySelector('.filter-input-provincie').value;
 
+
+    // als er een place holder niet wordt ingevuld krijg je een alert en wordt er geen account aangemaakt.
+    if (!(email && naam && achternaam)) {
+    }
 
     if (!email || !naam || !achternaam || !wachtwoord || !wachtwoordRepeat || !geboorteDatum) {
         alert("Niet alle velden zijn ingevuld!");
@@ -97,8 +106,6 @@ document.querySelector("#makeAccount").addEventListener('click', async function 
 
 
     // insert user
-
-
     const user = {
         naam: naam, achternaam: achternaam, email: email, wachtwoord: wachtwoord,
         provincie: provincie, birthday: geboorteDatum
@@ -113,6 +120,7 @@ document.querySelector("#makeAccount").addEventListener('click', async function 
         // Insert Query met de fyscloud querydatabase
 
 
+        // email verzenden
         FYSCloud.API.sendEmail({
             from: {
                 name: "CorWithMe",

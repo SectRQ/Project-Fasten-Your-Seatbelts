@@ -18,19 +18,48 @@ document.getElementById("register").addEventListener("click", function () {
 });
 
 
-document.querySelector("#aanmelden").addEventListener('click', async function (e) {
-    console.log("0");
-    e.preventDefault();
+document.querySelector("#aanmelden").addEventListener('click',
+    async function (e) {
+        e.preventDefault();
 
-    const mail = document.querySelector('#mail').value;
-    const wachtwoord = document.querySelector('#placeHolerPassword').value
-    if (!mail|| !wachtwoord) {
-        alert("Niet alle gegevens zijn ingevuld")
-        return
-    }
+        const mail = document.querySelector('#mail').value;
+        const wachtwoord = document.querySelector('#placeHolerPassword').value
+
+        if (!mail || !wachtwoord) {
+            alert("Niet alle gegevens zijn ingevuld")
+            return
+        }
 
 
-    FYSCloud.URL.redirect("index.html");
+        FYSCloud.API.queryDatabase(
+            "SELECT * FROM User WHERE email = ? and pasword = ?",
+            [mail, wachtwoord]
+        ).then(function (data) {
+            if (data.length === 0) {
+                alert("U heeft nog geen account of uw wachtwoord/email klopt niet.")
+                return;
+            }
+
+            if (data.length > 1) {
+                alert("Error in mijn leven")
+                return;
+            }
+
+            data = data[0]
+            console.log(data);
+
+            // Guard clauses
+
+            console.log(data.id)
+            FYSCloud.Session.set("userId", data.id);
+            console.log(FYSCloud.Session.get("userId"));
+            // FYSCloud.URL.redirect("index.html");
+
+        }).catch(function (reason) {
+            console.log(reason);
+        });
+
+        // FYSCloud.URL.redirect("index.html");
 
         // INSERT INTO `user`(`email`, `pasword`) VALUES ()
 
@@ -55,7 +84,7 @@ LINK</a> en dan 'Wachtwoord vergeten.'<br>Namens, CorWithMe</h3>`,
             console.log(err);
         });
 
-})
+    })
 
 
 const passwordField = document.querySelector("#placeHolerPassword");
