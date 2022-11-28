@@ -16,7 +16,8 @@
     <script src="https://cdn.fys.cloud/fyscloud/0.0.4/fyscloud.min.js"></script>
     <script src="assets/js/config.js"></script>
     <script src="assets/js/app.js"></script>
-    <script src="assets/js/pages/travelers.js"></script>
+    <script src="assets/js/pages/travelers.js" type="text/javascript"></script>
+
 
     <!--Log in, registreer en logo-->
 </head>
@@ -110,44 +111,46 @@
     <!--Kaarten -->
     <section class="content">
 
+
         <article class="grid-container" id="grid-container">
-<!--            <template id="matchTemplate">-->
-<!--                <div class="card">-->
-<!--                    <div class="img">-->
-<!--                        <img src="assets/img/travelers23.png" alt="Profiel">-->
-<!--                    </div>-->
-<!--                    <div class="card-container">-->
-<!--                        <h4 class="name">Victoria Fruit</h4>-->
-<!--                        <p class="locatie" id="locatie">-->
-<!--                            Noord-Holland-->
-<!--                        </p>-->
-<!--                        <p class="leeftijd" id="leeftijd">-->
-<!--                            58 jaar-->
-<!--                        </p>-->
-<!--                        <p class="Introduction">Interesses: Poelen,natuur,sociaale activiteiten</p>-->
-<!--                        <div class="buttons">-->
-<!--                            <button class="btn btn-profile-vriend"><span>Vriend+</span></button>-->
-<!--                            <button class="btn btn-profile"><span>Profiel Inzien</span></button>-->
-<!--                        </div>-->
-<!--                    </div>-->
-<!--                </div>-->
-<!--            </template>-->
+
+            <!--            <template id="matchTemplate">-->
+            <!--                <div class="card">-->
+            <!--                    <div class="img">-->
+            <!--                        <img src="assets/img/travelers23.png" alt="Profiel">-->
+            <!--                    </div>-->
+            <!--                    <div class="card-container">-->
+            <!--                        <h4 class="name">Victoria Fruit</h4>-->
+            <!--                        <p class="locatie" id="locatie">-->
+            <!--                            Noord-Holland-->
+            <!--                        </p>-->
+            <!--                        <p class="leeftijd" id="leeftijd">-->
+            <!--                            58 jaar-->
+            <!--                        </p>-->
+            <!--                        <p class="Introduction">Interesses: Poelen,natuur,sociaale activiteiten</p>-->
+            <!--                        <div class="buttons">-->
+            <!--                            <button class="btn btn-profile-vriend"><span>Vriend+</span></button>-->
+            <!--                            <button class="btn btn-profile"><span>Profiel Inzien</span></button>-->
+            <!--                        </div>-->
+            <!--                    </div>-->
+            <!--                </div>-->
+            <!--            </template>-->
 
 
-<!--            <template id="matchTemplate">-->
-<!--                <div class="match">-->
-<!--                    <h2 class="title"></h2>-->
-<!--                    <div class="subtitle">-->
-<!--                        <span class="country"></span>, <span class="location"></span>-->
-<!--                    </div>-->
-<!--                    <div class="description">-->
-<!--                        Beschikbaar vanaf <span class="date"></span> voor minimaal <span class="numberOfPersons"></span>-->
-<!--                        personen.-->
-<!--                    </div>-->
-<!--                </div>-->
-<!--            </template>-->
+            <!--            <template id="matchTemplate">-->
+            <!--                <div class="match">-->
+            <!--                    <h2 class="title"></h2>-->
+            <!--                    <div class="subtitle">-->
+            <!--                        <span class="country"></span>, <span class="location"></span>-->
+            <!--                    </div>-->
+            <!--                    <div class="description">-->
+            <!--                        Beschikbaar vanaf <span class="date"></span> voor minimaal <span class="numberOfPersons"></span>-->
+            <!--                        personen.-->
+            <!--                    </div>-->
+            <!--                </div>-->
+            <!--            </template>-->
 
-<!--            <div class="matches"></div>-->
+            <!--            <div class="matches"></div>-->
             <!-- <template id="template">
              <div class="card">
                  <div class="img">
@@ -358,20 +361,105 @@
               </div>-->
         </article>
         <!--Pagination-->
+        <ul id="paginated-list" data-current-page="1" aria-live="polite">
         <div class="pagination">
-            <li class="page-item previous-page disable"><a class="page-link" href="#">Prev</a></li>
-            <li class="page-item current-page active"><a class="page-link" href="#">1</a></li>
-            <li class="page-item current-page "><a class="page-link" href="#">2</a></li>
-            <li class="page-item current-page "><a class="page-link" href="#">3</a></li>
-            <li class="page-item current-page "><a class="page-link" href="#">4</a></li>
-            <li class="page-item current-page"><a class="page-link" href="#">5</a></li>
-            <li class="page-item current-page"><a class="page-link" href="#">6</a></li>
-            <li class="page-item dots"><a class="page-link" href="#">...</a></li>
-            <li class="page-item current-page"><a class="page-link" href="#">10</a></li>
-            <li class="page-item next-page"><a class="page-link" href="travelers2page.html">Next</a></li>
+                    <li class="page-item previous-page disable"><a class="page-link" href="#">Prev</a></li>
+                    <li class="page-item current-page active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item current-page "><a class="page-link" href="#">2</a></li>
+                    <li class="page-item current-page "><a class="page-link" href="#">3</a></li>
+                    <li class="page-item current-page "><a class="page-link" href="#">4</a></li>
+                    <li class="page-item current-page"><a class="page-link" href="#">5</a></li>
+                    <li class="page-item current-page"><a class="page-link" href="#">6</a></li>
+                    <li class="page-item dots"><a class="page-link" href="#">...</a></li>
+                    <li class="page-item current-page"><a class="page-link" href="#">10</a></li>
+                    <li class="page-item next-page"><a class="page-link" href="#">Next</a></li>
+
         </div>
+        </div>
+        </ul>
     </section>
 
 </main>
+<script>
+   /* var current_page = 1;
+    var records_per_page = 3;
+
+    var objJson = [
+        {adName: "AdName 1"},
+        {adName: "AdName 2"},
+        {adName: "AdName 3"},
+        {adName: "AdName 4"},
+        {adName: "AdName 5"},
+        {adName: "AdName 6"},
+        {adName: "AdName 7"},
+        {adName: "AdName 8"},
+        {adName: "AdName 9"},
+        {adName: "AdName 10"}
+    ];*/
+/*    var objJson = [
+        {adName: "AdName 1"},
+        {adName: "AdName 2"},
+        {adName: "AdName 3"},
+        {adName: "AdName 4"},
+        {adName: "AdName 5"},
+        {adName: "AdName 6"},
+        {adName: "AdName 7"},
+        {adName: "AdName 8"},
+        {adName: "AdName 9"},
+        {adName: "AdName 10"}
+    ];*/ // Can be obtained from another source, such as your objJson variable
+/*
+    function prevPage() {
+        if (current_page > 1) {
+            current_page--;
+            changePage(current_page);
+        }
+    }
+
+    function nextPage() {
+        if (current_page < numPages()) {
+            current_page++;
+            changePage(current_page);
+        }
+    }
+
+    function changePage(page) {
+        var btn_next = document.getElementById("btn_next");
+        var btn_prev = document.getElementById("btn_prev");
+        var listing_table = document.getElementById("listingTable");
+        var page_span = document.getElementById("page");
+
+        // Validate page
+        if (page < 1) page = 1;
+        if (page > numPages()) page = numPages();
+
+        listing_table.innerHTML = "";
+
+        for (var i = (page - 1) * records_per_page; i < (page * records_per_page) && i < objJson.length; i++) {
+            listing_table.innerHTML += objJson[i].adName + "<br>";
+        }
+        page_span.innerHTML = page + "/" + numPages();
+
+        if (page == 1) {
+            btn_prev.style.visibility = "hidden";
+        } else {
+            btn_prev.style.visibility = "visible";
+        }
+
+        if (page == numPages()) {
+            btn_next.style.visibility = "hidden";
+        } else {
+            btn_next.style.visibility = "visible";
+        }
+    }
+
+    function numPages() {
+        return Math.ceil(objJson.length / records_per_page);
+    }
+
+    window.onload = function () {
+        changePage(1);
+    };*/
+</script>
 </body>
 </html>

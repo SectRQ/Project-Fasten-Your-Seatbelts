@@ -31,7 +31,9 @@ function handleData(data) {
                 document.querySelector(".grid-container").appendChild(template);
             })
     }*/
-
+let arraylist = [];
+let page = 0;
+const totalcards = document.querySelector("#grid-container");
 
 document.addEventListener("DOMContentLoaded", function () {
     FYSCloud.API.queryDatabase(
@@ -48,7 +50,7 @@ document.addEventListener("DOMContentLoaded", function () {
 function handleData(data) {
 
 
-    for (let i = 0; i <2 ; i++) {
+    for (let i = 0; i < 5; i++) {
 
 
         FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
@@ -69,25 +71,24 @@ function handleData(data) {
                 template.querySelector('#leeftijd').innerHTML = `${yearOld} jaar oud`;
 
 
-                    document.querySelector(".grid-container").appendChild(template);
+                document.querySelector(".grid-container").appendChild(template);
 
 
             })
-
     }
-
-
-    // const template = document.querySelector("#matchTemplate").innerHTML;
-    //     const matchTemplate = FYSCloud.Utils.parseHtml(template)[0];
-    //
-    //     matchTemplate.querySelector(".name").innerHTML = data["name"];
-    // matchTemplate.querySelector(".locatie").innerHTML = data["location"];
-    // matchTemplate.querySelector(".leeftijd").innerHTML = data["date_of_birth"];
-    // matchTemplate.querySelector(".Introduction").innerHTML = data["interest1"] + ", " + data["interest2"] + ", " +
-    //     data["interest3"] + ", " + data["interest4"];
-
-    // document.querySelector(".grid-container").appendChild(matchTemplate);
 }
+
+// const template = document.querySelector("#matchTemplate").innerHTML;
+//     const matchTemplate = FYSCloud.Utils.parseHtml(template)[0];
+//
+//     matchTemplate.querySelector(".name").innerHTML = data["name"];
+// matchTemplate.querySelector(".locatie").innerHTML = data["location"];
+// matchTemplate.querySelector(".leeftijd").innerHTML = data["date_of_birth"];
+// matchTemplate.querySelector(".Introduction").innerHTML = data["interest1"] + ", " + data["interest2"] + ", " +
+//     data["interest3"] + ", " + data["interest4"];
+
+// document.querySelector(".grid-container").appendChild(matchTemplate);
+
 
 // function createCard(elementment) {
 //     FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
@@ -275,4 +276,5 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 });
 */
+
 

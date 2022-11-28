@@ -1,14 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="4430028b-fdb7-4785-a192-6806c362a09e" name="Changes" comment="leeftijd toegevoegd met js">
+    <list default="true" id="4430028b-fdb7-4785-a192-6806c362a09e" name="Changes" comment="a">
+      <change afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/pagination.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/assets/css/travelers.css" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/css/travelers.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/travelers.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/travelers.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/assets/templates/cardTemplate.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/templates/cardTemplate.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/travelers.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/travelers.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="JavaScript File" />
+        <option value="HTML File" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -24,6 +36,7 @@
   </component>
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
+    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
     &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;
@@ -41,6 +54,11 @@
       <workItem from="1669456362000" duration="49000" />
       <workItem from="1669456786835" duration="697000" />
       <workItem from="1669471252085" duration="6421000" />
+      <workItem from="1669548001073" duration="5103000" />
+      <workItem from="1669557555516" duration="6000" />
+      <workItem from="1669562926093" duration="2236000" />
+      <workItem from="1669568150011" duration="6876000" />
+      <workItem from="1669632957083" duration="5627000" />
     </task>
     <task id="LOCAL-00001" summary="js toegevoegd om de informatie uit database te halen">
       <created>1669473857816</created>
@@ -63,7 +81,14 @@
       <option name="project" value="LOCAL" />
       <updated>1669476184670</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="a">
+      <created>1669548035176</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1669548035176</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -83,6 +108,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="js toegevoegd om de informatie uit database te halen" />
     <MESSAGE value="leeftijd toegevoegd met js" />
-    <option name="LAST_COMMIT_MESSAGE" value="leeftijd toegevoegd met js" />
+    <MESSAGE value="a" />
+    <option name="LAST_COMMIT_MESSAGE" value="a" />
   </component>
 </project>
