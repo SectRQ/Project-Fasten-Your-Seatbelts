@@ -41,9 +41,9 @@ function updateProfilePreview(url) {
         previewElement.src = url;
         previewElement.style.display = "block";
     }
-    // else {
-    //     previewElement.style.display = "none";
-    // }
+    else {
+        previewElement.style.display = "none";
+    }
 }
 
 //Update de afbeelding als bestand veranderd
@@ -91,3 +91,5 @@ document.querySelector("#file").addEventListener("change", async function () {
 //     }).catch(function (reason){
 //         console.log(reason);
 // });
+// "Zwemmen", "Musea", "Wandelen", "Fotografie",
+//     "Dieren bekijken", "Strand", "Nationale parken","Spellen", "Films")
