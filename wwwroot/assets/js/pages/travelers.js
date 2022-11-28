@@ -1,41 +1,35 @@
-/*
-document.addEventListener("DOMContentLoaded", function () {
-    FYSCloud.API.queryDatabase(
-        "SELECT * FROM traveler"
-    ).then(function (data) {
-        data.forEach(element => {
-            handleData(element);
-        });
-    }).catch(function (reason) {
-        console.log(reason);
-    });
-});
-
-function handleData(data) {
-    // const template = document.querySelector("#matchTemplate").innerHTML;
-    // const matchTemplate = FYSCloud.Utils.parseHtml(template)[0];
-    for (let i = 0; i <1 ; i++) {
-
-
-        FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
-            .then(function (xhtml) {
-                const template = xhtml[0];
-                template.querySelector(".img").innerHTML = data["image"];
-
-                template.querySelector(".name").innerHTML = data["name"];
-                template.querySelector(".locatie").innerHTML = data["location"];
-                template.querySelector(".leeftijd").innerHTML = data["date_of_birth"];
-                template.querySelector(".Introduction").innerHTML = data["interest1"] + ", " + data["interest2"] + ", " +
-                    data["interest3"] + ", " + data["interest4"];
-
-                document.querySelector(".grid-container").appendChild(template);
-            })
-    }*/
-let arraylist = [];
-let page = 0;
-const totalcards = document.querySelector("#grid-container");
+const arrayOfInteresses = [];
 
 document.addEventListener("DOMContentLoaded", function () {
+
+//kaarten aan benoemen
+    const totalcards = document.querySelector("#grid-container");
+
+    //minimum maximum budget aan benoemen
+    document.querySelector("#searchFilter").addEventListener('click', function (e) {
+        e.preventDefault();
+
+        //constanten gemaakt voor type numbers van minimum en maxmumun budget
+        const minBudget = document.querySelector('#min').value;
+        const maxBudget = document.querySelector('#max').value;
+        console.log(0)
+        console.log(arrayOfInteresses);
+
+        var form = document.getElementById("form");
+
+        function handleForm(event) {
+            event.preventDefault();
+        }
+
+        form.addEventListener('btn-submit', handleForm);
+
+        if (minBudget > maxBudget) {
+            alert("Min budget moet kleiner zijn dan Max budget")
+            return;
+        }
+    })
+
+    //kaart uit database halen
     FYSCloud.API.queryDatabase(
         "SELECT * FROM user"
     ).then(function (data) {
@@ -45,19 +39,31 @@ document.addEventListener("DOMContentLoaded", function () {
     }).catch(function (reason) {
         console.log(reason);
     });
+
+//chekox interesses uit database halen
+    FYSCloud.API.queryDatabase(
+        "SELECT * FROM interest"
+    ).then(function (data) {
+        data.forEach(element => {
+            console.log(element)
+            getInterestCheckboxData(element);
+        });
+    }).catch(function (reason) {
+        console.log(reason);
+    });
+
 });
 
 function handleData(data) {
 
-
+    //for loop gecreerd om te laten zien alsof ik meer kaarten heb
     for (let i = 0; i < 5; i++) {
 
-
         FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
-
-
             .then(function (xhtml) {
+
                 const template = xhtml[0];
+
                 template.querySelector(".img").innerHTML = data["image"];
                 template.querySelector(".name").innerHTML = data["name"] + ", " + data["last_name"];
                 template.querySelector(".locatie").innerHTML = data["state"];
@@ -67,16 +73,33 @@ function handleData(data) {
                 const date = new Date(data["birth"]);
                 const today = new Date();
                 const yearOld = today.getFullYear() - date.getFullYear();
-                var x = document.getElementById("locatie_icon");
                 template.querySelector('#leeftijd').innerHTML = `${yearOld} jaar oud`;
 
-
                 document.querySelector(".grid-container").appendChild(template);
-
-
             })
     }
 }
+
+
+//checkboxen uit database halen
+function getInterestCheckboxData(data1) {
+
+    FYSCloud.Utils.fetchAndParseHtml("assets/templates/checkboxTemplate.html")
+        .then(function (xhtml) {
+            const template = xhtml[0];
+
+            template.querySelector(".interestText").innerHTML = data1["name"];
+            document.querySelector(".checkboxAlle").appendChild(template);
+            template.addEventListener("click", (e) => {
+                arrayOfInteresses.push(data1['name']);
+            })
+        })
+
+        .catch((err) => {
+            console.error(err);
+        })
+}
+
 
 // const template = document.querySelector("#matchTemplate").innerHTML;
 //     const matchTemplate = FYSCloud.Utils.parseHtml(template)[0];
