@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <title>Wachtwoord veranderen</title>
-    <link rel=stylesheet href="assets/css/wachtwoord.css">
+    <link rel=stylesheet href="assets/css/wachtwoord_veranderen.css">
 
+    <script src="https://cdn.fys.cloud/fyscloud/0.0.4/fyscloud.min.js"></script>
+    <script src="assets/js/config.js"></script>
+    <script defer src="assets/js/pages/wachtwoord_veranderen.js"></script>
 </head>
 <body>
 <article id="verifyBlockl">
@@ -12,7 +15,7 @@
     <section id="inside">
         <form method="post">
             <h3>Zeg uw nieuwe wachtwoord:</h3>
-            <input type="password" class="geboorteDatum" placeholder="Nieuw wachtwoord" required>
+            <input type="password" class="passwordChanger" id="passwordChange" placeholder="Nieuw wachtwoord" required>
         </form>
         <button type="submit" id="verify">Verander</button>
     </section>
