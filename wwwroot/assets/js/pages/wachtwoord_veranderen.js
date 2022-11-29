@@ -1,0 +1,1 @@
+let passwordChange = document.querySelector('#passwordChange').value;

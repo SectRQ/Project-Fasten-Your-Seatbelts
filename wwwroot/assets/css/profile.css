@@ -297,6 +297,7 @@ hr {
     height: 228px;
     box-shadow: 0 0 10px 0 rgba(255, 255, 255, 0.35);
     border-radius: 100px;
+    background-color: grey;
     z-index: 0;
     /*position: relative; right: 130px; bottom: 240px;*/
     /*border: 2px solid black;*/
