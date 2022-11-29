@@ -26,23 +26,36 @@ function createUser(user) {
     })
 }
 
+// Wachtwoord pakken en het oogje pakken om vervolgens te gebruiken in functie.
 const passwordField = document.querySelector("#placeHolerPassword")
 const eyeIcon0 = document.querySelector("#eye0")
 const passwordFieldRepeat = document.querySelector("#placeHolerPasswordRepeat");
 const eyeIcon = document.querySelector("#eye");
 
+/**
+ * Wachtwoord oogje laten werken
+ * @see wachtwoord input
+ */
 eyeIcon.addEventListener("click", function () {
     this.classList.toggle("bi-eye");
     const type = passwordFieldRepeat.getAttribute("type") === "password" ? "text" : "password";
     passwordFieldRepeat.setAttribute("type", type);
 })
 
+/**
+ * Wachtwoord van wachtwoord herhalen kunnen zien
+ * @see wachtoord input
+ */
 eyeIcon0.addEventListener("click", function () {
     this.classList.toggle("bi-eye");
     const type = passwordField.getAttribute("type") === "password" ? "text" : "password";
     passwordField.setAttribute("type", type);
 })
 
+/**
+ * Email verzenden bij het registreren, cheken op juiste input, account verwerken in database.
+ * @param user
+ */
 document.querySelector("#makeAccount").addEventListener('click', async function (e) {
     e.preventDefault();
 
@@ -57,7 +70,6 @@ document.querySelector("#makeAccount").addEventListener('click', async function 
     const minimumKarakters = 8;
     const datum = new Date();
     const provincie = document.querySelector('.filter-input-provincie').value;
-
 
     // als er een place holder niet wordt ingevuld krijg je een alert en wordt er geen account aangemaakt.
     if (!(email && naam && achternaam)) {
@@ -83,15 +95,13 @@ document.querySelector("#makeAccount").addEventListener('click', async function 
         return;
     }
 
-
-
     var pass = wachtwoord;
     var regex = new RegExp(/^(.*[A-Z].*)$/);
     var valid = regex.test(pass);
-    var regex2 = new RegExp( /[0-9]/);
+    var regex2 = new RegExp(/[0-9]/);
     var valid2 = regex2.test(pass);
 
-    if (valid ) {
+    if (valid) {
     } else {
         alert("Uw wachtwoord moet minimaal 1 hoofdletter hebben.");
         return;
@@ -103,8 +113,6 @@ document.querySelector("#makeAccount").addEventListener('click', async function 
         return;
     }
 
-
-
     // insert user
     const user = {
         naam: naam, achternaam: achternaam, email: email, wachtwoord: wachtwoord,
@@ -113,12 +121,10 @@ document.querySelector("#makeAccount").addEventListener('click', async function 
     console.log(user);
     createUser(user);
 
-
     if (email || naam || achternaam || wachtwoord || wachtwoordRepeat || geboorteDatum) {
         alert("Verifieer uw account via uw mail");
 
         // Insert Query met de fyscloud querydatabase
-
 
         // email verzenden
         FYSCloud.API.sendEmail({
@@ -143,32 +149,5 @@ LINK</a></h3>
             console.log(err);
         });
     }
-
-
-
-    // try {
-    //     const emailResponse = FYSCloud.API.sendEmail({
-    //         from: {
-    //             name: "Group",
-    //             address: "group@fys.cloud"
-    //         },
-    //         to: [
-    //             {
-    //                 name: naam, achternaam,
-    //                 address: 'hakanbektas934@gmail.com',
-    //                 subject: "RE: Verifieer je account",
-    //                 html: `<a href='https://google.com'/>link</a>`
-    //             }
-    //         ],
-    //     }).then(function (data) {
-    //         console.log(data);
-    //     }).catch(function (reason) {
-    //         console.log(reason);
-    //     });
-    // } catch (err) {
-    //     alert(err)
-    // }
-
-
 })
 
