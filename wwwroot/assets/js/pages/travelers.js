@@ -64,12 +64,14 @@ function handleData(data) {
 
                 const template = xhtml[0];
 
+                //template informatie gecreerd
                 template.querySelector(".img").innerHTML = data["image"];
                 template.querySelector(".name").innerHTML = data["name"] + ", " + data["last_name"];
                 template.querySelector(".locatie").innerHTML = data["state"];
                 template.querySelector(".Introduction").innerHTML = "Interesses: " + data["interest1"] + ", " + data["interest2"] + ", " +
                     data["interest3"] + ", " + data["interest4"];
 
+                //datum berekend en in template gezet
                 const date = new Date(data["birth"]);
                 const today = new Date();
                 const yearOld = today.getFullYear() - date.getFullYear();
