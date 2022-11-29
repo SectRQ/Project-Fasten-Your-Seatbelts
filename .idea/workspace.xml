@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="e27c04e2-5c5a-416d-8c4c-f4e24b57697e" name="Changes" comment="Session toegevoegd.">
-      <change afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/wachtwoord_veranderen.js" afterDir="false" />
+    <list default="true" id="e27c04e2-5c5a-416d-8c4c-f4e24b57697e" name="Changes" comment="Comments toegevoegd. Daarnaast extra js page gemaakt. daarnast code netter gemaaakt. (Hakan Bektas).">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/assets/css/wachtwoord.css" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/css/wachtwoord_veranderen.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/assets/css/wachtwoord_veranderen.css" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/css/wachtwoord_veranderen.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/login.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/login.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/register.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/register.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/wachtwoord_veranderen.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/wachtwoord_veranderen.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/wwwroot/wachtwoord_veranderen.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/wachtwoord_veranderen.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -55,7 +54,7 @@
       <workItem from="1669554845969" duration="878000" />
       <workItem from="1669635762514" duration="1510000" />
       <workItem from="1669637458963" duration="14519000" />
-      <workItem from="1669714359875" duration="2265000" />
+      <workItem from="1669714359875" duration="10387000" />
     </task>
     <task id="LOCAL-00001" summary="vanaf 2004 geboorte datum kunnen invullen ipv 2100">
       <created>1669449929783</created>
@@ -99,7 +98,14 @@
       <option name="project" value="LOCAL" />
       <updated>1669661305319</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="Comments toegevoegd. Daarnaast extra js page gemaakt. daarnast code netter gemaaakt. (Hakan Bektas).">
+      <created>1669722495811</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1669722495811</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -123,6 +129,7 @@
     <MESSAGE value="Je moet nu ook een hoofdletter en nummer doen in de password. Design register beetje veranderd." />
     <MESSAGE value="DATUM weer via calender gedaan en begin van inlog database." />
     <MESSAGE value="Session toegevoegd." />
-    <option name="LAST_COMMIT_MESSAGE" value="Session toegevoegd." />
+    <MESSAGE value="Comments toegevoegd. Daarnaast extra js page gemaakt. daarnast code netter gemaaakt. (Hakan Bektas)." />
+    <option name="LAST_COMMIT_MESSAGE" value="Comments toegevoegd. Daarnaast extra js page gemaakt. daarnast code netter gemaaakt. (Hakan Bektas)." />
   </component>
 </project>
