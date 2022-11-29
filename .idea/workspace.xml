@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="e27c04e2-5c5a-416d-8c4c-f4e24b57697e" name="Changes" comment="DATUM weer via calender gedaan en begin van inlog database.">
-      <change beforePath="$PROJECT_DIR$/wwwroot/assets/css/profile.css" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/css/profile.css" afterDir="false" />
+    <list default="true" id="e27c04e2-5c5a-416d-8c4c-f4e24b57697e" name="Changes" comment="no-image available">
       <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/profile.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/profile.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/wwwroot/profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/profile.html" afterDir="false" />
     </list>
@@ -87,7 +86,21 @@
       <option name="project" value="LOCAL" />
       <updated>1669639955442</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="data uit database gehaald">
+      <created>1669688947926</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1669688947926</updated>
+    </task>
+    <task id="LOCAL-00007" summary="no-image available">
+      <created>1669689022168</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1669689022168</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -110,6 +123,8 @@
     <MESSAGE value="Je kan alleen getallen en streepje invoeren bij geboorte datum." />
     <MESSAGE value="Je moet nu ook een hoofdletter en nummer doen in de password. Design register beetje veranderd." />
     <MESSAGE value="DATUM weer via calender gedaan en begin van inlog database." />
-    <option name="LAST_COMMIT_MESSAGE" value="DATUM weer via calender gedaan en begin van inlog database." />
+    <MESSAGE value="data uit database gehaald" />
+    <MESSAGE value="no-image available" />
+    <option name="LAST_COMMIT_MESSAGE" value="no-image available" />
   </component>
 </project>
