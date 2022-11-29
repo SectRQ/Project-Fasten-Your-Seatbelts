@@ -2,8 +2,10 @@ const arrayOfInteresses = [];
 
 document.addEventListener("DOMContentLoaded", function () {
 
+
 //kaarten aan benoemen
     const totalcards = document.querySelector("#grid-container");
+
 
     //minimum maximum budget aan benoemen
     document.querySelector("#searchFilter").addEventListener('click', function (e) {
@@ -29,6 +31,43 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     })
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     //kaart uit database halen
     FYSCloud.API.queryDatabase(
         "SELECT * FROM user"
@@ -39,6 +78,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }).catch(function (reason) {
         console.log(reason);
     });
+
 
 //chekox interesses uit database halen
     FYSCloud.API.queryDatabase(
@@ -56,6 +96,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 function handleData(data) {
 
+
     //for loop gecreerd om te laten zien alsof ik meer kaarten heb
     for (let i = 0; i < 5; i++) {
 
@@ -64,12 +105,14 @@ function handleData(data) {
 
                 const template = xhtml[0];
 
+
                 //template informatie gecreerd
                 template.querySelector(".img").innerHTML = data["image"];
                 template.querySelector(".name").innerHTML = data["name"] + ", " + data["last_name"];
                 template.querySelector(".locatie").innerHTML = data["state"];
                 template.querySelector(".Introduction").innerHTML = "Interesses: " + data["interest1"] + ", " + data["interest2"] + ", " +
                     data["interest3"] + ", " + data["interest4"];
+
 
                 //datum berekend en in template gezet
                 const date = new Date(data["birth"]);
@@ -101,6 +144,9 @@ function getInterestCheckboxData(data1) {
             console.error(err);
         })
 }
+
+
+
 
 
 // const template = document.querySelector("#matchTemplate").innerHTML;

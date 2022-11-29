@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="4430028b-fdb7-4785-a192-6806c362a09e" name="Changes" comment="checkboxen via database ophalen en paar kleien aanweizigen gemaakt">
+    <list default="true" id="4430028b-fdb7-4785-a192-6806c362a09e" name="Changes" comment="a">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/assets/css/travelers.css" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/css/travelers.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/travelers.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/travelers.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/wwwroot/assets/templates/cardTemplate.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/templates/cardTemplate.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/travelers.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/travelers.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -36,7 +38,8 @@
     &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
     &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;
+    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/batuh/programming 2003/corwithme/corwithme.zip&quot;
   }
 }</component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
@@ -59,6 +62,8 @@
       <workItem from="1669642707012" duration="12590000" />
       <workItem from="1669656227886" duration="262000" />
       <workItem from="1669664709416" duration="5646000" />
+      <workItem from="1669714812816" duration="5424000" />
+      <workItem from="1669723686680" duration="3621000" />
     </task>
     <task id="LOCAL-00001" summary="js toegevoegd om de informatie uit database te halen">
       <created>1669473857816</created>
@@ -102,7 +107,14 @@
       <option name="project" value="LOCAL" />
       <updated>1669667065653</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="a">
+      <created>1669714863203</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1669714863203</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -122,9 +134,9 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="js toegevoegd om de informatie uit database te halen" />
     <MESSAGE value="leeftijd toegevoegd met js" />
-    <MESSAGE value="a" />
     <MESSAGE value="pagniation javascirpt fixen" />
     <MESSAGE value="checkboxen via database ophalen en paar kleien aanweizigen gemaakt" />
-    <option name="LAST_COMMIT_MESSAGE" value="checkboxen via database ophalen en paar kleien aanweizigen gemaakt" />
+    <MESSAGE value="a" />
+    <option name="LAST_COMMIT_MESSAGE" value="a" />
   </component>
 </project>
