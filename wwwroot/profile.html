@@ -39,16 +39,16 @@
     <!-- linker section -->
     <section>
         <div class="info">
-            <h4>Tom Janssen, 59</h4>    <!-- naam/age gebruiker -->
-            <p class="one"><img src="assets/img/locatie-icon.png" alt="locatie icoon" class="small-icon">Noord-holland</p>
-            <p class="two"><img src="assets/img/e-mail_icon.png" alt="e-mail icoon" class="small-icon">Baskooistra1@gmail.com</p>
+            <h4 id="name-1">Naam Achternaam, leeftijd</h4>    <!-- naam/age gebruiker -->
+            <div class="one"><img src="assets/img/locatie-icon.png" alt="locatie icoon" class="small-icon"><p id="staat">Noord-holland</p></div>
+            <div class="two"><img src="assets/img/e-mail_icon.png" alt="e-mail icoon" class="small-icon"><p id="profiel-mail">Baskooistra1@gmail.com</p></div>
         </div>
         <div class="output">
-            <label class="-label" for="file">
+            <label class="-label" for="profilePicture">
                 <span>Wijzig Foto</span>
             </label>
-            <input id="file" type="file"/>
-            <img src="assets/img/profile-pic.png" alt="profielfoto" id="profile-pic"/>
+            <img src="assets/img/no-image-available.jpeg" alt="profielfoto" id="profilePreview"/>
+            <input id="profilePicture" type="file"/>
         </div>
         <!-- biografie article met edit icoon -->
         <img src="assets/img/biografie.png" alt="biografie" class="bio-icon">
