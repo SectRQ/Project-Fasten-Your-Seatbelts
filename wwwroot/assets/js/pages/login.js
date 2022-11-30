@@ -82,8 +82,14 @@ LINK</a> en dan 'Wachtwoord vergeten.'<br>Namens, CorWithMe</h3>`,
         });
     });
 
+//Hij pakt hier de placeholder waar je de wachtwoord invoert en het oog icoon
 const passwordField = document.querySelector("#placeHolerPassword");
 const eyeIcon = document.querySelector("#eye");
+
+/**
+ * Hij veranderd type wachtwoord naar text als je erop klikt waardoor je de wachtwoord wel kan zien.
+ * @param wachtwoord
+ */
 eyeIcon.addEventListener("click", function () {
     this.classList.toggle("bi-eye");
     const type = passwordField.getAttribute("type") === "password" ? "text" : "password";
