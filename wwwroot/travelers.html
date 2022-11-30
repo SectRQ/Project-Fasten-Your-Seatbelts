@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" xmlns="http://www.w3.org/1999/html">
+<html lang="en" xmlns="http://www.w3.org/1999/html" xmlns="http://www.w3.org/1999/html">
 <head>
     <title>Reizigers</title>
 
@@ -24,17 +24,21 @@
 <body>
 <main class="s-container">
     <aside class="sidebar">
-        <form method="post" id="form">
+        <!-- <form method="post" id="form"> -->
+        <form name="myForm" onsubmit="return validateForm()" method="post">
             <article class="search">
-                <!--Searchbox-->
-                <article>
+                 <!--Searchbox-->
+                    <article>
                     <i class="fas fa-search"></i>
                     <input type="text" name="name" id="search-item"
                            placeholder="Zoek namen bijv. Hendrik Jong">
                 </article>
 
                 <button class="btn btn-search" id="btn-search">Zoeken</button>
-            </article>
+             </article>
+                </form>
+        <form method="post" id="form">
+
             <!--Checkbox voor interesses-->
             <article class="checkboxAlle">
                 <!--<h5>Interesses</h5>
@@ -109,6 +113,7 @@
             <button type="submit" class="btn btn-submit" id="searchFilter">Zoeken</button>
         </form>
     </aside>
+
     <!--Kaarten -->
     <section class="content">
 

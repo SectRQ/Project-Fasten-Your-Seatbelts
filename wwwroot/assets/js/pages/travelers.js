@@ -2,16 +2,23 @@ const arrayOfInteresses = [];
 
 document.addEventListener("DOMContentLoaded", function () {
 
+    /**
+     * kaarten aan benoemen
+     * */
 
-//kaarten aan benoemen
     const totalcards = document.querySelector("#grid-container");
 
+    /**
+     * minimum maximum budget aan benoemen
+     * */
 
-    //minimum maximum budget aan benoemen
     document.querySelector("#searchFilter").addEventListener('click', function (e) {
         e.preventDefault();
 
-        //constanten gemaakt voor type numbers van minimum en maxmumun budget
+        /**
+         *   constanten gemaakt voor type numbers van minimum en maxmumun budget
+         */
+
         const minBudget = document.querySelector('#min').value;
         const maxBudget = document.querySelector('#max').value;
         console.log(0)
@@ -44,7 +51,10 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-//chekox interesses uit database halen
+    /**
+     *  checkbox interesses uit database halen
+     */
+
     FYSCloud.API.queryDatabase(
         "SELECT * FROM interest"
     ).then(function (data) {
@@ -60,15 +70,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
 function handleData(data) {
 
+    /**
+     * for loop gecreerd om te laten zien alsof ik meer kaarten heb
+     * */
 
-    //for loop gecreerd om te laten zien alsof ik meer kaarten heb
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 2; i++) {
 
         FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
             .then(function (xhtml) {
 
                 const template = xhtml[0];
-
 
                 //template informatie gecreerd
                 template.querySelector(".img").innerHTML = data["image"];
@@ -77,20 +88,25 @@ function handleData(data) {
                 template.querySelector(".Introduction").innerHTML = "Interesses: " + data["interest1"] + ", " + data["interest2"] + ", " +
                     data["interest3"] + ", " + data["interest4"];
 
+                /**
+                 *  datum berekend en in template gezet
+                 * */
 
-                //datum berekend en in template gezet
                 const date = new Date(data["birth"]);
                 const today = new Date();
                 const yearOld = today.getFullYear() - date.getFullYear();
                 template.querySelector('#leeftijd').innerHTML = `${yearOld} jaar oud`;
 
                 document.querySelector(".grid-container").appendChild(template);
+
             })
     }
 }
 
+/**
+ * checkboxen uit database halen
+ */
 
-//checkboxen uit database halen
 function getInterestCheckboxData(data1) {
 
     FYSCloud.Utils.fetchAndParseHtml("assets/templates/checkboxTemplate.html")
@@ -101,6 +117,7 @@ function getInterestCheckboxData(data1) {
             document.querySelector(".checkboxAlle").appendChild(template);
             template.addEventListener("click", (e) => {
                 arrayOfInteresses.push(data1['name']);
+
             })
         })
 
@@ -108,6 +125,27 @@ function getInterestCheckboxData(data1) {
             console.error(err);
         })
 }
+
+/**
+ * Zorgen dat je persee iets
+ * moet typen bij zoek namen
+ * */
+
+function validateForm() {
+    let x = document.forms["myForm"]["search-item"].value;
+    if (x == "") {
+        alert("Je moet een naam opschrijven voordat je op zoeknamen knop drukt");
+        return false;
+    }
+}
+
+
+
+
+
+
+
+
 
 
 

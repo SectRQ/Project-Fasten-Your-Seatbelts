@@ -2,7 +2,10 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="4430028b-fdb7-4785-a192-6806c362a09e" name="Changes" comment="Min kan niet groter zijn dan max budget">
-      <change beforePath="$PROJECT_DIR$/corwithme.zip/corwithme.zip" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/travelers.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/travelers.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/assets/templates/cardTemplate.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/templates/cardTemplate.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/travelers.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/travelers.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -59,7 +62,10 @@
       <workItem from="1669656227886" duration="262000" />
       <workItem from="1669664709416" duration="5646000" />
       <workItem from="1669714812816" duration="5424000" />
-      <workItem from="1669723686680" duration="4774000" />
+      <workItem from="1669723686680" duration="7172000" />
+      <workItem from="1669733320195" duration="4412000" />
+      <workItem from="1669747712367" duration="7748000" />
+      <workItem from="1669804641551" duration="654000" />
     </task>
     <task id="LOCAL-00001" summary="js toegevoegd om de informatie uit database te halen">
       <created>1669473857816</created>
@@ -131,7 +137,14 @@
       <option name="project" value="LOCAL" />
       <updated>1669728451677</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="Min kan niet groter zijn dan max budget">
+      <created>1669728714462</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1669728714462</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
