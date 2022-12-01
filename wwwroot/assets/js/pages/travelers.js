@@ -2,11 +2,11 @@ const arrayOfInteresses = [];
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    /**
+    /*/!**
      * kaarten aan benoemen
-     * */
+     * *!/
 
-    const totalcards = document.querySelector("#grid-container");
+    const totalcards = document.querySelector("#grid-container");*/
 
     /**
      * minimum maximum budget aan benoemen
@@ -38,7 +38,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     })
 
-
     //kaart uit database halen
     FYSCloud.API.queryDatabase(
         "SELECT * FROM user"
@@ -54,7 +53,7 @@ document.addEventListener("DOMContentLoaded", function () {
     /**
      *  checkbox interesses uit database halen
      */
-
+//checkboxen uit database halen
     FYSCloud.API.queryDatabase(
         "SELECT * FROM interest"
     ).then(function (data) {
@@ -66,12 +65,23 @@ document.addEventListener("DOMContentLoaded", function () {
         console.log(reason);
     });
 
-
+//naam krijgen uit database
     FYSCloud.API.queryDatabase(
         "SELECT * FROM user WHERE name"
     ).then(function (data) {
         data.forEach(element => {
             search_names(element);
+        });
+    }).catch(function (reason) {
+        console.log(reason);
+    });
+
+//email sturen vriendschapsverzoek
+    FYSCloud.API.queryDatabase(
+        "SELECT * FROM user WHERE email"
+    ).then(function (data) {
+        data.forEach(element => {
+            friendrequest(element);
         });
     }).catch(function (reason) {
         console.log(reason);
@@ -169,6 +179,38 @@ function validateForm() {
         return false;
     }
 }
+
+
+function changebtnname() {
+
+    const btnFriend = document.querySelector("#btn-profile-vriends");
+    btnFriend.addEventListener('click', function handleClick() {
+        btnFriend.textContent = 'Button clicked';
+
+
+    });
+}
+
+
+/*
+//nog niet klaar
+function sendEmail() {
+    FYSCLoud.API.sendEmail("INSERT ")
+
+    var from=
+
+
+    from: {
+        name: "CorWithMe",
+            address: "group@fys.cloud"
+    },
+    to: [
+        {
+            name: naam,
+            address: email,
+        }
+    ],
+}*/
 
 
 // const template = document.querySelector("#matchTemplate").innerHTML;
