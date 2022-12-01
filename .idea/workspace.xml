@@ -1,11 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="4430028b-fdb7-4785-a192-6806c362a09e" name="Changes" comment="a">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/travelers.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/travelers.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/travelers.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/travelers.html" afterDir="false" />
-    </list>
+    <list default="true" id="4430028b-fdb7-4785-a192-6806c362a09e" name="Changes" comment="search namen werkt" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -176,6 +172,7 @@
     <MESSAGE value="checkboxen via database ophalen en paar kleien aanweizigen gemaakt" />
     <MESSAGE value="Min kan niet groter zijn dan max budget" />
     <MESSAGE value="a" />
-    <option name="LAST_COMMIT_MESSAGE" value="a" />
+    <MESSAGE value="search namen werkt" />
+    <option name="LAST_COMMIT_MESSAGE" value="search namen werkt" />
   </component>
 </project>
