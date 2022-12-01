@@ -2,6 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
     FYSCloud.API.queryDatabase(
         "SELECT * FROM user;"
     ).then(function (data) {
+        let exist = data;
         // console.log(data[0]);
     }).catch(function (reason) {
         console.log(reason);
@@ -95,6 +96,7 @@ document.querySelector("#makeAccount").addEventListener('click', async function 
         return;
     }
 
+    // cheken of er een hoofdletter/nummer is gebruikt.
     var pass = wachtwoord;
     var regex = new RegExp(/^(.*[A-Z].*)$/);
     var valid = regex.test(pass);
@@ -113,14 +115,21 @@ document.querySelector("#makeAccount").addEventListener('click', async function 
         return;
     }
 
+    FYSCloud.API.queryDatabase(
+        "SELECT * FROM user WHERE email = ?",
+            [email]
+    ).then(function (data) {
+        if (data.length === 1) {
+            alert("U heeft al een account met deze email.");
+            return;
+        }
+
     // insert user
     const user = {
         naam: naam, achternaam: achternaam, email: email, wachtwoord: wachtwoord,
         provincie: provincie, birthday: geboorteDatum
     };
-    console.log(user);
     createUser(user);
-
     if (email || naam || achternaam || wachtwoord || wachtwoordRepeat || geboorteDatum) {
         alert("Verifieer uw account via uw mail");
 
@@ -149,5 +158,8 @@ LINK</a></h3>
             console.log(err);
         });
     }
-})
+    }).catch(function (reason) {
+        console.log(reason);
+    });
+});
 

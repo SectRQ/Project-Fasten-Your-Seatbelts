@@ -20,12 +20,12 @@ document.getElementById("register").addEventListener("click", function () {
     FYSCloud.URL.redirect("register.html");
 });
 
+const mail = document.querySelector('#mail').value;
 document.querySelector("#aanmelden").addEventListener('click',
     async function (e) {
         e.preventDefault();
 
         //Ik pak hier de value van de mail en wachtwoord dus wat de input is van die placeholders.
-        const mail = document.querySelector('#mail').value;
         const wachtwoord = document.querySelector('#placeHolerPassword').value
 
         if (!mail || !wachtwoord) {
@@ -113,3 +113,57 @@ function on() {
 function off() {
     document.getElementById("overlay").style.display = "none";
 }
+
+let sendPassword = document.getElementById('sendPassword');
+
+
+sendPassword.addEventListener('click', function () {
+    let passwordChangeMail = document.getElementById('mailForget').value;
+    if (!passwordChangeMail) {
+        alert("Vul uw email in");
+        return;
+    }
+
+    FYSCloud.API.queryDatabase(
+        "SELECT * FROM User WHERE email = ?",
+        [mail]
+    ).then(function (data) {
+
+        const naam =  data.get.name;
+        if (data.length === 0) {
+            alert("Voer een email in van een bestaand account!")
+            return;
+        }
+
+        if (data.length > 1) {
+            alert("Error in mijn leven")
+            return;
+        }
+
+        // Guard clauses
+
+
+        FYSCloud.API.sendEmail({
+            from: {
+                name: "CorWithMe",
+                address: "group@fys.cloud"
+            },
+            to: [
+                {
+                    name: naam,
+                    address: mail,
+                }
+            ],
+            subject: "RE: Verander uw wachtwoord",
+            html: `<h3>Beste gebruiker,<br>U heeft een verzoek gedaan om uw wachtwoord te veranderen.
+ Dit kan gemakkelijk door op deze link te klikken.<a href="http://localhost:63342/CorWithMe/FYS/wwwroot/login.html">
+LINK</a> en dan uw email en uw nieuw wachtwoord invullen.<br>Namens, CorWithMe</h3>`,
+        }).then(function (data) {
+            console.log('data');
+        }).catch(function (err) {
+            console.log(err);
+        });
+    }).catch(function (reason) {
+        console.log(reason);
+    });
+})

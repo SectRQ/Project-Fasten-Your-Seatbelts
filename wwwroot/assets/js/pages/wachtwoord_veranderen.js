@@ -1,8 +1,10 @@
 let change = document.querySelector('#change');
 
-
-
-change.addEventListener('click', function () {
+/**
+ *
+ *
+ */
+change.addEventListener('click', async function () {
 
     let mail = document.getElementById('emailRepeat').value;
     let passwordValue = document.getElementById('passwordChangee').value;
@@ -10,24 +12,6 @@ change.addEventListener('click', function () {
     if (!mail || !passwordValue) {
         alert("U moet alle gegevens invullen")
     }
-
-
-    FYSCloud.API.queryDatabase(
-        "SELECT * FROM User WHERE email = ?",
-        [mail]
-    ).then(function (data) {
-        if (data.length > 1) {
-            alert("error in mijn leven")
-            return;
-        }
-        if (data.length === 0) {
-            alert("Voer uw mail in van uw account!")
-            return;
-        }
-        console.log(data);
-    }).catch(function (reason) {
-        console.log(reason);
-    });
 
     if (passwordValue.length < 8) {
         alert("Uw wachtwoord moet minimaal 8 tekens hebben!");
@@ -52,26 +36,40 @@ change.addEventListener('click', function () {
         return;
     }
 
+
+    FYSCloud.API.queryDatabase(
+        "SELECT * FROM User WHERE email = ?",
+        [mail]
+    ).then(function (data) {
+        if (data.length > 1) {
+            alert("error in mijn leven")
+            return;
+        }
+        if (data.length === 0) {
+            alert("Voer uw mail in van uw account!")
+            return;
+        }
+        console.log(data);
+
      FYSCloud.API.queryDatabase(
          "UPDATE User SET pasword = ? WHERE email = ?",
          [passwordValue, mail]
      ).then(function (data) {
-          if (data.length == 0){
-         alert("Voer een geldig email in");
-              return;
-     }
+          alert("Uw wachtwoord is succesvol veranderd!")
         console.log(data);})
          .catch(function (reason)
      {console.log(reason);
      });
+    }).catch(function (reason) {
+        console.log(reason);
+    });
 });
 
 //Hij pakt hier de placeholder waar je de wachtwoord invoert en het oog icoon
-const passwordField = document.querySelector("#passwordChange");
+const passwordField = document.querySelector("#passwordChangee");
 const eyeIcon = document.querySelector("#eyeChange");
-
 /**
- * Hij veranderd type wachtwoord naar text als je erop klikt waardoor je de wachtwoord wel kan zien.
+ * Hij Veranderd type wachtwoord naar text als je erop klikt waardoor je de wachtwoord wel kan zien.
  * @param wachtwoord
  */
 eyeIcon.addEventListener("click", function () {
