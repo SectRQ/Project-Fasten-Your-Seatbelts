@@ -1,14 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="e27c04e2-5c5a-416d-8c4c-f4e24b57697e" name="Changes" comment="Je kan wachtwoord veranderen nu. Er wordt ook gechekt of het aan de eisen voldoet.">
+    <list default="true" id="e27c04e2-5c5a-416d-8c4c-f4e24b57697e" name="Changes" comment="Je kan nu geen account registreren als je al een account had gemaakt. (wordt gechekt via database).">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/login.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/login.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/register.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/register.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/wachtwoord_veranderen.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/wachtwoord_veranderen.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/login.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/register.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/register.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/wachtwoord_veranderen.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/wachtwoord_veranderen.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -62,7 +56,7 @@
       <workItem from="1669635762514" duration="1510000" />
       <workItem from="1669637458963" duration="14519000" />
       <workItem from="1669714359875" duration="14419000" />
-      <workItem from="1669796926730" duration="4452000" />
+      <workItem from="1669796926730" duration="4772000" />
     </task>
     <task id="LOCAL-00001" summary="vanaf 2004 geboorte datum kunnen invullen ipv 2100">
       <created>1669449929783</created>
@@ -120,7 +114,14 @@
       <option name="project" value="LOCAL" />
       <updated>1669752417262</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="Je kan nu geen account registreren als je al een account had gemaakt. (wordt gechekt via database).">
+      <created>1669882484358</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1669882484358</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -146,6 +147,7 @@
     <MESSAGE value="Session toegevoegd." />
     <MESSAGE value="Comments toegevoegd. Daarnaast extra js page gemaakt. daarnast code netter gemaaakt. (Hakan Bektas)." />
     <MESSAGE value="Je kan wachtwoord veranderen nu. Er wordt ook gechekt of het aan de eisen voldoet." />
-    <option name="LAST_COMMIT_MESSAGE" value="Je kan wachtwoord veranderen nu. Er wordt ook gechekt of het aan de eisen voldoet." />
+    <MESSAGE value="Je kan nu geen account registreren als je al een account had gemaakt. (wordt gechekt via database)." />
+    <option name="LAST_COMMIT_MESSAGE" value="Je kan nu geen account registreren als je al een account had gemaakt. (wordt gechekt via database)." />
   </component>
 </project>
