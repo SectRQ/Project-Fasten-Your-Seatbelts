@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title>Wachtwoord veranderen</title>
     <link rel=stylesheet href="assets/css/wachtwoord_veranderen.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css"/>
 
     <script src="https://cdn.fys.cloud/fyscloud/0.0.4/fyscloud.min.js"></script>
     <script src="assets/js/config.js"></script>
@@ -11,13 +12,18 @@
 </head>
 <body>
 <article id="verifyBlockl">
-    <h1>Verifieer uw account</h1>
+    <h1>Verander uw wachtwoord</h1>
     <section id="inside">
-        <form method="post">
+        <form>
+            <h3>Herhaal uw email</h3>
+            <input id="emailRepeat" type="text" class="emailRepeater" placeholder="Herhaal uw mail" required>
             <h3>Zeg uw nieuwe wachtwoord:</h3>
-            <input type="password" class="passwordChanger" id="passwordChange" placeholder="Nieuw wachtwoord" required>
+            <div class="password-container-Change">
+            <input id="passwordChangee" type="password" class="passwordChanger"  placeholder="Nieuw wachtwoord" required>
+            <i class="bi bi-eye-slash" id="eyeChange"></i>
+            </div>
         </form>
-        <button type="submit" id="verify">Verander</button>
+        <button type="submit" id="change">Verander</button>
     </section>
 </article>
 </body>

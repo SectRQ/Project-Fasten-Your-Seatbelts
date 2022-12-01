@@ -1,14 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="e27c04e2-5c5a-416d-8c4c-f4e24b57697e" name="Changes" comment="Session toegevoegd.">
-      <change afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/wachtwoord_veranderen.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/assets/css/wachtwoord.css" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/css/wachtwoord_veranderen.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/login.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/login.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/register.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/register.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/wachtwoord_veranderen.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/wachtwoord_veranderen.html" afterDir="false" />
-    </list>
+    <list default="true" id="4430028b-fdb7-4785-a192-6806c362a09e" name="Changes" comment="search namen werkt" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -17,9 +10,8 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="HTML File" />
-        <option value="CSS File" />
         <option value="JavaScript File" />
+        <option value="HTML File" />
       </list>
     </option>
   </component>
@@ -30,6 +22,7 @@
     <option name="stateVersion" value="1" />
   </component>
   <component name="ProjectId" id="2I2ogTc7lb5GwT4Jv6Tzl8q4bX2" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -40,66 +33,122 @@
     &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
-    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/batuh/programming 2003/corwithme/corwithme.zip&quot;
   }
 }</component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="e27c04e2-5c5a-416d-8c4c-f4e24b57697e" name="Changes" comment="" />
+      <changelist id="4430028b-fdb7-4785-a192-6806c362a09e" name="Changes" comment="" />
       <created>1669389153803</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1669389153803</updated>
-      <workItem from="1669389155975" duration="15229000" />
-      <workItem from="1669554845969" duration="878000" />
-      <workItem from="1669635762514" duration="1510000" />
-      <workItem from="1669637458963" duration="14519000" />
-      <workItem from="1669714359875" duration="2265000" />
+      <workItem from="1669389155975" duration="6821000" />
+      <workItem from="1669456362000" duration="49000" />
+      <workItem from="1669456786835" duration="697000" />
+      <workItem from="1669471252085" duration="6421000" />
+      <workItem from="1669548001073" duration="5103000" />
+      <workItem from="1669557555516" duration="6000" />
+      <workItem from="1669562926093" duration="2236000" />
+      <workItem from="1669568150011" duration="6876000" />
+      <workItem from="1669632957083" duration="8202000" />
+      <workItem from="1669642707012" duration="12590000" />
+      <workItem from="1669656227886" duration="262000" />
+      <workItem from="1669664709416" duration="5646000" />
+      <workItem from="1669714812816" duration="5424000" />
+      <workItem from="1669723686680" duration="7172000" />
+      <workItem from="1669733320195" duration="4412000" />
+      <workItem from="1669747712367" duration="7748000" />
+      <workItem from="1669804641551" duration="2531000" />
+      <workItem from="1669831383592" duration="3977000" />
+      <workItem from="1669839710209" duration="627000" />
     </task>
-    <task id="LOCAL-00001" summary="vanaf 2004 geboorte datum kunnen invullen ipv 2100">
-      <created>1669449929783</created>
+    <task id="LOCAL-00001" summary="js toegevoegd om de informatie uit database te halen">
+      <created>1669473857816</created>
       <option name="number" value="00001" />
       <option name="presentableId" value="LOCAL-00001" />
       <option name="project" value="LOCAL" />
-      <updated>1669449929783</updated>
+      <updated>1669473857816</updated>
     </task>
-    <task id="LOCAL-00002" summary="Ik heb date weggehaald. Ik heb provincie gevoegd. Je kan het nu zelf kiezen als optie welk provincie en het is op alfabetisch volgorde. Daarnaast kom je niet in de database als je geen geldige provincie kiest. Je krijgt een WAARSCHUWING en je moet t aanpassen">
-      <created>1669460096371</created>
+    <task id="LOCAL-00002" summary="js toegevoegd om de informatie uit database te halen">
+      <created>1669475050614</created>
       <option name="number" value="00002" />
       <option name="presentableId" value="LOCAL-00002" />
       <option name="project" value="LOCAL" />
-      <updated>1669460096371</updated>
+      <updated>1669475050614</updated>
     </task>
-    <task id="LOCAL-00003" summary="Je kan alleen getallen en streepje invoeren bij geboorte datum.">
-      <created>1669475092951</created>
+    <task id="LOCAL-00003" summary="leeftijd toegevoegd met js">
+      <created>1669476184670</created>
       <option name="number" value="00003" />
       <option name="presentableId" value="LOCAL-00003" />
       <option name="project" value="LOCAL" />
-      <updated>1669475092951</updated>
+      <updated>1669476184670</updated>
     </task>
-    <task id="LOCAL-00004" summary="Je moet nu ook een hoofdletter en nummer doen in de password. Design register beetje veranderd.">
-      <created>1669627519279</created>
+    <task id="LOCAL-00004" summary="a">
+      <created>1669548035176</created>
       <option name="number" value="00004" />
       <option name="presentableId" value="LOCAL-00004" />
       <option name="project" value="LOCAL" />
-      <updated>1669627519279</updated>
+      <updated>1669548035176</updated>
     </task>
-    <task id="LOCAL-00005" summary="DATUM weer via calender gedaan en begin van inlog database.">
-      <created>1669639955442</created>
+    <task id="LOCAL-00005" summary="pagniation javascirpt fixen">
+      <created>1669639797503</created>
       <option name="number" value="00005" />
       <option name="presentableId" value="LOCAL-00005" />
       <option name="project" value="LOCAL" />
-      <updated>1669639955442</updated>
+      <updated>1669639797503</updated>
     </task>
-    <task id="LOCAL-00006" summary="Session toegevoegd.">
-      <created>1669661305319</created>
+    <task id="LOCAL-00006" summary="checkboxen via database ophalen en paar kleien aanweizigen gemaakt">
+      <created>1669667065653</created>
       <option name="number" value="00006" />
       <option name="presentableId" value="LOCAL-00006" />
       <option name="project" value="LOCAL" />
-      <updated>1669661305319</updated>
+      <updated>1669667065653</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="a">
+      <created>1669714863203</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1669714863203</updated>
+    </task>
+    <task id="LOCAL-00008" summary="a">
+      <created>1669727547041</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1669727547041</updated>
+    </task>
+    <task id="LOCAL-00009" summary="Min kan niet groter zijn dan max budget">
+      <created>1669728430395</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1669728430395</updated>
+    </task>
+    <task id="LOCAL-00010" summary="Min kan niet groter zijn dan max budget">
+      <created>1669728451677</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1669728451677</updated>
+    </task>
+    <task id="LOCAL-00011" summary="Min kan niet groter zijn dan max budget">
+      <created>1669728714462</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1669728714462</updated>
+    </task>
+    <task id="LOCAL-00012" summary="a">
+      <created>1669808120454</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1669808120454</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -117,12 +166,13 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="vanaf 2004 geboorte datum kunnen invullen ipv 2100" />
-    <MESSAGE value="Ik heb date weggehaald. Ik heb provincie gevoegd. Je kan het nu zelf kiezen als optie welk provincie en het is op alfabetisch volgorde. Daarnaast kom je niet in de database als je geen geldige provincie kiest. Je krijgt een WAARSCHUWING en je moet t aanpassen" />
-    <MESSAGE value="Je kan alleen getallen en streepje invoeren bij geboorte datum." />
-    <MESSAGE value="Je moet nu ook een hoofdletter en nummer doen in de password. Design register beetje veranderd." />
-    <MESSAGE value="DATUM weer via calender gedaan en begin van inlog database." />
-    <MESSAGE value="Session toegevoegd." />
-    <option name="LAST_COMMIT_MESSAGE" value="Session toegevoegd." />
+    <MESSAGE value="js toegevoegd om de informatie uit database te halen" />
+    <MESSAGE value="leeftijd toegevoegd met js" />
+    <MESSAGE value="pagniation javascirpt fixen" />
+    <MESSAGE value="checkboxen via database ophalen en paar kleien aanweizigen gemaakt" />
+    <MESSAGE value="Min kan niet groter zijn dan max budget" />
+    <MESSAGE value="a" />
+    <MESSAGE value="search namen werkt" />
+    <option name="LAST_COMMIT_MESSAGE" value="search namen werkt" />
   </component>
 </project>
