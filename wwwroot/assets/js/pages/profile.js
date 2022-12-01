@@ -2,60 +2,59 @@ const name = document.querySelector("#name-1");
 const provincie = document.querySelector("#staat");
 const email = document.querySelector("#profiel-mail")
 
-
 //Update the image preview when loading the page
-document.addEventListener("DOMContentLoaded",function(){
-    FYSCloud.API.queryDatabase("SELECT * FROM user WHERE id = 1")
-        .then(function (data){
+document.addEventListener("DOMContentLoaded", function () {
+    FYSCloud.API.queryDatabase("SELECT id, birth, name, last_name, state, email, image, TIMESTAMPDIFF(YEAR, birth, CURRENT_DATE()) AS age FROM user WHERE id = 1")
+        .then(function (data) {
             const user = data[0];
-            name.innerHTML = user["name"]+" "+ user["last_name"]+","+user["birth"];
+            name.innerHTML = user["name"] + " " + user["last_name"] + ", " + user["age"];
             provincie.innerHTML = user["state"]
             email.innerHTML = user["email"]
             console.log(data);
-    }).catch(function (reason){
+        }).catch(function (reason) {
         console.log(reason);
     });
 
-    let imageInput = document.querySelector("#profilePicture");
-    let uploadedImage = document.getElementById("profilePreview");
-        // FYSCloud.API
-        // .fileExists("profiel.png")
-        // .then(function (exists){
-        //     if (exists){
-        //         updateProfilePreview(environmentUrl + "uploads/profiel.png");
-        //     } else {
-        //         updateProfilePreview();
-        //     }
-        // });
+    const imageInput = document.querySelector("#profilePicture");
+    const uploadedImage = document.getElementById("profilePreview");
+    FYSCloud.API
+        .fileExists("profiel.png")
+        .then(function (exists){
+            if (exists){
+                updateProfilePreview(environmentUrl + "uploads/profiel.png");
+            } else {
+                updateProfilePreview();
+            }
+        });
     //Update the image preview if the file changes
-    imageInput.addEventListener("change",  function (){
+    imageInput.addEventListener("change", function () {
         FYSCloud.Utils.getDataUrl(this)
-            .then(function (data){
-                if(data.isImage) {
+            .then(function (data) {
+                if (data.isImage) {
                     updateProfilePreview(data.url);
                 } else {
                     updateProfilePreview();
                 }
             })
-            .catch(function (reason){
+            .catch(function (reason) {
                 console.log(reason);
             });
     });
     //Upload the file to the FYS.Cloud
-    imageInput.addEventListener("click", function (){
+    document.querySelector("#profileButton").addEventListener("click", function () {
         FYSCloud.Utils
             .getDataUrl(imageInput)
-            .then(function (data){
+            .then(function (data) {
                 FYSCloud.API.uploadFile(
                     "profiel.png",
                     data.url,
                     true
-                ).then(function (data1){
+                ).then(function (data1) {
                     console.log(data1)
-                }).catch(function (reason1){
+                }).catch(function (reason1) {
                     console.log(reason1);
-                })
-            }).catch(function (reason){
+                });
+            }).catch(function (reason) {
             console.log(reason);
         });
     });
@@ -65,8 +64,7 @@ document.addEventListener("DOMContentLoaded",function(){
         if (url) {
             previewElement.src = url;
             previewElement.style.display = "block";
-        }
-        else {
+        } else {
             previewElement.style.display = "none";
         }
     }
@@ -82,10 +80,6 @@ document.addEventListener("DOMContentLoaded",function(){
 //             updateProfilePreview();
 //         }
 //     });
-
-
-
-
 
 
 //     FYSCloud.API
@@ -135,10 +129,6 @@ document.addEventListener("DOMContentLoaded",function(){
 //         console.log(reason);
 //     }
 // });
-
-
-
-
 
 
 // uploadedImage.addEventListener("click",() =>imageInput.click ());
