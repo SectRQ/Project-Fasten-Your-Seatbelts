@@ -1,44 +1,45 @@
-
-
-/*
-document.addEventListener("DOMContentLoaded", function () {
-    FYSCloud.API.queryDatabase(
-        "SELECT * FROM traveler"
-    ).then(function (data) {
-        data.forEach(element => {
-            handleData(element);
-        });
-    }).catch(function (reason) {
-        console.log(reason);
-    });
-});
-
-function handleData(data) {
-    // const template = document.querySelector("#matchTemplate").innerHTML;
-    // const matchTemplate = FYSCloud.Utils.parseHtml(template)[0];
-    for (let i = 0; i <1 ; i++) {
-
-
-        FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
-            .then(function (xhtml) {
-                const template = xhtml[0];
-                template.querySelector(".img").innerHTML = data["image"];
-
-                template.querySelector(".name").innerHTML = data["name"];
-                template.querySelector(".locatie").innerHTML = data["location"];
-                template.querySelector(".leeftijd").innerHTML = data["date_of_birth"];
-                template.querySelector(".Introduction").innerHTML = data["interest1"] + ", " + data["interest2"] + ", " +
-                    data["interest3"] + ", " + data["interest4"];
-
-                document.querySelector(".grid-container").appendChild(template);
-            })
-    }*/
-
-
-
-
+const arrayOfInteresses = [];
 
 document.addEventListener("DOMContentLoaded", function () {
+
+    /**
+     * kaarten aan benoemen
+     * */
+
+    const totalcards = document.querySelector("#grid-container");
+
+    /**
+     * minimum maximum budget aan benoemen
+     * */
+
+    document.querySelector("#searchFilter").addEventListener('click', function (e) {
+        e.preventDefault();
+
+        /**
+         *   constanten gemaakt voor type numbers van minimum en maxmumun budget
+         */
+
+        const minBudget = document.querySelector('#min').value;
+        const maxBudget = document.querySelector('#max').value;
+        console.log(0)
+        console.log(arrayOfInteresses);
+
+        var form = document.getElementById("form");
+
+        function handleForm(event) {
+            event.preventDefault();
+        }
+
+        form.addEventListener('btn-submit', handleForm);
+
+        if (minBudget > maxBudget) {
+            alert("Min budget moet kleiner zijn dan Max budget")
+            return;
+        }
+    })
+
+
+    //kaart uit database halen
     FYSCloud.API.queryDatabase(
         "SELECT * FROM user"
     ).then(function (data) {
@@ -48,52 +49,139 @@ document.addEventListener("DOMContentLoaded", function () {
     }).catch(function (reason) {
         console.log(reason);
     });
+
+
+    /**
+     *  checkbox interesses uit database halen
+     */
+
+    FYSCloud.API.queryDatabase(
+        "SELECT * FROM interest"
+    ).then(function (data) {
+        data.forEach(element => {
+            console.log(element)
+            getInterestCheckboxData(element);
+        });
+    }).catch(function (reason) {
+        console.log(reason);
+    });
+
+
+    FYSCloud.API.queryDatabase(
+        "SELECT * FROM user WHERE name"
+    ).then(function (data) {
+        data.forEach(element => {
+            search_names(element);
+        });
+    }).catch(function (reason) {
+        console.log(reason);
+    });
+
+
 });
 
 function handleData(data) {
-    // const template = document.querySelector("#matchTemplate").innerHTML;
-    // const matchTemplate = FYSCloud.Utils.parseHtml(template)[0];
-    for (let i = 0; i <1 ; i++) {
 
+    /**
+     * for loop gecreerd om te laten zien alsof ik meer kaarten heb
+     * */
+
+    for (let i = 0; i < 1; i++) {
 
         FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
             .then(function (xhtml) {
+
                 const template = xhtml[0];
+
+                //template informatie gecreerd
                 template.querySelector(".img").innerHTML = data["image"];
-
-                template.querySelector(".name").innerHTML = data["name"]+", "+ data["last_name"];
+                template.querySelector(".name").innerHTML = data["name"] + ", " + data["last_name"];
                 template.querySelector(".locatie").innerHTML = data["state"];
-                template.querySelector(".leeftijd").innerHTML = data["birth"];
-                template.querySelector(".Introduction").innerHTML = data["interest1"] + ", " + data["interest2"] + ", " +
+                template.querySelector(".Introduction").innerHTML = "Interesses: " + data["interest1"] + ", " + data["interest2"] + ", " +
                     data["interest3"] + ", " + data["interest4"];
-                const date = new Date(data["date_of_birth"]);
-                const today=new Date();
-                const yearOld=today.getFullYear() - date.getFullYear();
 
-// const today = new Date();
-// console.log(date);
-//
-// const yearOld = today.getFullYear() - date.getFullYear();
+                /**
+                 *  datum berekend en in template gezet
+                 * */
+
+                const date = new Date(data["birth"]);
+                const today = new Date();
+                const yearOld = today.getFullYear() - date.getFullYear();
+                template.querySelector('#leeftijd').innerHTML = `${yearOld} jaar oud`;
+
                 document.querySelector(".grid-container").appendChild(template);
+
             })
     }
-
-
-
-
-
-
-    // const template = document.querySelector("#matchTemplate").innerHTML;
-    //     const matchTemplate = FYSCloud.Utils.parseHtml(template)[0];
-    //
-    //     matchTemplate.querySelector(".name").innerHTML = data["name"];
-    // matchTemplate.querySelector(".locatie").innerHTML = data["location"];
-    // matchTemplate.querySelector(".leeftijd").innerHTML = data["date_of_birth"];
-    // matchTemplate.querySelector(".Introduction").innerHTML = data["interest1"] + ", " + data["interest2"] + ", " +
-    //     data["interest3"] + ", " + data["interest4"];
-
-    // document.querySelector(".grid-container").appendChild(matchTemplate);
 }
+
+/**
+ * checkboxen uit database halen
+ */
+
+function getInterestCheckboxData(data1) {
+
+    FYSCloud.Utils.fetchAndParseHtml("assets/templates/checkboxTemplate.html")
+        .then(function (xhtml) {
+            const template = xhtml[0];
+
+            template.querySelector(".interestText").innerHTML = data1["name"];
+            document.querySelector(".checkboxAlle").appendChild(template);
+            template.addEventListener("click", (e) => {
+                arrayOfInteresses.push(data1['name']);
+
+            })
+        })
+
+        .catch((err) => {
+            console.error(err);
+        })
+}
+
+
+/**
+ * zoek namen functie word aangemaakt
+ * */
+
+function search_names() {
+    let input = document.getElementById('search-item').value
+    input = input.toLowerCase();
+    let x = document.getElementsByClassName('card');
+
+    for (i = 0; i < x.length; i++) {
+        if (!x[i].innerHTML.toLowerCase().includes(input)) {
+            x[i].style.display = "none";
+        } else {
+            x[i].style.display = "list-item";
+        }
+    }
+}
+
+/**
+ * Zorgen dat je persee iets
+ * moet typen bij zoek namen
+ * */
+
+function validateForm() {
+    let x = document.forms["myForm"]["search-item"].value;
+    if (x == "") {
+        alert("Je moet een naam opschrijven voordat je op zoeknamen knop drukt");
+        return false;
+    }
+}
+
+
+// const template = document.querySelector("#matchTemplate").innerHTML;
+//     const matchTemplate = FYSCloud.Utils.parseHtml(template)[0];
+//
+//     matchTemplate.querySelector(".name").innerHTML = data["name"];
+// matchTemplate.querySelector(".locatie").innerHTML = data["location"];
+// matchTemplate.querySelector(".leeftijd").innerHTML = data["date_of_birth"];
+// matchTemplate.querySelector(".Introduction").innerHTML = data["interest1"] + ", " + data["interest2"] + ", " +
+//     data["interest3"] + ", " + data["interest4"];
+
+// document.querySelector(".grid-container").appendChild(matchTemplate);
+
 
 // function createCard(elementment) {
 //     FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
@@ -281,3 +369,5 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 });
 */
+
+
