@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="4430028b-fdb7-4785-a192-6806c362a09e" name="Changes" comment="Min kan niet groter zijn dan max budget">
+    <list default="true" id="4430028b-fdb7-4785-a192-6806c362a09e" name="Changes" comment="a">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/travelers.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/travelers.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/assets/templates/cardTemplate.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/templates/cardTemplate.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/wwwroot/travelers.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/travelers.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -65,7 +64,9 @@
       <workItem from="1669723686680" duration="7172000" />
       <workItem from="1669733320195" duration="4412000" />
       <workItem from="1669747712367" duration="7748000" />
-      <workItem from="1669804641551" duration="654000" />
+      <workItem from="1669804641551" duration="2531000" />
+      <workItem from="1669831383592" duration="3977000" />
+      <workItem from="1669839710209" duration="627000" />
     </task>
     <task id="LOCAL-00001" summary="js toegevoegd om de informatie uit database te halen">
       <created>1669473857816</created>
@@ -144,7 +145,14 @@
       <option name="project" value="LOCAL" />
       <updated>1669728714462</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="a">
+      <created>1669808120454</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1669808120454</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -166,8 +174,8 @@
     <MESSAGE value="leeftijd toegevoegd met js" />
     <MESSAGE value="pagniation javascirpt fixen" />
     <MESSAGE value="checkboxen via database ophalen en paar kleien aanweizigen gemaakt" />
-    <MESSAGE value="a" />
     <MESSAGE value="Min kan niet groter zijn dan max budget" />
-    <option name="LAST_COMMIT_MESSAGE" value="Min kan niet groter zijn dan max budget" />
+    <MESSAGE value="a" />
+    <option name="LAST_COMMIT_MESSAGE" value="a" />
   </component>
 </project>

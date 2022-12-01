@@ -66,6 +66,18 @@ document.addEventListener("DOMContentLoaded", function () {
         console.log(reason);
     });
 
+
+    FYSCloud.API.queryDatabase(
+        "SELECT * FROM user WHERE name"
+    ).then(function (data) {
+        data.forEach(element => {
+            search_names(element);
+        });
+    }).catch(function (reason) {
+        console.log(reason);
+    });
+
+
 });
 
 function handleData(data) {
@@ -74,7 +86,7 @@ function handleData(data) {
      * for loop gecreerd om te laten zien alsof ik meer kaarten heb
      * */
 
-    for (let i = 0; i < 2; i++) {
+    for (let i = 0; i < 1; i++) {
 
         FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
             .then(function (xhtml) {
@@ -126,6 +138,25 @@ function getInterestCheckboxData(data1) {
         })
 }
 
+
+/**
+ * zoek namen functie word aangemaakt
+ * */
+
+function search_names() {
+    let input = document.getElementById('search-item').value
+    input = input.toLowerCase();
+    let x = document.getElementsByClassName('card');
+
+    for (i = 0; i < x.length; i++) {
+        if (!x[i].innerHTML.toLowerCase().includes(input)) {
+            x[i].style.display = "none";
+        } else {
+            x[i].style.display = "list-item";
+        }
+    }
+}
+
 /**
  * Zorgen dat je persee iets
  * moet typen bij zoek namen
@@ -138,17 +169,6 @@ function validateForm() {
         return false;
     }
 }
-
-
-
-
-
-
-
-
-
-
-
 
 
 // const template = document.querySelector("#matchTemplate").innerHTML;
