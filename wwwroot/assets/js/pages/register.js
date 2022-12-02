@@ -1,14 +1,8 @@
-document.addEventListener("DOMContentLoaded", () => {
-    FYSCloud.API.queryDatabase(
-        "SELECT * FROM user;"
-    ).then(function (data) {
-        let exist = data;
-        // console.log(data[0]);
-    }).catch(function (reason) {
-        console.log(reason);
-    });
-
+document.addEventListener("DOMContentLoaded", function () {
     createUser();
+    passwordEye1();
+    passwordEye2();
+    registreerProces();
 })
 
 /**
@@ -27,141 +21,147 @@ function createUser(user) {
     })
 }
 
-// Wachtwoord pakken en het oogje pakken om vervolgens te gebruiken in functie.
-const passwordField = document.querySelector("#placeHolerPassword")
-const eyeIcon0 = document.querySelector("#eye0")
-const passwordFieldRepeat = document.querySelector("#placeHolerPasswordRepeat");
-const eyeIcon = document.querySelector("#eye");
-
 /**
  * Wachtwoord oogje laten werken
  * @see wachtwoord input
  */
-eyeIcon.addEventListener("click", function () {
-    this.classList.toggle("bi-eye");
-    const type = passwordFieldRepeat.getAttribute("type") === "password" ? "text" : "password";
-    passwordFieldRepeat.setAttribute("type", type);
-})
+function passwordEye1() {
+// Wachtwoord pakken en het oogje pakken om vervolgens te gebruiken in functie.
+    const passwordFieldRepeat = document.querySelector("#placeHolerPasswordRepeat");
+    const eyeIcon = document.querySelector("#eye");
+
+    eyeIcon.addEventListener("click", function () {
+        this.classList.toggle("bi-eye");
+        const type = passwordFieldRepeat.getAttribute("type") === "password" ? "text" : "password";
+        passwordFieldRepeat.setAttribute("type", type);
+    })
+}
 
 /**
  * Wachtwoord van wachtwoord herhalen kunnen zien
  * @see wachtoord input
  */
-eyeIcon0.addEventListener("click", function () {
-    this.classList.toggle("bi-eye");
-    const type = passwordField.getAttribute("type") === "password" ? "text" : "password";
-    passwordField.setAttribute("type", type);
-})
+function passwordEye2() {
+    const passwordField = document.querySelector("#placeHolerPassword")
+    const eyeIcon0 = document.querySelector("#eye0")
+    eyeIcon0.addEventListener("click", function () {
+        this.classList.toggle("bi-eye");
+        const type = passwordField.getAttribute("type") === "password" ? "text" : "password";
+        passwordField.setAttribute("type", type);
+    })
+}
 
 /**
  * Email verzenden bij het registreren, cheken op juiste input, account verwerken in database.
  * @param user
  */
-document.querySelector("#makeAccount").addEventListener('click', async function (e) {
-    e.preventDefault();
+function registreerProces() {
+    document.querySelector("#makeAccount").addEventListener('click', async function (e) {
+        e.preventDefault();
 
-    // Dit zijn alle variabelen die de value pakken van de placeholder.
-    const email = document.querySelector("#email").value;
-    const naam = document.querySelector("#firstName").value;
-    const achternaam = document.querySelector("#lastName").value;
-    const wachtwoord = document.querySelector('#placeHolerPassword').value;
-    const wachtwoordRepeat = document.querySelector('#placeHolerPasswordRepeat').value;
-    const geboorteDatum = document.querySelector('#geboorteDatum').value;
-    console.log(geboorteDatum)
-    const minimumKarakters = 8;
-    const datum = new Date();
-    const provincie = document.querySelector('.filter-input-provincie').value;
+        // Dit zijn alle variabelen die de value pakken van de placeholder.
+        const email = document.querySelector("#email").value;
+        const naam = document.querySelector("#firstName").value;
+        const achternaam = document.querySelector("#lastName").value;
+        const wachtwoord = document.querySelector('#placeHolerPassword').value;
+        const wachtwoordRepeat = document.querySelector('#placeHolerPasswordRepeat').value;
+        const geboorteDatum = document.querySelector('#geboorteDatum').value;
+        console.log(geboorteDatum)
+        const minimumKarakters = 8;
+        const datum = new Date();
+        const provincie = document.querySelector('.filter-input-provincie').value;
 
-    // als er een place holder niet wordt ingevuld krijg je een alert en wordt er geen account aangemaakt.
-    if (!(email && naam && achternaam)) {
-    }
+        // als er een place holder niet wordt ingevuld krijg je een alert en wordt er geen account aangemaakt.
+        if (!(email && naam && achternaam)) {
+        }
 
-    if (!email || !naam || !achternaam || !wachtwoord || !wachtwoordRepeat || !geboorteDatum) {
-        alert("Niet alle velden zijn ingevuld!");
-        return;
-    }
-
-    if (!provincie) {
-        alert("Kies een provincie");
-        return;
-    }
-
-    if (wachtwoord !== wachtwoordRepeat) {
-        alert("Wachtwoorden komen niet met elkaar overeen!");
-        return;
-    }
-
-    if (wachtwoord.length < minimumKarakters) {
-        alert("Wachtwoord moet minimaal 8 tekens hebben");
-        return;
-    }
-
-    // cheken of er een hoofdletter/nummer is gebruikt.
-    var pass = wachtwoord;
-    var regex = new RegExp(/^(.*[A-Z].*)$/);
-    var valid = regex.test(pass);
-    var regex2 = new RegExp(/[0-9]/);
-    var valid2 = regex2.test(pass);
-
-    if (valid) {
-    } else {
-        alert("Uw wachtwoord moet minimaal 1 hoofdletter hebben.");
-        return;
-    }
-
-    if (valid2) {
-    } else {
-        alert("Uw wachtwoord moet minimaal 1 nummer hebben.");
-        return;
-    }
-
-    FYSCloud.API.queryDatabase(
-        "SELECT * FROM user WHERE email = ?",
-            [email]
-    ).then(function (data) {
-        if (data.length === 1) {
-            alert("U heeft al een account met deze email.");
+        if (!email || !naam || !achternaam || !wachtwoord || !wachtwoordRepeat || !geboorteDatum) {
+            alert("Niet alle velden zijn ingevuld!");
             return;
         }
 
+        if (!provincie) {
+            alert("Kies een provincie");
+            return;
+        }
 
-    // insert user
-    const user = {
-        naam: naam, achternaam: achternaam, email: email, wachtwoord: wachtwoord,
-        provincie: provincie, birthday: geboorteDatum
-    };
-    createUser(user);
+        if (wachtwoord !== wachtwoordRepeat) {
+            alert("Wachtwoorden komen niet met elkaar overeen!");
+            return;
+        }
 
-    if (email || naam || achternaam || wachtwoord || wachtwoordRepeat || geboorteDatum) {
-        alert("Verifieer uw account via uw mail");
+        if (wachtwoord.length < minimumKarakters) {
+            alert("Wachtwoord moet minimaal 8 tekens hebben");
+            return;
+        }
 
-        // Insert Query met de fyscloud querydatabase
+        // cheken of er een hoofdletter/nummer is gebruikt.
+        var pass = wachtwoord;
+        var regex = new RegExp(/^(.*[A-Z].*)$/);
+        var valid = regex.test(pass);
+        var regex2 = new RegExp(/[0-9]/);
+        var valid2 = regex2.test(pass);
 
-        // email verzenden
-        FYSCloud.API.sendEmail({
-            from: {
-                name: "CorWithMe",
-                address: "group@fys.cloud"
-            },
-            to: [
-                {
-                    name: naam,
-                    address: email,
-                }
-            ],
-            subject: "RE: Verifieer uw account",
-            html: `<h2>Beste ${naam},</h2> <h4>fijn dat je bij ons een account wilt aanmaken! <br> klik op deze </h4>
+        if (valid) {
+        } else {
+            alert("Uw wachtwoord moet minimaal 1 hoofdletter hebben.");
+            return;
+        }
+
+        if (valid2) {
+        } else {
+            alert("Uw wachtwoord moet minimaal 1 nummer hebben.");
+            return;
+        }
+
+        FYSCloud.API.queryDatabase(
+            "SELECT * FROM user WHERE email = ?",
+            [email]
+        ).then(function (data) {
+            if (data.length === 1) {
+                alert("U heeft al een account met deze email.");
+                return;
+            }
+
+
+            // insert user
+            const user = {
+                naam: naam, achternaam: achternaam, email: email, wachtwoord: wachtwoord,
+                provincie: provincie, birthday: geboorteDatum
+            };
+            createUser(user);
+
+            if (email || naam || achternaam || wachtwoord || wachtwoordRepeat || geboorteDatum) {
+                alert("Verifieer uw account via uw mail");
+
+                // Insert Query met de fyscloud querydatabase
+
+                // email verzenden
+                FYSCloud.API.sendEmail({
+                    from: {
+                        name: "CorWithMe",
+                        address: "group@fys.cloud"
+                    },
+                    to: [
+                        {
+                            name: naam,
+                            address: email,
+                        }
+                    ],
+                    subject: "RE: Verifieer uw account",
+                    html: `<h2>Beste ${naam},</h2> <h4>fijn dat je bij ons een account wilt aanmaken! <br> klik op deze </h4>
 <h3><a href="http://localhost:63342/CorWithMe/FYS/wwwroot/verify.html?_ijt=r4kn0h11hmdumnjaqvu6lgl2ji?code=JK3S12IW">
 LINK</a></h3>
 <h4>en bevestig uw account!</h4> Namens, CorWithMe`,
-        }).then(function (data) {
-            console.log(data);
-        }).catch(function (err) {
-            console.log(err);
+                }).then(function (data) {
+                    console.log(data);
+                }).catch(function (err) {
+                    console.log(err);
+                });
+            }
+        }).catch(function (reason) {
+            console.log(reason);
         });
-    }
-    }).catch(function (reason) {
-        console.log(reason);
     });
-});
+}
 
