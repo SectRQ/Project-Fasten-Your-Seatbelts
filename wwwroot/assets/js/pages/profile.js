@@ -1,22 +1,26 @@
-const name = document.querySelector("#name-1");
-const provincie = document.querySelector("#staat");
-const email = document.querySelector("#profiel-mail")
 
-//Update the image preview when loading the page
 document.addEventListener("DOMContentLoaded", function () {
-    FYSCloud.API.queryDatabase("SELECT id, birth, name, last_name, state, email, image, TIMESTAMPDIFF(YEAR, birth, CURRENT_DATE()) AS age FROM user WHERE id = 1")
+    const name = document.querySelector("#name-1");
+    const provincie = document.querySelector("#staat");
+    const email = document.querySelector("#profiel-mail")
+
+
+    FYSCloud.API.queryDatabase("SELECT id, birth, name, last_name, state, email, TIMESTAMPDIFF(YEAR, birth, CURRENT_DATE()) AS age FROM user")
         .then(function (data) {
-            const user = data[0];
+            let user = FYSCloud.Session.get(data.id);
             name.innerHTML = user["name"] + " " + user["last_name"] + ", " + user["age"];
             provincie.innerHTML = user["state"]
             email.innerHTML = user["email"]
             console.log(data);
+            console.log(user)
         }).catch(function (reason) {
         console.log(reason);
     });
-
     const imageInput = document.querySelector("#profilePicture");
     const uploadedImage = document.getElementById("profilePreview");
+
+
+    //Update de foto wanneer pagina word geladen
     FYSCloud.API
         .fileExists("profiel.png")
         .then(function (exists){
@@ -26,7 +30,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 updateProfilePreview();
             }
         });
-    //Update the image preview if the file changes
+
+    //Update de foto preview als het bestand veranderd
     imageInput.addEventListener("change", function () {
         FYSCloud.Utils.getDataUrl(this)
             .then(function (data) {
@@ -40,7 +45,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 console.log(reason);
             });
     });
-    //Upload the file to the FYS.Cloud
+    //Upload het bestand naar de FYSCloud
     document.querySelector("#profileButton").addEventListener("click", function () {
         FYSCloud.Utils
             .getDataUrl(imageInput)
@@ -51,6 +56,8 @@ document.addEventListener("DOMContentLoaded", function () {
                     true
                 ).then(function (data1) {
                     console.log(data1)
+
+                    alert("Image is ge-upload!")
                 }).catch(function (reason1) {
                     console.log(reason1);
                 });
@@ -59,6 +66,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
+    // Functie voor de foto preview
     function updateProfilePreview(url) {
         const previewElement = uploadedImage;
         if (url) {
@@ -68,6 +76,14 @@ document.addEventListener("DOMContentLoaded", function () {
             previewElement.style.display = "none";
         }
     }
+    document.querySelector(".edit-icon").addEventListener("click", editButton);
+    function editButton(){
+        const bioClass = document.getElementsByClassName("bio-text");
+        const text = document.createElement("textarea")
+        bioClass.appendChild(text)
+        console.log("edit")
+    }
+
 });
 
 
@@ -169,3 +185,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
 // "Zwemmen", "Musea", "Wandelen", "Fotografie",
 //     "Dieren bekijken", "Strand", "Nationale parken","Spellen", "Films")
+
+/**
+ * hash: registratie
+ * mysql SHA functie SHA(?)
+ * uitlog functie: registratie
+ *
+ * let huisdier = 0
+ * if (huisdier.checked){
+ *     brengtHuisdier = 1
+ *
+ * let userId = data.insertId
+ * FYSCloud.Session.set("gebruikerId", aangemaakteUserId)
+ * FYSCloud.URL.redirect("gebruiker.html")
+ *
+ * let gebruikerId = FYSCloud.Session.get("gebruikerId", 0)
+ * if (gebruikerId === 0){
+ *     alert("niet ingelogd")
+ * let gebruiker = data[0]
+ * queryString
+ * }
+ * }**/
