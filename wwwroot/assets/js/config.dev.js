@@ -5,7 +5,7 @@ FYSCloud.API.configure({
     environment: "dev"
 });
 
-const environmentUrl = "https://dev-is106-4.fys.cloud/"
+const environmentUrl = "https://dev-workshop.fys.cloud/"
 
 //NOTE: This is an example of a variable that can change depending on the environment
 const environment = "Development";

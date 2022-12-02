@@ -12,9 +12,7 @@
     <script src="https://cdn.fys.cloud/fyscloud/0.0.4/fyscloud.min.js"></script>
     <script src="assets/js/config.js"></script>
     <script src="assets/js/app.js"></script>
-    <script defer src="assets/js/pages/login.js"></script>
-
-
+    <script src="assets/js/pages/login.js"></script>
 </head>
 <body>
 <article class="inlogPage">
@@ -58,14 +56,11 @@
                             uw wachtwoord via uw mail.
                         </h5>
                     </article>
-                    <!--                    onclick="off()"-->
-
                     <form method="post">
 
                         <article class="mail">
                             <h6>Email:</h6>
-                            <input id="mailForget" type="email" class="placeHolerMailForget" placeholder="Email"
-                                   required>
+                            <input id="mailForget" type="email" class="placeHolerMailForget" placeholder="Email">
                         </article>
                         <article id="verzendPassword">
                             <button id="sendPassword" type="submit" class="verzendPassword">Verzend</button>
@@ -81,7 +76,6 @@
             <button class="wwVergeten" onclick="on()">Wachtwoord vergeten?</button>
         </div>
         <h6 class="aanmakenText">Nog geen account? Maak hier uw gratis <br> account aan!</h6>
-        <!--Nieuw account button maken voor als je nog geen account hebt bij het inloggen-->
         <h4 id="chooseNewAccount">
             <button type="button" class="login" id="register">Nieuw account maken</button>
         </h4>
