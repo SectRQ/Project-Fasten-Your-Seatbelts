@@ -2,29 +2,21 @@ const arrayOfInteresses = [];
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    /*/!**
-     * kaarten aan benoemen
-     * *!/
+    //const totalcards = document.querySelector("#grid-container");*/
 
-    const totalcards = document.querySelector("#grid-container");*/
-
-    /**
-     * minimum maximum budget aan benoemen
-     * */
+    /**minimum maximum budget aan benoemen**/
 
     document.querySelector("#searchFilter").addEventListener('click', function (e) {
         e.preventDefault();
 
-        /**
-         *   constanten gemaakt voor type numbers van minimum en maxmumun budget
-         */
+        /**constanten gemaakt voor type numbers van minimum en maxmumun budget*/
 
         const minBudget = document.querySelector('#min').value;
         const maxBudget = document.querySelector('#max').value;
-        console.log(0)
+
         console.log(arrayOfInteresses);
 
-        var form = document.getElementById("form");
+        let form = document.getElementById("form");
 
         function handleForm(event) {
             event.preventDefault();
@@ -38,7 +30,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     })
 
-    //kaart uit database halen
+    /**kaart uit database halen*/
     FYSCloud.API.queryDatabase(
         "SELECT * FROM user"
     ).then(function (data) {
@@ -50,10 +42,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    /**
-     *  checkbox interesses uit database halen
-     */
-//checkboxen uit database halen
+    /**checkbox interesses uit database halen*/
     FYSCloud.API.queryDatabase(
         "SELECT * FROM interest"
     ).then(function (data) {
@@ -65,8 +54,8 @@ document.addEventListener("DOMContentLoaded", function () {
         console.log(reason);
     });
 
-//naam krijgen uit database
-    FYSCloud.API.queryDatabase(
+    /**naam krijgen uit database*/
+  /*  FYSCloud.API.queryDatabase(
         "SELECT * FROM user WHERE name"
     ).then(function (data) {
         data.forEach(element => {
@@ -74,18 +63,21 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }).catch(function (reason) {
         console.log(reason);
-    });
+    });*/
 
-//email sturen vriendschapsverzoek
-    FYSCloud.API.queryDatabase(
+
+    /**
+     * email sturen vriendschapsverzoek
+     */
+  /*  FYSCloud.API.queryDatabase(
         "SELECT * FROM user WHERE email"
     ).then(function (data) {
         data.forEach(element => {
-            friendrequest(element);
+            sendEmail(element);
         });
     }).catch(function (reason) {
         console.log(reason);
-    });
+    });*/
 
 
 });
@@ -104,7 +96,7 @@ function handleData(data) {
                 const template = xhtml[0];
 
                 //template informatie gecreerd
-                template.querySelector(".img").innerHTML = data["image"];
+                template.querySelector(".img").src = data["image"];
                 template.querySelector(".name").innerHTML = data["name"] + ", " + data["last_name"];
                 template.querySelector(".locatie").innerHTML = data["state"];
                 template.querySelector(".Introduction").innerHTML = "Interesses: " + data["interest1"] + ", " + data["interest2"] + ", " +
@@ -181,16 +173,131 @@ function validateForm() {
 }
 
 
+/**
+ * Code hieronder werkt nog niet
+ * */
+
+/**
+ * werkt nog niet
+ */
+
 function changebtnname() {
+    const btnFriend = document.getElementById("#btn-profile-vriends");
+    if (btnFriend) {
+        btnFriend.addEventListener('click', () => {
+            console.log('btn clicked');
+        });
+    }
 
-    const btnFriend = document.querySelector("#btn-profile-vriends");
-    btnFriend.addEventListener('click', function handleClick() {
-        btnFriend.textContent = 'Button clicked';
-
-
+    btnFriend?.addEventListener('click', () => {
+        console.log('btn clicked');
     });
 }
 
+/**
+ * Werkt nog niet
+ * */
+
+function sendEmail() {
+
+    const btnFriend = document.getElementById("#btn-profile-vriends");
+    if (btnFriend) {
+        btnFriend.addEventListener('click', () => {
+
+        });
+    }
+
+    const email = document.querySelector("#email").value;
+    const naam = document.querySelector("#firstName").value;
+
+    FYSCloud.API.sendEmail({
+        from: {
+            name: "CorWithMe",
+            address: "group@fys.cloud"
+        },
+        to: [
+            {
+                name: naam,
+                address: email,
+            }
+        ],
+        subject: "Just a test!",
+        html: "<h1>Hallo beste bezoeker</h1><p>We sturen deze mail, omdat je een vriendschapsverzoek hebt gekregen. Check uw profiel! :)</p>"
+    }).then(function (data) {
+        console.log(data);
+    }).catch(function (reason) {
+        console.log(reason);
+    });
+}
+
+
+
+
+/*
+let current_page = 1;
+let records_per_page = 3;
+
+let objJson = [
+    {
+
+        adName: FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
+    },
+
+]; // Can be obtained from another source, such as your objJson variable
+
+function prevPage() {
+    if (current_page > 1) {
+        current_page--;
+        changePage(current_page);
+    }
+}
+
+function nextPage() {
+    if (current_page < numPages()) {
+        current_page++;
+        changePage(current_page);
+    }
+}
+
+function changePage(page) {
+    let btn_next = document.getElementById("btn_next");
+    let btn_prev = document.getElementById("btn_prev");
+    let listing_table = document.getElementById("listingTable");
+    let page_span = document.getElementById("page");
+
+    // Validate page
+    if (page < 1) page = 1;
+    if (page > numPages()) page = numPages();
+
+    listing_table.innerHTML = "";
+
+    for (let i = (page - 1) * records_per_page; i < (page * records_per_page) && i < objJson.length; i++) {
+        listing_table.innerHTML += objJson[i].adName + "<br>";
+    }
+    page_span.innerHTML = page + "/" + numPages();
+
+    if (page == 1) {
+        btn_prev.style.visibility = "hidden";
+    } else {
+        btn_prev.style.visibility = "visible";
+    }
+
+    if (page == numPages()) {
+        btn_next.style.visibility = "hidden";
+    } else {
+        btn_next.style.visibility = "visible";
+    }
+}
+
+function numPages() {
+    return Math.ceil(objJson.length / records_per_page);
+}
+
+window.onload = function () {
+    changePage(1);
+};
+
+*/
 
 /*
 //nog niet klaar
@@ -411,5 +518,6 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 });
 */
+
 
 

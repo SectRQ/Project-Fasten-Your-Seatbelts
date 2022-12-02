@@ -27,75 +27,24 @@
         <!-- <form method="post" id="form"> -->
         <form name="myForm" onsubmit="return validateForm()" method="post">
             <article class="search">
-                 <!--Searchbox-->
-                    <article>
+                <!--Searchbox-->
+                <article>
                     <i class="fas fa-search"></i>
                     <input type="text" name="name" id="search-item" onkeyup="search_names()"
                            placeholder="Zoek namen bijv. Hendrik Jong">
                 </article>
 
                 <button class="btn btn-search" id="btn-search">Zoeken</button>
-             </article>
-                </form>
+            </article>
+        </form>
         <form method="post" id="form">
 
             <!--Checkbox voor interesses-->
-            <article class="checkboxAlle">
-
-
-
-                <!--<h5>Interesses</h5>
-                <label class="option">Strand
-                    <input type="checkbox" id="unchecked-checkbox1">
-                    <span class="checkmark"></span>
-                </label>
-                <label class="option">Winter
-                    <input type="checkbox" id="unchecked-checkbox2">
-                    <span class="checkmark"></span>
-                </label>
-                <label class="option">Cultuur
-                    <input type="checkbox" id="unchecked-checkbox3">
-                    <span class="checkmark"></span>
-                </label>
-                <label class="option">Natuur
-                    <input type="checkbox" id="unchecked-checkbox4">
-                    <span class="checkmark"></span>
-                </label>
-                <label class="option">wandelen
-                    <input type="checkbox" id="unchecked-checkbox5">
-                    <span class="checkmark"></span>
-                </label>
-                <label class="option">Overige
-                    <input type="checkbox" id="unchecked-checkbox6">
-                    <span class="checkmark"></span>
-                </label>-->
-            </article>
-
-
-          <!--  <article class="datumalles">
-                <div class="tekstdatum"><h5>Gewenste datum periode</h5></div>
-                &lt;!&ndash;Datum invoer&ndash;&gt;
-                <div class="flex-gap">
-                    <div>
-                        <input type="date" id="datum11">
-                    </div>
-                    <div>
-                        <input type="date" id="datum12">
-                    </div>
-                </div>
-            </article>
-            &lt;!&ndash;Budget&ndash;&gt;
--->
-
+            <article class="checkboxAlle"></article>
             <span class="icon"><i class="fa fa-envelope"></i></span>
+
             <article class="budgetall">
                 <h5 id="budget">Budget</h5>
-                <!--<div class="inpbutton">
-                    <h6 id="min"></h6>
-                    <input type="text" placeholder="Min" class="inpbutton1"/>
-                    <h6 id="Max"></h6>
-                    <input type="text" placeholder="Max" class="inpbutton2"/>
-                </div>-->
                 <div class="flex-gap-budget">
                     <div class="budget">
                         <input class="min-max" type="text" placeholder="Min" id="min"
@@ -119,259 +68,17 @@
 
     <!--Kaarten -->
     <section class="content">
-
-        <article class="grid-container" id="grid-container">
-
-
-            <!--            <template id="matchTemplate">-->
-            <!--                <div class="card">-->
-            <!--                    <div class="img">-->
-            <!--                        <img src="assets/img/travelers23.png" alt="Profiel">-->
-            <!--                    </div>-->
-            <!--                    <div class="card-container">-->
-            <!--                        <h4 class="name">Victoria Fruit</h4>-->
-            <!--                        <p class="locatie" id="locatie">-->
-            <!--                            Noord-Holland-->
-            <!--                        </p>-->
-            <!--                        <p class="leeftijd" id="leeftijd">-->
-            <!--                            58 jaar-->
-            <!--                        </p>-->
-            <!--                        <p class="Introduction">Interesses: Poelen,natuur,sociaale activiteiten</p>-->
-            <!--                        <div class="buttons">-->
-            <!--                            <button class="btn btn-profile-vriend"><span>Vriend+</span></button>-->
-            <!--                            <button class="btn btn-profile"><span>Profiel Inzien</span></button>-->
-            <!--                        </div>-->
-            <!--                    </div>-->
-            <!--                </div>-->
-            <!--            </template>-->
-
-
-            <!--            <template id="matchTemplate">-->
-            <!--                <div class="match">-->
-            <!--                    <h2 class="title"></h2>-->
-            <!--                    <div class="subtitle">-->
-            <!--                        <span class="country"></span>, <span class="location"></span>-->
-            <!--                    </div>-->
-            <!--                    <div class="description">-->
-            <!--                        Beschikbaar vanaf <span class="date"></span> voor minimaal <span class="numberOfPersons"></span>-->
-            <!--                        personen.-->
-            <!--                    </div>-->
-            <!--                </div>-->
-            <!--            </template>-->
-
-            <!--            <div class="matches"></div>-->
-            <!-- <template id="template">
-             <div class="card">
-                 <div class="img">
-                     <img src="assets/img/travelers24.png" alt="Profiel" id="img24">
-                 </div>
-                 &lt;!&ndash;Kaart van een persoon&ndash;&gt;
-                 <div class="card-container">
-                     <h4 class="namen"></h4>
-
-                     <p class="locatie"><img src="assets/img/locatie.png" width="15px" height="15px" alt="locatie">
-                     </p>
-                     <p class="leeftijd"><img src="assets/img/leeftijd.png" width="15px" height="15px" alt="leeftijd">
-                     </p>
-                     <p class="Introduction">
-
-                     </p>
-                     <div class="buttons">
-                         <button class="btn btn-profile-vriend"><span>Vriend+</span></button>
-                         <button class="btn btn-profile"><span>Profiel Inzien</span></button>
-                     </div>
-
-
-                 </div>
-             </div>
- </template>-->
-
-            <!-- <div class="card">
-                 <div class="img">
-                     <img src="assets/img/travelers23.png" alt="Profiel">
-                 </div>
-                 &lt;!&ndash;Kaart van een persoon&ndash;&gt;
-                 <div class="card-container">
-                     <h4><b>Victoria Fruit</b></h4>
-
-                     <p class="locatie" id="locatie"><img src="assets/img/locatie.png" width="15px" height="15px"
-                                                          alt="locatie">Noord-Holland
-                     </p>
-                     <p class="leeftijd" id="leeftijd"><img src="assets/img/leeftijd.png" width="15px" height="15px"
-                                                            alt="leeftijd">58
-                         jaar
-                     </p>
-                     <p class="Introduction">Interesses: Poelen,natuur,sociaale activiteiten
-
-                     </p>
-                     <div class="buttons">
-                         <button class="btn btn-profile-vriend"><span>Vriend+</span></button>
-                         <button class="btn btn-profile"><span>Profiel Inzien</span></button>
-                     </div>
-
-
-                 </div>
-             </div>-->
-            <!--  <div class="card">
-                  <div class="img">
-                      <img src="assets/img/travelers2.png" alt="Profiel" id="img2">
-                  </div>
-                  &lt;!&ndash;Kaart van een persoon&ndash;&gt;
-                  <div class="card-container">
-                      <h4><b>Niko Amstel</b></h4>
-
-                      <p class="locatie"><img src="assets/img/locatie.png" width="15px" height="15px" alt="locatie">Noord-Holland
-                      </p>
-                      <p class="leeftijd"><img src="assets/img/leeftijd.png" width="15px" height="15px" alt="leeftijd">58
-                          jaar
-                      </p>
-                      <p class="Introduction">Interesses: natuur, sporten, Eten, voetballen, skieen, communicatie
-
-                      </p>
-                      <div class="buttons">
-                          <button class="btn btn-profile-vriend"><span>Vriend+</span></button>
-                          <a href="profiel_match.html">
-                              <button class="btn btn-profile"><span>Profiel Inzien</span></button>
-                          </a>
-                      </div>
-                  </div>
-              </div>
-              <div class="card">
-                  <div class="img">
-                      <img src="assets/img/travelers3.png" alt="Profiel">
-                  </div>
-                  &lt;!&ndash;Kaart van een persoon&ndash;&gt;
-                  <div class="card-container">
-                      <h4><b>Hans van Trouw</b></h4>
-
-                      <p class="locatie"><img src="assets/img/locatie.png" width="15px" height="15px" alt="locatie">Noord-Holland
-                      </p>
-                      <p class="leeftijd"><img src="assets/img/leeftijd.png" width="15px" height="15px" alt="leeftijd">65
-                          jaar
-                      </p>
-                      <p class="Introduction">Interesses: Eten, voetballen, skieen, communicatie en boeken lezen
-
-
-                      <div class="buttons">
-                          <button class="btn btn-profile-vriend"><span>Vriend+</span></button>
-                          <button class="btn btn-profile"><span>Profiel Inzien</span></button>
-                      </div>
-                  </div>
-              </div>
-              &lt;!&ndash;Kaart van een persoon&ndash;&gt;
-              <div class="card">
-                  <div class="img">
-                      <img src="assets/img/travelers20.png" alt="Profiel" id="img20">
-                  </div>
-                  <div class="card-container">
-                      <h4><b>Elizabeth Karachi</b></h4>
-
-                      <p class="locatie"><img src="assets/img/locatie.png" width="15px" height="15px" alt="locatie">Noord-Holland
-                      </p>
-                      <p class="leeftijd"><img src="assets/img/leeftijd.png" width="15px" height="15px" alt="leeftijd">42
-                          jaar
-                      </p>
-                      <p class="Introduction">Interesses: natuur, sporten, Eten, voetballen, skieen, communicatie
-
-
-                      <div class="buttons">
-                          <button class="btn btn-profile-vriend"><span>Vriend+</span></button>
-                          <button class="btn btn-profile"><span>Profiel Inzien</span></button>
-                      </div>
-                  </div>
-              </div>
-              <div class="card">
-                  <div class="img">
-                      <img src="assets/img/travelers15.png" alt="Profiel" id="img15">
-                  </div>
-                  &lt;!&ndash;Kaart van een persoon&ndash;&gt;
-                  <div class="card-container">
-                      <h4><b>Pieter mietha</b></h4>
-
-                      <p class="locatie"><img src="assets/img/locatie.png" width="15px" height="15px" alt="locatie">Noord-Holland
-                      </p>
-                      <p class="leeftijd"><img src="assets/img/leeftijd.png" width="15px" height="15px" alt="leeftijd">59
-                          jaar
-                      </p>
-                      <p class="Introduction">Interesses: natuur, sporten, Eten, voetballen, skieen, communicatie
-
-
-                      <div class="buttons">
-                          <button class="btn btn-profile-vriend"><span>Vriend+</span></button>
-                          <button class="btn btn-profile"><span>Profiel Inzien</span></button>
-                      </div>
-                  </div>
-              </div>
-              &lt;!&ndash;Kaart van een persoon&ndash;&gt;
-              <div class="card">
-                  <div class="img">
-                      <img src="assets/img/travelers8.png" alt="Profiel">
-                  </div>
-                  <div class="card-container">
-                      <h4><b>Frank Schiethout</b></h4>
-
-
-                      <p class="locatie"><img src="assets/img/locatie.png" width="15px" height="15px" alt="locatie">Noord-Holland
-                      </p>
-                      <p class="leeftijd"><img src="assets/img/leeftijd.png" width="15px" height="15px" alt="leeftijd">69
-                          jaar
-                      </p>
-                      <p class="Introduction">Interesses: natuur, sporten, Eten, voetballen, skieen, communicatie
-
-
-                      <div class="buttons">
-                          <button class="btn btn-profile-vriend"><span>Vriend+</span></button>
-                          <button class="btn btn-profile"><span>Profiel Inzien</span></button>
-                      </div>
-                  </div>
-              </div>
-              &lt;!&ndash;Kaart van een persoon&ndash;&gt;
-              <div class="card">
-                  <div class="img">
-                      <img src="assets/img/travelers9.png" alt="Profiel">
-                  </div>
-                  <div class="card-container">
-                      <h4><b>John Doe</b></h4>
-
-
-                      <p class="locatie"><img src="assets/img/locatie.png" width="15px" height="15px" alt="locatie">Noord-Holland
-                      </p>
-                      <p class="leeftijd"><img src="assets/img/leeftijd.png" width="15px" height="15px" alt="leeftijd">43
-                          jaar
-                      </p>
-                      <p class="Introduction">Interesses: natuur, sporten, Eten, voetballen, skieen, communicatie
-                      <div class="buttons">
-                          <button class="btn btn-profile-vriend"><span>Vriend+</span></button>
-                          <button class="btn btn-profile"><span>Profiel Inzien</span></button>
-                      </div>
-                  </div>
-              </div>
-              <div class="card">
-                  <div class="img">
-                      <img src="assets/img/travelers.png" alt="Profiel">
-                  </div>
-                  &lt;!&ndash;Kaart van een persoon&ndash;&gt;
-                  <div class="card-container">
-                      <h4><b>Albert Einsteijn</b></h4>
-
-                      <p class="locatie"><img src="assets/img/locatie.png" width="15px" height="15px" alt="locatie">Noord-Holland
-                      </p>
-                      <p class="leeftijd"><img src="assets/img/leeftijd.png" width="15px" height="15px" alt="leeftijd">55
-                          jaar
-                      </p>
-                      <p class="Introduction">Interesses: natuur, sporten, Eten, voetballen, skieen, communicatie
-
-
-                      <div class="buttons">
-                          <button class="btn btn-profile-vriend"><span>Vriend+</span></button>
-                          <button class="btn btn-profile"><span>Profiel Inzien</span></button>
-                      </div>
-                  </div>
-              </div>-->
-        </article>
+        <div id="listingTable">
+        <article class="grid-container" id="grid-container"></article>
+        </div>
         <!--Pagination-->
+
+
+
+
         <div class="pagination">
-            <li class="page-item previous-page disable"><a class="page-link" href="#">Prev</a></li>
+
+            <li  class="page-item previous-page disable"><a class="page-link" href="#">Prev</a></li>
             <li class="page-item current-page active"><a class="page-link" href="#">1</a></li>
             <li class="page-item current-page "><a class="page-link" href="#">2</a></li>
             <li class="page-item current-page "><a class="page-link" href="#">3</a></li>
@@ -383,11 +90,40 @@
             <li class="page-item next-page"><a class="page-link" href="#">Next</a></li>
 
         </div>
+        <!--       <a href="javascript:prevPage()" id="btn_prev">Prev</a>
+            <a href="javascript:nextPage()" id="btn_next">Next</a>
+            page: <span id="page"></span>-->
+
+
+        </div>
 
     </section>
 
 </main>
 <script>
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--
     /* var current_page = 1;
      var records_per_page = 3;
 
@@ -418,7 +154,7 @@
     /*
         function prevPage() {
             if (current_page > 1) {
-                current_page--;
+                current_page&#45;&#45;;
                 changePage(current_page);
             }
         }
@@ -467,6 +203,322 @@
         window.onload = function () {
             changePage(1);
         };*/
-</script>
-</body>
-</html>
+
+
+-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--            <template id="matchTemplate">-->
+<!--                <div class="card">-->
+<!--                    <div class="img">-->
+<!--                        <img src="assets/img/travelers23.png" alt="Profiel">-->
+<!--                    </div>-->
+<!--                    <div class="card-container">-->
+<!--                        <h4 class="name">Victoria Fruit</h4>-->
+<!--                        <p class="locatie" id="locatie">-->
+<!--                            Noord-Holland-->
+<!--                        </p>-->
+<!--                        <p class="leeftijd" id="leeftijd">-->
+<!--                            58 jaar-->
+<!--                        </p>-->
+<!--                        <p class="Introduction">Interesses: Poelen,natuur,sociaale activiteiten</p>-->
+<!--                        <div class="buttons">-->
+<!--                            <button class="btn btn-profile-vriend"><span>Vriend+</span></button>-->
+<!--                            <button class="btn btn-profile"><span>Profiel Inzien</span></button>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </template>-->
+
+
+<!--            <template id="matchTemplate">-->
+<!--                <div class="match">-->
+<!--                    <h2 class="title"></h2>-->
+<!--                    <div class="subtitle">-->
+<!--                        <span class="country"></span>, <span class="location"></span>-->
+<!--                    </div>-->
+<!--                    <div class="description">-->
+<!--                        Beschikbaar vanaf <span class="date"></span> voor minimaal <span class="numberOfPersons"></span>-->
+<!--                        personen.-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </template>-->
+
+<!--            <div class="matches"></div>-->
+<!-- <template id="template">
+ <div class="card">
+     <div class="img">
+         <img src="assets/img/travelers24.png" alt="Profiel" id="img24">
+     </div>
+     &lt;!&ndash;Kaart van een persoon&ndash;&gt;
+     <div class="card-container">
+         <h4 class="namen"></h4>
+
+         <p class="locatie"><img src="assets/img/locatie.png" width="15px" height="15px" alt="locatie">
+         </p>
+         <p class="leeftijd"><img src="assets/img/leeftijd.png" width="15px" height="15px" alt="leeftijd">
+         </p>
+         <p class="Introduction">
+
+         </p>
+         <div class="buttons">
+             <button class="btn btn-profile-vriend"><span>Vriend+</span></button>
+             <button class="btn btn-profile"><span>Profiel Inzien</span></button>
+         </div>
+
+
+     </div>
+ </div>
+</template>-->
+
+<!-- <div class="card">
+     <div class="img">
+         <img src="assets/img/travelers23.png" alt="Profiel">
+     </div>
+     &lt;!&ndash;Kaart van een persoon&ndash;&gt;
+     <div class="card-container">
+         <h4><b>Victoria Fruit</b></h4>
+
+         <p class="locatie" id="locatie"><img src="assets/img/locatie.png" width="15px" height="15px"
+                                              alt="locatie">Noord-Holland
+         </p>
+         <p class="leeftijd" id="leeftijd"><img src="assets/img/leeftijd.png" width="15px" height="15px"
+                                                alt="leeftijd">58
+             jaar
+         </p>
+         <p class="Introduction">Interesses: Poelen,natuur,sociaale activiteiten
+
+         </p>
+         <div class="buttons">
+             <button class="btn btn-profile-vriend"><span>Vriend+</span></button>
+             <button class="btn btn-profile"><span>Profiel Inzien</span></button>
+         </div>
+
+
+     </div>
+ </div>-->
+<!--  <div class="card">
+      <div class="img">
+          <img src="assets/img/travelers2.png" alt="Profiel" id="img2">
+      </div>
+      &lt;!&ndash;Kaart van een persoon&ndash;&gt;
+      <div class="card-container">
+          <h4><b>Niko Amstel</b></h4>
+
+          <p class="locatie"><img src="assets/img/locatie.png" width="15px" height="15px" alt="locatie">Noord-Holland
+          </p>
+          <p class="leeftijd"><img src="assets/img/leeftijd.png" width="15px" height="15px" alt="leeftijd">58
+              jaar
+          </p>
+          <p class="Introduction">Interesses: natuur, sporten, Eten, voetballen, skieen, communicatie
+
+          </p>
+          <div class="buttons">
+              <button class="btn btn-profile-vriend"><span>Vriend+</span></button>
+              <a href="profiel_match.html">
+                  <button class="btn btn-profile"><span>Profiel Inzien</span></button>
+              </a>
+          </div>
+      </div>
+  </div>
+  <div class="card">
+      <div class="img">
+          <img src="assets/img/travelers3.png" alt="Profiel">
+      </div>
+      &lt;!&ndash;Kaart van een persoon&ndash;&gt;
+      <div class="card-container">
+          <h4><b>Hans van Trouw</b></h4>
+
+          <p class="locatie"><img src="assets/img/locatie.png" width="15px" height="15px" alt="locatie">Noord-Holland
+          </p>
+          <p class="leeftijd"><img src="assets/img/leeftijd.png" width="15px" height="15px" alt="leeftijd">65
+              jaar
+          </p>
+          <p class="Introduction">Interesses: Eten, voetballen, skieen, communicatie en boeken lezen
+
+
+          <div class="buttons">
+              <button class="btn btn-profile-vriend"><span>Vriend+</span></button>
+              <button class="btn btn-profile"><span>Profiel Inzien</span></button>
+          </div>
+      </div>
+  </div>
+  &lt;!&ndash;Kaart van een persoon&ndash;&gt;
+  <div class="card">
+      <div class="img">
+          <img src="assets/img/travelers20.png" alt="Profiel" id="img20">
+      </div>
+      <div class="card-container">
+          <h4><b>Elizabeth Karachi</b></h4>
+
+          <p class="locatie"><img src="assets/img/locatie.png" width="15px" height="15px" alt="locatie">Noord-Holland
+          </p>
+          <p class="leeftijd"><img src="assets/img/leeftijd.png" width="15px" height="15px" alt="leeftijd">42
+              jaar
+          </p>
+          <p class="Introduction">Interesses: natuur, sporten, Eten, voetballen, skieen, communicatie
+
+
+          <div class="buttons">
+              <button class="btn btn-profile-vriend"><span>Vriend+</span></button>
+              <button class="btn btn-profile"><span>Profiel Inzien</span></button>
+          </div>
+      </div>
+  </div>
+  <div class="card">
+      <div class="img">
+          <img src="assets/img/travelers15.png" alt="Profiel" id="img15">
+      </div>
+      &lt;!&ndash;Kaart van een persoon&ndash;&gt;
+      <div class="card-container">
+          <h4><b>Pieter mietha</b></h4>
+
+          <p class="locatie"><img src="assets/img/locatie.png" width="15px" height="15px" alt="locatie">Noord-Holland
+          </p>
+          <p class="leeftijd"><img src="assets/img/leeftijd.png" width="15px" height="15px" alt="leeftijd">59
+              jaar
+          </p>
+          <p class="Introduction">Interesses: natuur, sporten, Eten, voetballen, skieen, communicatie
+
+
+          <div class="buttons">
+              <button class="btn btn-profile-vriend"><span>Vriend+</span></button>
+              <button class="btn btn-profile"><span>Profiel Inzien</span></button>
+          </div>
+      </div>
+  </div>
+  &lt;!&ndash;Kaart van een persoon&ndash;&gt;
+  <div class="card">
+      <div class="img">
+          <img src="assets/img/travelers8.png" alt="Profiel">
+      </div>
+      <div class="card-container">
+          <h4><b>Frank Schiethout</b></h4>
+
+
+          <p class="locatie"><img src="assets/img/locatie.png" width="15px" height="15px" alt="locatie">Noord-Holland
+          </p>
+          <p class="leeftijd"><img src="assets/img/leeftijd.png" width="15px" height="15px" alt="leeftijd">69
+              jaar
+          </p>
+          <p class="Introduction">Interesses: natuur, sporten, Eten, voetballen, skieen, communicatie
+
+
+          <div class="buttons">
+              <button class="btn btn-profile-vriend"><span>Vriend+</span></button>
+              <button class="btn btn-profile"><span>Profiel Inzien</span></button>
+          </div>
+      </div>
+  </div>
+  &lt;!&ndash;Kaart van een persoon&ndash;&gt;
+  <div class="card">
+      <div class="img">
+          <img src="assets/img/travelers9.png" alt="Profiel">
+      </div>
+      <div class="card-container">
+          <h4><b>John Doe</b></h4>
+
+
+          <p class="locatie"><img src="assets/img/locatie.png" width="15px" height="15px" alt="locatie">Noord-Holland
+          </p>
+          <p class="leeftijd"><img src="assets/img/leeftijd.png" width="15px" height="15px" alt="leeftijd">43
+              jaar
+          </p>
+          <p class="Introduction">Interesses: natuur, sporten, Eten, voetballen, skieen, communicatie
+          <div class="buttons">
+              <button class="btn btn-profile-vriend"><span>Vriend+</span></button>
+              <button class="btn btn-profile"><span>Profiel Inzien</span></button>
+          </div>
+      </div>
+  </div>
+  <div class="card">
+      <div class="img">
+          <img src="assets/img/travelers.png" alt="Profiel">
+      </div>
+      &lt;!&ndash;Kaart van een persoon&ndash;&gt;
+      <div class="card-container">
+          <h4><b>Albert Einsteijn</b></h4>
+
+          <p class="locatie"><img src="assets/img/locatie.png" width="15px" height="15px" alt="locatie">Noord-Holland
+          </p>
+          <p class="leeftijd"><img src="assets/img/leeftijd.png" width="15px" height="15px" alt="leeftijd">55
+              jaar
+          </p>
+          <p class="Introduction">Interesses: natuur, sporten, Eten, voetballen, skieen, communicatie
+
+
+          <div class="buttons">
+              <button class="btn btn-profile-vriend"><span>Vriend+</span></button>
+              <button class="btn btn-profile"><span>Profiel Inzien</span></button>
+          </div>
+      </div>
+  </div>-->
+
+
+
+<!--<h5>Interesses</h5>
+              <label class="option">Strand
+                  <input type="checkbox" id="unchecked-checkbox1">
+                  <span class="checkmark"></span>
+              </label>
+              <label class="option">Winter
+                  <input type="checkbox" id="unchecked-checkbox2">
+                  <span class="checkmark"></span>
+              </label>
+              <label class="option">Cultuur
+                  <input type="checkbox" id="unchecked-checkbox3">
+                  <span class="checkmark"></span>
+              </label>
+              <label class="option">Natuur
+                  <input type="checkbox" id="unchecked-checkbox4">
+                  <span class="checkmark"></span>
+              </label>
+              <label class="option">wandelen
+                  <input type="checkbox" id="unchecked-checkbox5">
+                  <span class="checkmark"></span>
+              </label>
+              <label class="option">Overige
+                  <input type="checkbox" id="unchecked-checkbox6">
+                  <span class="checkmark"></span>
+              </label>-->
+
+
+<!--  <article class="datumalles">
+                 <div class="tekstdatum"><h5>Gewenste datum periode</h5></div>
+                 &lt;!&ndash;Datum invoer&ndash;&gt;
+                 <div class="flex-gap">
+                     <div>
+                         <input type="date" id="datum11">
+                     </div>
+                     <div>
+                         <input type="date" id="datum12">
+                     </div>
+                 </div>
+             </article>
+             &lt;!&ndash;Budget&ndash;&gt;
+ -->
+
+
+<!--<div class="inpbutton">
+                  <h6 id="min"></h6>
+                  <input type="text" placeholder="Min" class="inpbutton1"/>
+                  <h6 id="Max"></h6>
+                  <input type="text" placeholder="Max" class="inpbutton2"/>
+              </div>-->

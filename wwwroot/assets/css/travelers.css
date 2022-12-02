@@ -717,3 +717,11 @@ iconen onder elkaar zetten
 .leeftijdPersonen{
     float-defer-column: unset;
 }
+
+[data-translate] {
+    visibility: hidden;
+}
+
+[data-translate][translated] {
+    visibility: visible;
+}
