@@ -1,8 +1,8 @@
 document.addEventListener("DOMContentLoaded", function () {
-    createUser();
     passwordEye1();
     passwordEye2();
     registreerProces();
+    createUser();
 })
 
 /**
@@ -96,11 +96,11 @@ function registreerProces() {
         }
 
         // cheken of er een hoofdletter/nummer is gebruikt.
-        var pass = wachtwoord;
-        var regex = new RegExp(/^(.*[A-Z].*)$/);
-        var valid = regex.test(pass);
-        var regex2 = new RegExp(/[0-9]/);
-        var valid2 = regex2.test(pass);
+        let pass = wachtwoord;
+        let regex = new RegExp(/^(.*[A-Z].*)$/);
+        let valid = regex.test(pass);
+        let regex2 = new RegExp(/[0-9]/);
+        let valid2 = regex2.test(pass);
 
         if (valid) {
         } else {

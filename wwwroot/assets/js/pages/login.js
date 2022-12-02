@@ -11,7 +11,6 @@ document.addEventListener("DOMContentLoaded", function () {
  * Deze functie zorgt ervoor dat je de register pagina zit als je klikt op maak een account
  * @see register page when click on 'maak nieuw account.'
  */
-
 function otherPage() {
     document.getElementById("register").addEventListener("click", function () {
         FYSCloud.URL.redirect("register.html");
