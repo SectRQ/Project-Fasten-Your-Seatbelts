@@ -21,6 +21,11 @@ document.getElementById("register").addEventListener("click", function () {
 });
 
 const mail = document.querySelector('#mail').value;
+
+/**
+ * Login doen. als je geen account hebt niet in loggen. wel account inloggen.
+ * @param user login
+ */
 document.querySelector("#aanmelden").addEventListener('click',
     async function (e) {
         e.preventDefault();
@@ -119,9 +124,11 @@ let sendPassword = document.getElementById('sendPassword');
 
 sendPassword.addEventListener('click', function () {
     let passwordChangeMail = document.getElementById('mailForget').value;
+
+
     if (!passwordChangeMail) {
         alert("Vul uw email in");
-        return;
+        return false;
     }
 
     FYSCloud.API.queryDatabase(
@@ -130,6 +137,8 @@ sendPassword.addEventListener('click', function () {
     ).then(function (data) {
 
         const naam =  data.get.name;
+
+        // als account niet bestaat een alert geven.
         if (data.length === 0) {
             alert("Voer een email in van een bestaand account!")
             return;
@@ -141,8 +150,6 @@ sendPassword.addEventListener('click', function () {
         }
 
         // Guard clauses
-
-
         FYSCloud.API.sendEmail({
             from: {
                 name: "CorWithMe",
@@ -151,7 +158,7 @@ sendPassword.addEventListener('click', function () {
             to: [
                 {
                     name: naam,
-                    address: mail,
+                    address: passwordChangeMail,
                 }
             ],
             subject: "RE: Verander uw wachtwoord",
@@ -166,4 +173,4 @@ LINK</a> en dan uw email en uw nieuw wachtwoord invullen.<br>Namens, CorWithMe</
     }).catch(function (reason) {
         console.log(reason);
     });
-})
+});
