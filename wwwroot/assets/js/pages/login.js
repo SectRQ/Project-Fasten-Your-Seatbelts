@@ -20,7 +20,7 @@ document.getElementById("register").addEventListener("click", function () {
     FYSCloud.URL.redirect("register.html");
 });
 
-const mail = document.querySelector('#mail').value;
+;
 
 /**
  * Login doen. als je geen account hebt niet in loggen. wel account inloggen.
@@ -31,6 +31,7 @@ document.querySelector("#aanmelden").addEventListener('click',
         e.preventDefault();
 
         //Ik pak hier de value van de mail en wachtwoord dus wat de input is van die placeholders.
+        const mail = document.querySelector('#mail').value
         const wachtwoord = document.querySelector('#placeHolerPassword').value
 
         if (!mail || !wachtwoord) {
