@@ -124,12 +124,14 @@ document.querySelector("#makeAccount").addEventListener('click', async function 
             return;
         }
 
+
     // insert user
     const user = {
         naam: naam, achternaam: achternaam, email: email, wachtwoord: wachtwoord,
         provincie: provincie, birthday: geboorteDatum
     };
     createUser(user);
+
     if (email || naam || achternaam || wachtwoord || wachtwoordRepeat || geboorteDatum) {
         alert("Verifieer uw account via uw mail");
 
