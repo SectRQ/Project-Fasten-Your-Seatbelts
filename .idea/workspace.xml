@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="e27c04e2-5c5a-416d-8c4c-f4e24b57697e" name="Changes" comment="login js netjes gemaakt. register ook maar werkt nog niet">
-      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/login.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/login.js" afterDir="false" />
+    <list default="true" id="e27c04e2-5c5a-416d-8c4c-f4e24b57697e" name="Changes" comment="register nu ook gefixt!">
       <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/register.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/register.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/register.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/register.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/wachtwoord_veranderen.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/wachtwoord_veranderen.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/wachtwoord_veranderen.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/wachtwoord_veranderen.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -59,7 +59,7 @@
       <workItem from="1669637458963" duration="14519000" />
       <workItem from="1669714359875" duration="14419000" />
       <workItem from="1669796926730" duration="6989000" />
-      <workItem from="1669905626891" duration="10297000" />
+      <workItem from="1669905626891" duration="11845000" />
     </task>
     <task id="LOCAL-00001" summary="vanaf 2004 geboorte datum kunnen invullen ipv 2100">
       <created>1669449929783</created>
@@ -159,7 +159,21 @@
       <option name="project" value="LOCAL" />
       <updated>1669977151880</updated>
     </task>
-    <option name="localTasksCounter" value="15" />
+    <task id="LOCAL-00015" summary="register nu ook gefixt!">
+      <created>1669978120713</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1669978120713</updated>
+    </task>
+    <task id="LOCAL-00016" summary="register nu ook gefixt!">
+      <created>1669978126811</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1669978126811</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -191,6 +205,7 @@
     <MESSAGE value="url naar zoals het was" />
     <MESSAGE value="login gefixt" />
     <MESSAGE value="login js netjes gemaakt. register ook maar werkt nog niet" />
-    <option name="LAST_COMMIT_MESSAGE" value="login js netjes gemaakt. register ook maar werkt nog niet" />
+    <MESSAGE value="register nu ook gefixt!" />
+    <option name="LAST_COMMIT_MESSAGE" value="register nu ook gefixt!" />
   </component>
 </project>

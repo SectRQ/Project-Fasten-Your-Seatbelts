@@ -2,7 +2,7 @@ document.addEventListener("DOMContentLoaded", function () {
     passwordEye1();
     passwordEye2();
     registreerProces();
-    createUser();
+    createUser()
 })
 
 /**
