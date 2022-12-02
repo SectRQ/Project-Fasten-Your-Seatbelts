@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="e27c04e2-5c5a-416d-8c4c-f4e24b57697e" name="Changes" comment="url naar zoals het was">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/config.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/config.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/profile.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/profile.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/profile.html" afterDir="false" />
+    <list default="true" id="e27c04e2-5c5a-416d-8c4c-f4e24b57697e" name="Changes" comment="Ik heb wachtwoord veranderen defer weggehaald en code netter gemaakt.">
+      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/register.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/register.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/wachtwoord_veranderen.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/wachtwoord_veranderen.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -28,7 +26,6 @@
     <option name="stateVersion" value="1" />
   </component>
   <component name="ProjectId" id="2I2ogTc7lb5GwT4Jv6Tzl8q4bX2" />
-  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -61,7 +58,7 @@
       <workItem from="1669637458963" duration="14519000" />
       <workItem from="1669714359875" duration="14419000" />
       <workItem from="1669796926730" duration="6989000" />
-      <workItem from="1669905626891" duration="7267000" />
+      <workItem from="1669905626891" duration="13830000" />
     </task>
     <task id="LOCAL-00001" summary="vanaf 2004 geboorte datum kunnen invullen ipv 2100">
       <created>1669449929783</created>
@@ -147,7 +144,42 @@
       <option name="project" value="LOCAL" />
       <updated>1669969780014</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="login gefixt">
+      <created>1669973765075</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1669973765075</updated>
+    </task>
+    <task id="LOCAL-00014" summary="login js netjes gemaakt. register ook maar werkt nog niet">
+      <created>1669977151880</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1669977151880</updated>
+    </task>
+    <task id="LOCAL-00015" summary="register nu ook gefixt!">
+      <created>1669978120713</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1669978120713</updated>
+    </task>
+    <task id="LOCAL-00016" summary="register nu ook gefixt!">
+      <created>1669978126811</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1669978126811</updated>
+    </task>
+    <task id="LOCAL-00017" summary="Ik heb wachtwoord veranderen defer weggehaald en code netter gemaakt.">
+      <created>1669985366738</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1669985366738</updated>
+    </task>
+    <option name="localTasksCounter" value="18" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -177,6 +209,10 @@
     <MESSAGE value="test" />
     <MESSAGE value="bezig met aanpassingen" />
     <MESSAGE value="url naar zoals het was" />
-    <option name="LAST_COMMIT_MESSAGE" value="url naar zoals het was" />
+    <MESSAGE value="login gefixt" />
+    <MESSAGE value="login js netjes gemaakt. register ook maar werkt nog niet" />
+    <MESSAGE value="register nu ook gefixt!" />
+    <MESSAGE value="Ik heb wachtwoord veranderen defer weggehaald en code netter gemaakt." />
+    <option name="LAST_COMMIT_MESSAGE" value="Ik heb wachtwoord veranderen defer weggehaald en code netter gemaakt." />
   </component>
 </project>
