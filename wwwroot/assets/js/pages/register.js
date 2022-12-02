@@ -2,6 +2,7 @@ document.addEventListener("DOMContentLoaded", function () {
     passwordEye1();
     passwordEye2();
     registreerProces();
+    generateRandomNumber()
     createUser()
 })
 
@@ -12,8 +13,8 @@ document.addEventListener("DOMContentLoaded", function () {
 function createUser(user) {
     console.log(user);
     FYSCloud.API.queryDatabase(
-        "INSERT INTO user (email, pasword,  name, last_name, state, birth) VALUES (?, ?, ?,?, ?, ?)",
-        [user.email, user.wachtwoord, user.naam, user.achternaam, user.provincie, user.birthday]
+        "INSERT INTO user (email, pasword,  name, last_name, state, birth, special_code) VALUES (?, ?, ?,?, ?, ?, ?)",
+        [user.email, user.wachtwoord, user.naam, user.achternaam, user.provincie, user.birthday, user.specialCode]
     ).then(function (data) {
         console.log(data);
     }).catch(function (reason) {
@@ -127,7 +128,7 @@ function registreerProces() {
             // insert user
             const user = {
                 naam: naam, achternaam: achternaam, email: email, wachtwoord: wachtwoord,
-                provincie: provincie, birthday: geboorteDatum
+                provincie: provincie, birthday: geboorteDatum, specialCode: generateRandomNumber()
             };
             createUser(user);
 
@@ -164,4 +165,12 @@ LINK</a></h3>
         });
     });
 }
+
+function generateRandomNumber() {
+    let minm = 100000;
+    let maxm = 999999;
+    return Math.floor(Math
+        .random() * (maxm - minm + 1)) + minm;
+}
+
 
