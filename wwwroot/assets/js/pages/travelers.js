@@ -1,7 +1,36 @@
 const arrayOfInteresses = [];
+let arrayOfPersonen = [];
 
 document.addEventListener("DOMContentLoaded", function () {
 
+
+    const searchInput = document.getElementById("search-item");
+    // store name elements in array-like object
+    const namesFromDOM = document.getElementsByClassName("card");
+    const namesFromDOM1 = document.getElementsByClassName("nam1");
+
+    // listen for user events
+    searchInput.addEventListener("keyup", (event) => {
+        const {value} = event.target;
+
+        // get user search input converted to lowercase
+        const searchQuery = value.toLowerCase();
+
+        for (const nameElement of namesFromDOM) {
+            // store name text and convert to lowercase
+            let name = nameElement.textContent.toLowerCase();
+
+            // compare current name to search input
+            if (name.includes(searchQuery)) {
+                // found name matching search, display it
+                nameElement.style.display = "block"
+            } else {
+                // no match, don't display name
+
+                nameElement.style.display = "none";
+            }
+        }
+    });
     //const totalcards = document.querySelector("#grid-container");*/
 
     /**minimum maximum budget aan benoemen**/
@@ -34,6 +63,8 @@ document.addEventListener("DOMContentLoaded", function () {
     FYSCloud.API.queryDatabase(
         "SELECT * FROM user"
     ).then(function (data) {
+        //arrayOfPersonen=data
+
         data.forEach(element => {
             handleData(element);
         });
@@ -55,29 +86,29 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     /**naam krijgen uit database*/
-  /*  FYSCloud.API.queryDatabase(
-        "SELECT * FROM user WHERE name"
-    ).then(function (data) {
-        data.forEach(element => {
-            search_names(element);
-        });
-    }).catch(function (reason) {
-        console.log(reason);
-    });*/
+    /*  FYSCloud.API.queryDatabase(
+          "SELECT * FROM user WHERE name = ?"
+      ).then(function (data) {
+          data.forEach(element => {
+              search_names(element);
+          });
+      }).catch(function (reason) {
+          console.log(reason);
+      });*/
 
 
     /**
      * email sturen vriendschapsverzoek
      */
-  /*  FYSCloud.API.queryDatabase(
-        "SELECT * FROM user WHERE email"
-    ).then(function (data) {
-        data.forEach(element => {
-            sendEmail(element);
-        });
-    }).catch(function (reason) {
-        console.log(reason);
-    });*/
+    /*  FYSCloud.API.queryDatabase(
+          "SELECT * FROM user WHERE email"
+      ).then(function (data) {
+          data.forEach(element => {
+              sendEmail(element);
+          });
+      }).catch(function (reason) {
+          console.log(reason);
+      });*/
 
 
 });
@@ -145,9 +176,11 @@ function getInterestCheckboxData(data1) {
  * zoek namen functie word aangemaakt
  * */
 
+/*
 function search_names() {
     let input = document.getElementById('search-item').value
     input = input.toLowerCase();
+
     let x = document.getElementsByClassName('card');
 
     for (i = 0; i < x.length; i++) {
@@ -157,7 +190,7 @@ function search_names() {
             x[i].style.display = "list-item";
         }
     }
-}
+}*/
 
 /**
  * Zorgen dat je persee iets
@@ -173,15 +206,94 @@ function validateForm() {
 }
 
 
+/*
+
+var current_page = 1;
+var records_per_page = 3;
+
+let personen = [
+
+
+    /!*{ adName: "AdName 1"},
+    { adName: "AdName 2"},
+    { adName: "AdName 3"},
+    { adName: "AdName 4"},
+    { adName: "AdName 5"},
+    { adName: "AdName 6"},
+    { adName: "AdName 7"},
+    { adName: "AdName 8"},
+    { adName: "AdName 9"},
+    { adName: "AdName 10"}*!/
+]; // Can be obtained from another source, such as your objJson variable
+
+function prevPage()
+{
+    if (current_page > 1) {
+        current_page--;
+        changePage(current_page);
+    }
+}
+
+function nextPage()
+{
+    if (current_page < numPages()) {
+        current_page++;
+        changePage(current_page);
+    }
+}
+
+function changePage(page)
+{
+    var btn_next = document.getElementById("btn_next");
+    var btn_prev = document.getElementById("btn_prev");
+    var listing_table = document.getElementById("listingTable");
+    var page_span = document.getElementById("page");
+
+    // Validate page
+    if (page < 1) page = 1;
+    if (page > numPages()) page = numPages();
+
+    listing_table.innerHTML = "";
+
+    for (var i = (page-1) * records_per_page; i < (page * records_per_page) && i < objJson.length; i++) {
+        listing_table.innerHTML += objJson[i].adName + "<br>";
+    }
+    page_span.innerHTML = page + "/" + numPages();
+
+    if (page == 1) {
+        btn_prev.style.visibility = "hidden";
+    } else {
+        btn_prev.style.visibility = "visible";
+    }
+
+    if (page == numPages()) {
+        btn_next.style.visibility = "hidden";
+    } else {
+        btn_next.style.visibility = "visible";
+    }
+}
+
+function numPages()
+{
+    return Math.ceil(objJson.length / records_per_page);
+}
+
+window.onload = function() {
+    changePage(1);
+};
+
+*/
+
+
 /**
  * Code hieronder werkt nog niet
- * */
+ * *!/
 
-/**
+ /!**
  * werkt nog niet
- */
+ *!/
 
-function changebtnname() {
+ function changebtnname() {
     const btnFriend = document.getElementById("#btn-profile-vriends");
     if (btnFriend) {
         btnFriend.addEventListener('click', () => {
@@ -194,11 +306,24 @@ function changebtnname() {
     });
 }
 
-/**
- * Werkt nog niet
- * */
 
-function sendEmail() {
+
+
+
+
+
+
+
+
+
+
+
+
+ /!**
+ * Werkt nog niet
+ * *!/
+
+ function sendEmail() {
 
     const btnFriend = document.getElementById("#btn-profile-vriends");
     if (btnFriend) {
@@ -229,8 +354,7 @@ function sendEmail() {
         console.log(reason);
     });
 }
-
-
+ */
 
 
 /*

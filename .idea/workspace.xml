@@ -2,12 +2,10 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="4430028b-fdb7-4785-a192-6806c362a09e" name="Changes" comment="a">
-      <change afterPath="$PROJECT_DIR$/wwwroot/assets/templates/pagination.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/wwwroot/assets/templates/translate.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/assets/css/travelers.css" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/css/travelers.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/travelers.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/travelers.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/wwwroot/assets/templates/cardTemplate.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/templates/cardTemplate.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/assets/templates/pagination.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/templates/pagination.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/wwwroot/travelers.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/travelers.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -18,8 +16,8 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="JavaScript File" />
         <option value="HTML File" />
+        <option value="JavaScript File" />
       </list>
     </option>
   </component>
@@ -84,7 +82,17 @@
       <workItem from="1669975712777" duration="569000" />
       <workItem from="1669976335829" duration="2533000" />
       <workItem from="1669984227034" duration="8222000" />
-      <workItem from="1670008746963" duration="333000" />
+      <workItem from="1670008746963" duration="5841000" />
+      <workItem from="1670014851900" duration="12000" />
+      <workItem from="1670015931803" duration="15000" />
+      <workItem from="1670016638050" duration="326000" />
+      <workItem from="1670017233351" duration="128000" />
+      <workItem from="1670017423718" duration="1361000" />
+      <workItem from="1670019215888" duration="837000" />
+      <workItem from="1670056936543" duration="105000" />
+      <workItem from="1670061710978" duration="3765000" />
+      <workItem from="1670065731611" duration="3369000" />
+      <workItem from="1670089326251" duration="5905000" />
     </task>
     <task id="LOCAL-00001" summary="js toegevoegd om de informatie uit database te halen">
       <created>1669473857816</created>
@@ -191,7 +199,14 @@
       <option name="project" value="LOCAL" />
       <updated>1669923999816</updated>
     </task>
-    <option name="localTasksCounter" value="16" />
+    <task id="LOCAL-00016" summary="a">
+      <created>1670009189968</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1670009189968</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
