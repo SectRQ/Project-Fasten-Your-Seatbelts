@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="e27c04e2-5c5a-416d-8c4c-f4e24b57697e" name="Changes" comment="Special code gevoegd aan account aanmaken">
+    <list default="true" id="e27c04e2-5c5a-416d-8c4c-f4e24b57697e" name="Changes" comment="wachtwoord kan nu alleen veranderd worden als je je speciale code hebt ingevoerd.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/assets/css/login.css" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/css/login.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/assets/css/wachtwoord_veranderen.css" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/css/wachtwoord_veranderen.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/login.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/login.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/wachtwoord_veranderen.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/wachtwoord_veranderen.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/register.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/register.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/wachtwoord_veranderen.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/wachtwoord_veranderen.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/login.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -62,7 +60,7 @@
       <workItem from="1669637458963" duration="14519000" />
       <workItem from="1669714359875" duration="14419000" />
       <workItem from="1669796926730" duration="6989000" />
-      <workItem from="1669905626891" duration="18392000" />
+      <workItem from="1669905626891" duration="19120000" />
     </task>
     <task id="LOCAL-00001" summary="vanaf 2004 geboorte datum kunnen invullen ipv 2100">
       <created>1669449929783</created>
@@ -190,7 +188,14 @@
       <option name="project" value="LOCAL" />
       <updated>1669987450414</updated>
     </task>
-    <option name="localTasksCounter" value="19" />
+    <task id="LOCAL-00019" summary="wachtwoord kan nu alleen veranderd worden als je je speciale code hebt ingevoerd.">
+      <created>1670089930984</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1670089930984</updated>
+    </task>
+    <option name="localTasksCounter" value="20" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -225,6 +230,7 @@
     <MESSAGE value="register nu ook gefixt!" />
     <MESSAGE value="Ik heb wachtwoord veranderen defer weggehaald en code netter gemaakt." />
     <MESSAGE value="Special code gevoegd aan account aanmaken" />
-    <option name="LAST_COMMIT_MESSAGE" value="Special code gevoegd aan account aanmaken" />
+    <MESSAGE value="wachtwoord kan nu alleen veranderd worden als je je speciale code hebt ingevoerd." />
+    <option name="LAST_COMMIT_MESSAGE" value="wachtwoord kan nu alleen veranderd worden als je je speciale code hebt ingevoerd." />
   </component>
 </project>

@@ -110,17 +110,21 @@ function eyePassword() {
  * @see De block.
  */
 function on() {
-    document.getElementById("overlay").style.display = "block";
+    let wachtwoordForgot = document.getElementById('wachtwoordForgot');
+    wachtwoordForgot.addEventListener('click', function () {
+        document.getElementById("overlay").style.display = "block";
+    })
 }
-
 /**
  * Je ziet de overlay weggaan als je erop klikt
  * @see overlay weggaan
  */
 function off() {
-    document.getElementById("overlay").style.display = "none";
+    let xButton = document.getElementById('leaveButton');
+    xButton.addEventListener('click', function () {
+        (document.getElementById("overlay").style.display = "none");
+    })
 }
-
 /**
  * Je kan je wachtwoord veranderen. Je krijgt een mail en gaat naar een ander page
  * @param passwordChange
