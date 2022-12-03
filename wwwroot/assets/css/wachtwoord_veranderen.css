@@ -29,6 +29,13 @@
     cursor: pointer;
 }
 
+.specialCode {
+    border: 2px solid black;
+    height: 40px;
+    width: 400px;
+    margin-bottom: 30px;
+}
+
 body{
     background-color: lightblue;
 }

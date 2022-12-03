@@ -13,6 +13,7 @@ function changePasswoord() {
 
         let mail = document.getElementById('emailRepeat').value;
         let passwordValue = document.getElementById('passwordChangee').value;
+        let specialCode = document.getElementById('specialCode').value;
 
         if (!mail || !passwordValue) {
             alert("U moet alle gegevens invullen")
@@ -42,9 +43,10 @@ function changePasswoord() {
         }
 
 
+
         FYSCloud.API.queryDatabase(
-            "SELECT * FROM User WHERE email = ?",
-            [mail]
+            "SELECT * FROM User WHERE email = ? and special_code = ?",
+            [mail, specialCode]
         ).then(function (data) {
             if (data.length > 1) {
                 alert("error in mijn leven")
@@ -87,3 +89,4 @@ function seePassword() {
         passwordField.setAttribute("type", type);
     });
 }
+
