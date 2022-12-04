@@ -89,4 +89,3 @@ function seePassword() {
         passwordField.setAttribute("type", type);
     });
 }
-
