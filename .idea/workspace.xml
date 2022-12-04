@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="e27c04e2-5c5a-416d-8c4c-f4e24b57697e" name="Changes" comment="javascript uit html en in javascript gestopt.">
+    <list default="true" id="e27c04e2-5c5a-416d-8c4c-f4e24b57697e" name="Changes" comment="gezorgd dat je mail krijgt bij wachtwoord vergeten. Special code werkt ook.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/wwwroot/assets/css/login.css" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/css/login.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/login.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/login.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/register.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/register.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/wachtwoord_veranderen.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/wachtwoord_veranderen.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/wwwroot/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/login.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/register.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/register.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -63,7 +60,7 @@
       <workItem from="1669637458963" duration="14519000" />
       <workItem from="1669714359875" duration="14419000" />
       <workItem from="1669796926730" duration="6989000" />
-      <workItem from="1669905626891" duration="25708000" />
+      <workItem from="1669905626891" duration="30403000" />
     </task>
     <task id="LOCAL-00001" summary="vanaf 2004 geboorte datum kunnen invullen ipv 2100">
       <created>1669449929783</created>
@@ -205,7 +202,14 @@
       <option name="project" value="LOCAL" />
       <updated>1670090664960</updated>
     </task>
-    <option name="localTasksCounter" value="21" />
+    <task id="LOCAL-00021" summary="gezorgd dat je mail krijgt bij wachtwoord vergeten. Special code werkt ook.">
+      <created>1670174351231</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1670174351231</updated>
+    </task>
+    <option name="localTasksCounter" value="22" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -242,6 +246,7 @@
     <MESSAGE value="Special code gevoegd aan account aanmaken" />
     <MESSAGE value="wachtwoord kan nu alleen veranderd worden als je je speciale code hebt ingevoerd." />
     <MESSAGE value="javascript uit html en in javascript gestopt." />
-    <option name="LAST_COMMIT_MESSAGE" value="javascript uit html en in javascript gestopt." />
+    <MESSAGE value="gezorgd dat je mail krijgt bij wachtwoord vergeten. Special code werkt ook." />
+    <option name="LAST_COMMIT_MESSAGE" value="gezorgd dat je mail krijgt bij wachtwoord vergeten. Special code werkt ook." />
   </component>
 </project>

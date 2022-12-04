@@ -4,7 +4,7 @@
     <title>Inlog Page</title>
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale =1.0">
 
     <link rel="stylesheet" href="assets/css/default.css">
     <link rel="stylesheet" href="assets/css/login.css">
@@ -16,14 +16,18 @@
     <script src="assets/js/pages/login.js"></script>
 </head>
 <body>
+<select id="localizationLanguageSwitch">
+    <option value="nl">Nederlands</option>
+    <option value="en">English</option>
+</select>
 <article class="inlogPage">
     <!--De sidetext toevegen-->
     <article class="sideFunction">
         <section class="sideTextLogin">
             <h2 id="headText">CorWithMe</h2>
             <h5>
-                <div>Vindt uw reisgenoot met CorWithMe en</div>
-                geniet van een vakantie vol met gezelschap.
+                <div data-translate="login.sideText">Vindt uw reisgenoot met CorWithMe en</div>
+                <span data-translate="sideTextVervolg" >geniet van een vakantie vol met gezelschap.</span>
             </h5>
         </section>
         <section class="fotoLogin">
@@ -41,18 +45,18 @@
                     <i class="bi bi-eye-slash" id="eye"></i>
                 </div>
                 <article id="logIn">
-                    <button type="submit" id="aanmelden">Aanmelden</button>
+                    <button data-translate="login.aanmelden" type="submit" id="aanmelden">Aanmelden</button>
                 </article>
             </form>
             <div id="overlay">
                 <section id="text">
                     <article class="extraText">
                         <div id="wachtwoordText">
-                            <h3>Wachtwoord vergeten?</h3>
+                            <h3 data-translate="login.passwordForget">Wachtwoord vergeten?</h3>
                             <span id="leaveButton">X</span>
                         </div>
                         <br>
-                        <h5>Vul uw mail in en verander
+                        <h5 data-translate="login.instruction" >Vul uw mail in en verander
                             <br>
                             uw wachtwoord via uw mail.
                         </h5>

@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", function () {
+    translate();
     otherPage();
     on();
     off();
@@ -182,5 +183,44 @@ LINK</a>. En dan uw email, speciale code en uw nieuw wachtwoord invullen.<br>Nam
         }).catch(function (reason) {
             console.log(reason);
         });
+    });
+}
+
+function translate() {
+    var initialLanguage = "en";
+
+    var translations = {
+        login: {
+            sideText: {
+                nl: "Vindt uw reisgenoot met CorWithMe",
+                en: "Find your travelmate with CorWithMe"
+            },
+            aanmelden: {
+                nl: "Aanmelden",
+                en: "Sign Up"
+            },
+            passwordForget: {
+                nl: "Wachtwoord vergeten?",
+                en: "Forget password?"
+            },
+            instruction: {
+                nl: "Vul uw mail in en verander <br> uw wachtwoord via uw mail.",
+                en: "Fill in your email and change your <br> password through your email"
+            }
+        },
+        sideTextVervolg: {
+            nl: "en geniet van een vakantie vol met gezelschap.",
+            en: "and enjoy your vacation full with joyness."
+        }
+
+    };
+
+    FYSCloud.Localization.setTranslations(translations);
+    FYSCloud.Localization.switchLanguage(initialLanguage);
+
+    document.querySelector("#localizationLanguageSwitch").value = initialLanguage;
+
+    document.querySelector("#localizationLanguageSwitch").addEventListener("change", function () {
+        FYSCloud.Localization.switchLanguage(this.value);
     });
 }
