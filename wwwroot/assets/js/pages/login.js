@@ -89,7 +89,7 @@ LINK</a> en dan 'Wachtwoord vergeten.'<br>Namens, CorWithMe</h3>`,
 }
 
 /**
- * Hij veranderd type wachtwoord naar text als je erop klikt waardoor je de wachtwoord wel kan zien.
+ * Hij veranderd type wachtwoord naar text als je x waardoor je de wachtwoord wel kan zien.
  * @param wachtwoord
  */
 function eyePassword() {
