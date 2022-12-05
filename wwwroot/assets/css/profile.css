@@ -299,11 +299,6 @@ hr {
     border-radius: 100px;
     background-color: grey;
     z-index: 0;
-    /*position: relative; right: 130px; bottom: 240px;*/
-    /*border: 2px solid black;*/
-    /*height: 228px;*/
-    /*width: 330px;*/
-    /*border-radius: 50px;*/
 }
 .output .-label {
     cursor: pointer;
