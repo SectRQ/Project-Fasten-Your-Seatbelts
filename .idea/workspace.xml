@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="e27c04e2-5c5a-416d-8c4c-f4e24b57697e" name="Changes" comment="Ik heb wachtwoord veranderen defer weggehaald en code netter gemaakt.">
+    <list default="true" id="e27c04e2-5c5a-416d-8c4c-f4e24b57697e" name="Changes" comment="Log in pagina deels vertaald naar engels.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/assets/css/profile.css" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/css/profile.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/profile.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/profile.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/assets/js/pages/login.js" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/assets/js/pages/login.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/login.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -27,7 +27,6 @@
     <option name="stateVersion" value="1" />
   </component>
   <component name="ProjectId" id="2I2ogTc7lb5GwT4Jv6Tzl8q4bX2" />
-  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -60,7 +59,8 @@
       <workItem from="1669637458963" duration="14519000" />
       <workItem from="1669714359875" duration="14419000" />
       <workItem from="1669796926730" duration="6989000" />
-      <workItem from="1669905626891" duration="13830000" />
+      <workItem from="1669905626891" duration="30720000" />
+      <workItem from="1670226228114" duration="2209000" />
     </task>
     <task id="LOCAL-00001" summary="vanaf 2004 geboorte datum kunnen invullen ipv 2100">
       <created>1669449929783</created>
@@ -181,7 +181,42 @@
       <option name="project" value="LOCAL" />
       <updated>1669985366738</updated>
     </task>
-    <option name="localTasksCounter" value="18" />
+    <task id="LOCAL-00018" summary="Special code gevoegd aan account aanmaken">
+      <created>1669987450414</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1669987450414</updated>
+    </task>
+    <task id="LOCAL-00019" summary="wachtwoord kan nu alleen veranderd worden als je je speciale code hebt ingevoerd.">
+      <created>1670089930984</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1670089930984</updated>
+    </task>
+    <task id="LOCAL-00020" summary="javascript uit html en in javascript gestopt.">
+      <created>1670090664960</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1670090664960</updated>
+    </task>
+    <task id="LOCAL-00021" summary="gezorgd dat je mail krijgt bij wachtwoord vergeten. Special code werkt ook.">
+      <created>1670174351231</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1670174351231</updated>
+    </task>
+    <task id="LOCAL-00022" summary="Log in pagina deels vertaald naar engels.">
+      <created>1670181614366</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1670181614366</updated>
+    </task>
+    <option name="localTasksCounter" value="23" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -215,6 +250,11 @@
     <MESSAGE value="login js netjes gemaakt. register ook maar werkt nog niet" />
     <MESSAGE value="register nu ook gefixt!" />
     <MESSAGE value="Ik heb wachtwoord veranderen defer weggehaald en code netter gemaakt." />
-    <option name="LAST_COMMIT_MESSAGE" value="Ik heb wachtwoord veranderen defer weggehaald en code netter gemaakt." />
+    <MESSAGE value="Special code gevoegd aan account aanmaken" />
+    <MESSAGE value="wachtwoord kan nu alleen veranderd worden als je je speciale code hebt ingevoerd." />
+    <MESSAGE value="javascript uit html en in javascript gestopt." />
+    <MESSAGE value="gezorgd dat je mail krijgt bij wachtwoord vergeten. Special code werkt ook." />
+    <MESSAGE value="Log in pagina deels vertaald naar engels." />
+    <option name="LAST_COMMIT_MESSAGE" value="Log in pagina deels vertaald naar engels." />
   </component>
 </project>
