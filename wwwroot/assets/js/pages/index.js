@@ -13,6 +13,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "SELECT * FROM user ORDER BY created_at DESC LIMIT 4"
     ).then(function (data) {
         data.forEach(element => {
+            console.log(element);
             handleData(element, 2);
         });
     }).catch(function (reason) {
@@ -25,6 +26,7 @@ function handleData(data, type) {
         FYSCloud.Utils.fetchAndParseHtml("assets/templates/interestTemplate.html")
             .then(function (xhtml) {
                 const template = xhtml[0];
+                template.setAttribute("href", "#");
                 template.querySelector(".interest-img").src = `assets/img/${data["image"]}`;
                 template.querySelector(".interest-img").alt = data["name"];
                 template.querySelector(".interest-text").innerHTML = data["name"];
@@ -36,6 +38,7 @@ function handleData(data, type) {
         FYSCloud.Utils.fetchAndParseHtml("assets/templates/miniCardTemplate.html")
             .then(function (xhtml) {
                 const template = xhtml[0];
+                template.setAttribute("href", "#");
                 template.querySelector(".traveler-img").src = `assets/img/${data["image"]}`;
                 template.querySelector(".traveler-name").innerHTML = `${data["name"]} ${data["last_name"]}`;
                 template.querySelector(".traveler-province").innerHTML = data["state"];
