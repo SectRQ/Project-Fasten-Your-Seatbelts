@@ -21,7 +21,6 @@ function verzendMessage() {
             [naam, email, message]
         ).then(function (data) {
             console.log(data);
-
             FYSCloud.API.sendEmail({
                 from: {
                     name: "Contact",
@@ -37,7 +36,6 @@ function verzendMessage() {
                 html: "<h1>Hallo beste gebruiker!</h1><p> Wij hebben uw vraag ontvangen en zullen dit zo spoedig mogelijk " +
                     "behandelen. Bedankt voor het contact opnemen met het Corwithmeteam! <p> ,mvg Het CWM team</p>"
             }).then
-
         }).catch(function (reason) {
             console.log(reason);
         });
