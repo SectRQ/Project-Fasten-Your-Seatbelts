@@ -189,7 +189,7 @@ LINK</a>. En dan uw email, speciale code en uw nieuw wachtwoord invullen.<br>Nam
 
 /**
  * Pagina vertalen
- * @see language differences
+ * @see differences
  */
 function translate() {
     var initialLanguage = "nl";
