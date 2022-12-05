@@ -58,7 +58,7 @@ function loginProcedure() {
                 // Guard clauses
 
                 console.log(data.id)
-                FYSCloud.Session.set("userId","usernaam", data.id, data.name);
+                FYSCloud.Session.set("userId", data.id);
                 console.log(FYSCloud.Session.get("userId"));
                 FYSCloud.URL.redirect("index.html");
 
