@@ -1,10 +1,11 @@
-
 document.addEventListener("DOMContentLoaded", function () {
     const name = document.querySelector("#name-1");
     const provincie = document.querySelector("#staat");
     const email = document.querySelector("#profiel-mail")
+    const userId = FYSCloud.Session.get("userId")
+    console.log(userId)
 
-    FYSCloud.API.queryDatabase("SELECT id, birth, name, last_name, state, email, TIMESTAMPDIFF(YEAR, birth, CURRENT_DATE()) AS age FROM user WHERE id = 42")
+    FYSCloud.API.queryDatabase("SELECT id, birth, name, last_name, state, email, TIMESTAMPDIFF(YEAR, birth, CURRENT_DATE()) AS age FROM user WHERE id =?",[userId])
         .then(function (data) {
             const user = data[0];
             name.innerHTML = user["name"] + " " + user["last_name"] + ", " + user["age"];
@@ -14,9 +15,10 @@ document.addEventListener("DOMContentLoaded", function () {
         }).catch(function (reason) {
         console.log(reason);
     });
-
     const imageInput = document.querySelector("#profilePicture");
-    const uploadedImage = document.getElementById("profilePreview");
+    const uploadedImage = document.querySelector("#profilePreview");
+
+
 
     //Update de foto wanneer pagina word geladen
     FYSCloud.API
@@ -53,6 +55,12 @@ document.addEventListener("DOMContentLoaded", function () {
                     data.url,
                     true
                 ).then(function (data1) {
+                    // FYSCloud.API.queryDatabase("INSERT INTO user (image) values ('https://mockup-is106-4.fys.cloud/uploads/profiel.png') WHERE id = ?", [userId])
+                    //     .then(function (data2){
+                    //         console.log(data2)
+                    //     }).catch(function (reason2){
+                    //         console.log(reason2)
+                    // });
                     console.log(data1)
                     alert("Image is ge-upload!")
 
