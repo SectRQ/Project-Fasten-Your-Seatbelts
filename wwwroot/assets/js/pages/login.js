@@ -126,6 +126,7 @@ function off() {
         (document.getElementById("overlay").style.display = "none");
     })
 }
+
 /**
  * Je kan je wachtwoord veranderen. Je krijgt een mail en gaat naar een ander page
  * @param passwordChange
@@ -134,7 +135,7 @@ function off() {
 function passwordChange() {
     let sendPassword = document.getElementById('sendPassword');
 
-    sendPassword.addEventListener('click', function(evt) {
+    sendPassword.addEventListener('click', function (evt) {
         evt.preventDefault();
         let passwordChangeMail = document.getElementById('mailForget').value;
 
@@ -187,7 +188,7 @@ LINK</a>. En dan uw email, speciale code en uw nieuw wachtwoord invullen.<br>Nam
 }
 
 function translate() {
-    var initialLanguage = "en";
+    var initialLanguage = "nl";
 
     var translations = {
         login: {
@@ -206,7 +207,25 @@ function translate() {
             instruction: {
                 nl: "Vul uw mail in en verander <br> uw wachtwoord via uw mail.",
                 en: "Fill in your email and change your <br> password through your email"
+            },
+            verzendPassword: {
+                nl: "Verzend",
+                en: "Send"
+            },
+            passwordForget: {
+                nl: "Uw wachtwoord vergeten?",
+                en: "Forgot your password?"
+            },
+            noAccount: {
+                nl: "Nog geen account? Maak hier uw gratis <br> account aan!",
+                en: "No account yet? Create your free <br> account here!"
+            },
+            sendToRegister: {
+                nl: "Nieuw account aanmaken",
+                en: "Create new account"
+
             }
+
         },
         sideTextVervolg: {
             nl: "en geniet van een vakantie vol met gezelschap.",
