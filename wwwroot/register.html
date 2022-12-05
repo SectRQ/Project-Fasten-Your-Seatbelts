@@ -12,7 +12,7 @@
     <script src="https://cdn.fys.cloud/fyscloud/0.0.4/fyscloud.min.js"></script>
     <script src="assets/js/config.js"></script>
     <script src="assets/js/app.js"></script>
-    <script defer src="assets/js/pages/register.js"></script>
+    <script src="assets/js/pages/register.js"></script>
 </head>
 <body>
 <article class="inlogPage">
@@ -29,7 +29,7 @@
             <img src="assets/img/sier-foto-2.png" alt="" width="450px" height="450px" class="fotoRegisterReal">
         </section>
     </article>
-    <!-- Log in block. Alles wat in de aparte vkje staat. placeholders en buttons.-->
+    <!-- Log in block. Alles wat in de aparte vakje staat. placeholders en buttons.-->
     <article class="logInBlock">
         <!--Alle invoerbare placeholders aanmaken-->
         <form method="post">
@@ -58,7 +58,7 @@
                 <option value="Zuid-Holland">Zuid-Holland</option>
             </select>
             <div></div>
-            <input id="geboorteDatum" type="date" class="placeHolerNumber" placeholder="Geboortedatum bijv, 1960-10-25" required>
+            <input id="geboorteDatum" type="date" class="placeHolerNumber" max="2004-01-01" min="1910-01-01" required>
             <div class="password-container-register">
                 <input id="placeHolerPassword" type="password" placeholder="Wachtwoord" required>
                 <i class="bi bi-eye-slash" id="eye0"></i>
@@ -80,6 +80,5 @@
         </form>
     </article>
 </article>
-</footer>
 </body>
 </html>

@@ -4,6 +4,7 @@
     <title>Inlog Page</title>
 
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale =1.0">
 
     <link rel="stylesheet" href="assets/css/default.css">
     <link rel="stylesheet" href="assets/css/login.css">
@@ -12,19 +13,21 @@
     <script src="https://cdn.fys.cloud/fyscloud/0.0.4/fyscloud.min.js"></script>
     <script src="assets/js/config.js"></script>
     <script src="assets/js/app.js"></script>
-    <script defer src="assets/js/pages/login.js"></script>
-
-
+    <script src="assets/js/pages/login.js"></script>
 </head>
 <body>
+<select id="localizationLanguageSwitch">
+    <option value="nl">Nederlands</option>
+    <option value="en">English</option>
+</select>
 <article class="inlogPage">
     <!--De sidetext toevegen-->
     <article class="sideFunction">
         <section class="sideTextLogin">
             <h2 id="headText">CorWithMe</h2>
             <h5>
-                <div>Vindt uw reisgenoot met CorWithMe en</div>
-                geniet van een vakantie vol met gezelschap.
+                <div data-translate="login.sideText">Vindt uw reisgenoot met CorWithMe en</div>
+                <span data-translate="sideTextVervolg" >geniet van een vakantie vol met gezelschap.</span>
             </h5>
         </section>
         <section class="fotoLogin">
@@ -42,43 +45,30 @@
                     <i class="bi bi-eye-slash" id="eye"></i>
                 </div>
                 <article id="logIn">
-                    <button type="submit" id="aanmelden">Aanmelden</button>
+                    <button data-translate="login.aanmelden" type="submit" id="aanmelden">Aanmelden</button>
                 </article>
             </form>
             <div id="overlay">
                 <section id="text">
                     <article class="extraText">
                         <div id="wachtwoordText">
-                            <h3>Wachtwoord vergeten?</h3>
-                            <span onclick="off()" id="leaveButton">X</span>
+                            <h3 data-translate="login.passwordForget">Wachtwoord vergeten?</h3>
+                            <span id="leaveButton">X</span>
                         </div>
                         <br>
-                        <h5>Vul uw mail in en verander
+                        <h5 data-translate="login.instruction" >Vul uw mail in en verander
                             <br>
                             uw wachtwoord via uw mail.
                         </h5>
                     </article>
-                    <!--                    onclick="off()"-->
-
                     <form method="post">
-
                         <article class="mail">
                             <h6>Email:</h6>
-                            <input id="mailForget" type="email" class="placeHolerMailForget" placeholder="Email"
-                                   required>
+                            <input id="mailForget" type="email" class="placeHolerMailForget" placeholder="Email">
                         </article>
-                        <!--                        <article class="password">-->
-                        <!--                            <h6>Wachtwoord:</h6>-->
-                        <!--                            <input type="password" id="placeHolerPasswordForget" placeholder="Nieuw wachtwoord"-->
-                        <!--                                   required>-->
-                        <!--                        </article>-->
-                        <!--                        <article class="passwordRepeat">-->
-                        <!--                            <h6>Herhaal wachtwoord:</h6>-->
-                        <!--                            <input type="password" id="placeHolerPasswordForgetRepeat"-->
-                        <!--                                   placeholder="Herhaal nieuw wachtwoord" required>-->
-                        <!--                        </article>-->
                         <article id="verzendPassword">
-                            <button id="sendPassword" type="submit" class="verzendPassword">Verzend</button>
+                            <button data-translate="login.verzendPassword" id="sendPassword" type="submit"
+                                    class="verzendPassword">Verzend</button>
                         </article>
                     </form>
 
@@ -88,15 +78,16 @@
         <hr>
         <!--        <a href="" ><h4> Wachtwoord vergeten?</h4></a>-->
         <div class="wachtwoordVergeten">
-            <button class="wwVergeten" onclick="on()">Wachtwoord vergeten?</button>
+            <button data-translate="login.passwordForget" class="wwVergeten" id="wachtwoordForgot"
+            >Wachtwoord vergeten?</button>
         </div>
-        <h6 class="aanmakenText">Nog geen account? Maak hier uw gratis <br> account aan!</h6>
-        <!--Nieuw account button maken voor als je nog geen account hebt bij het inloggen-->
+        <h6 data-translate="login.noAccount" class="aanmakenText">
+            Nog geen account? Maak hier uw gratis <br> account aan!</h6>
         <h4 id="chooseNewAccount">
-            <button type="button" class="login" id="register">Nieuw account maken</button>
+            <button data-translate="login.sendToRegister" type="button" class="login" id="register"
+            >Nieuw account maken</button>
         </h4>
     </section>
 </article>
-
 </body>
 </html>

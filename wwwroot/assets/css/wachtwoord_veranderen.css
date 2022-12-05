@@ -1,7 +1,7 @@
 #verifyBlockl{
     background-color: #f2f2f2;
     text-align: center;
-    margin-top: 200px;
+    margin-top: 7%;
     max-width: 600px;
     margin-left: 400px;
     padding: 75px 45px 75px 45px;
@@ -10,17 +10,43 @@
 
 .passwordChanger {
     border: 2px solid black;
-    height: 50px;
-    width: 500px;
-    margin-bottom: 40px;
+    height: 40px;
+    width: 400px;
+    margin-bottom: 30px;
 }
-#verify {
+
+.emailRepeater {
+    border: 2px solid black;
+    height: 40px;
+    width: 400px;
+    margin-bottom: 30px;
+}
+
+#change {
     background-color: #5FA8D3;
     height: 50px;
-    width: 150px;
+    width: 50%;
     cursor: pointer;
+}
+
+.specialCode {
+    border: 2px solid black;
+    height: 40px;
+    width: 400px;
+    margin-bottom: 30px;
 }
 
 body{
     background-color: lightblue;
 }
+
+.bi-eye-slash {
+    right: 1%;
+    cursor: pointer;
+    color: black;
+}
+
+.password-container-Change {
+    position: relative;
+}
+

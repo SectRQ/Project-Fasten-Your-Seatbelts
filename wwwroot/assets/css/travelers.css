@@ -525,6 +525,11 @@ margin-left: -30px;
 }
 
 
+
+
+
+
+
 /*Buttons in card*/
 .buttons {
     transform: scale(1) translate(-2%, 10%);
@@ -703,4 +708,12 @@ input[type="text"] {
 .min-max:focus ~ .focus-border i:after {
     height: 100%;
     transition: 0.4s;
+}
+
+
+/*
+iconen onder elkaar zetten
+*/
+.leeftijdPersonen{
+    float-defer-column: unset;
 }
