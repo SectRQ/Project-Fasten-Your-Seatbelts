@@ -172,5 +172,3 @@ function generateRandomNumber() {
     return Math.floor(Math
         .random() * (maxm - minm + 1)) + minm;
 }
-
-

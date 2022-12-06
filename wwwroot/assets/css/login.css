@@ -90,6 +90,7 @@ heel het blokje van de login
 .inlogPage {
     display: flex;
     justify-content: space-evenly;
+    flex-shrink: 1;
 }
 
 /*Lijn tussen aanmelden en eronder stylen*/
@@ -249,6 +250,26 @@ hr {
     text-indent: 100%;
 }
 
+@media (max-width: 360px) {
+    article {
+        flex-direction: column;
+    }
 
+    h1 {
+        front-size: 1.5em;
+    }
 
+}
 
+[data-translate] {
+    visibility: hidden;
+}
+
+[data-translate][translated] {
+    visibility: visible;
+}
+
+#localizationLanguageSwitch {
+    border: 2px solid black;
+    max-width: 200px;
+}
