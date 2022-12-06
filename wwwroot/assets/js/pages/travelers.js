@@ -35,12 +35,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
     /**kaart uit database halen*/
     FYSCloud.API.queryDatabase(
-        "SELECT * FROM user"
+        "SELECT * FROM user "
     ).then(function (data) {
-        arrayOfPersonen=data
 
+        arrayOfPersonen=data
         data.forEach(element => {
             handleData(element);
+
         });
     }).catch(function (reason) {
         console.log(reason);
@@ -60,21 +61,20 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     /**naam krijgen uit database*/
-    const getName = document.querySelectorAll(".name");
 
     FYSCloud.API.queryDatabase(
-          "SELECT name * FROM user"
-      ).then(function (data) {
-          data.forEach(element => {
-              search_names(element,getName);
-          });
-      }).catch(function (reason) {
-          console.log(reason);
-      });
+        "SELECT * FROM user"
+    ).then(function (data) {
 
-    /**
-     * email sturen vriendschapsverzoek
-     */
+        arrayOfPersonen=data
+        data.forEach(element => {
+            handleData(element);
+
+        });
+    }).catch(function (reason) {
+        console.log(reason);
+    });
+
 
     /*  FYSCloud.API.queryDatabase(
           "SELECT * FROM user WHERE email"
@@ -98,7 +98,7 @@ function handleData(data) {
      * for loop gecreerd om te laten zien alsof ik meer kaarten heb
      * */
 
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 1; i++) {
 
         FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
             .then(function (xhtml) {
@@ -154,12 +154,12 @@ function getInterestCheckboxData(data1) {
 /**
  * zoek namen functie word aangemaakt
  * */
-function search_names() {
+function searchNames() {
     let input = document.getElementById('search-item').value
     input = input.toLowerCase();
 
+
     let x = document.getElementsByClassName('card');
-    let n = document.getElementsByClassName('name');
 
     for (i = 0; i < x.length; i++) {
         if (!x[i].innerHTML.toLowerCase().includes(input)) {
