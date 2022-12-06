@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+
+    <!--Stylesheets-->
+    <link rel="stylesheet" href="assets/css/default.css">
+    <link rel="stylesheet" href="assets/css/pagination.css">
+
+    <!--Javascript-->
+    <script src="https://cdn.fys.cloud/fyscloud/0.0.4/fyscloud.min.js"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/pages/pagination.js"></script>
+</head>
+<body>
+
+
+<aside class="cardstoside">
+<div id="paginated-list" class="list" data-current-page="1" aria-live="polite">
+</div>
+</aside>
+
+<nav class="pagination-container">
+    <button class="pagination-button" id="prev-button" aria-label="Previous page" title="Previous page">
+        &lt;
+    </button>
+
+    <div id="pagination-numbers">
+
+    </div>
+
+    <button class="pagination-button" id="next-button" aria-label="Next page" title="Next page">
+        &gt;
+    </button>
+</nav>
+</body>
+</html>
