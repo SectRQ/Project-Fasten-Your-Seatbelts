@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
     seePassword();
-   changePasswoord();
+    changePasswoord();
 })
 
 /**
@@ -41,7 +41,6 @@ function changePasswoord() {
             alert("Uw wachtwoord moet minimaal 1 nummer hebben.");
             return;
         }
-
 
 
         FYSCloud.API.queryDatabase(
