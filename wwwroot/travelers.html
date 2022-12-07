@@ -19,7 +19,6 @@
     <script src="assets/js/pages/travelers.js" type="text/javascript"></script>
 
 
-
     <!--Log in, registreer en logo-->
 </head>
 <body>
@@ -31,8 +30,8 @@
                 <!--Searchbox-->
                 <article>
                     <i class="fas fa-search"></i>
-                    <input type="text" name="name" id="search-item" onkeyup="search_names()"
-                           placeholder="Zoek namen bijv. Hendrik Jong">
+                    <input type="text" name="name" id="search-item" 
+                           placeholder="Zoek namen bijv. Hendrik Jong" data-search>
 
                 </article>
 
@@ -69,50 +68,37 @@
     </aside>
 
 
+    <article class="grid-container" data-user-cards-container></article>
 
 
+    <!--Pagination-->
 
-    <div id="paginated-list" class="list" data-current-page="1" aria-live="polite">
-    <!--Kaarten -->
-    <section class="content">
-        <div class="pagination">
-        <article class="grid-container" id="grid-container"></article>
-
-
-</div>
-
-
-
-
-        <!--Pagination-->
-
-<!--
-         <a href="javascript:prevPage()" id="btn_prev">Prev</a>
--->
-<!--
-        <a href="javascript:nextPage()" id="btn_next">Next</a>
--->
-       <!-- page: <span id="page"></span>-->
-
-
-        <!--<div class="pagination">-->
-
-            <!--<li  class="page-item previous-page disable"><a href="javascript:prevPage()" id="btn_prev">Prev</a></li>
-            <li class="page-item current-page active"><a class="page-link" href="#">1</a></li>
-            <li class="page-item current-page "><a class="page-link" href="#">2</a></li>
-            <li class="page-item current-page "><a class="page-link" href="#">3</a></li>
-            <li class="page-item current-page "><a class="page-link" href="#">4</a></li>
-            <li class="page-item current-page"><a class="page-link" href="#">5</a></li>
-            <li class="page-item current-page"><a class="page-link" href="#">6</a></li>
-            <li class="page-item dots"><a class="page-link" href="#">...</a></li>
-            <li class="page-item current-page"><a class="page-link" href="#">10</a></li>
-            <li class="page-item next-page"><a href="javascript:nextPage()" id="btn_next">Next</a></li>-->
-
-       <!-- </div>-->
-        <!--       <a href="javascript:prevPage()" id="btn_prev">Prev</a>
+    <!--
+             <a href="javascript:prevPage()" id="btn_prev">Prev</a>
+    -->
+    <!--
             <a href="javascript:nextPage()" id="btn_next">Next</a>
-            page: <span id="page"></span>-->
+    -->
+    <!-- page: <span id="page"></span>-->
 
+
+    <!--<div class="pagination">-->
+
+    <!--<li  class="page-item previous-page disable"><a href="javascript:prevPage()" id="btn_prev">Prev</a></li>
+    <li class="page-item current-page active"><a class="page-link" href="#">1</a></li>
+    <li class="page-item current-page "><a class="page-link" href="#">2</a></li>
+    <li class="page-item current-page "><a class="page-link" href="#">3</a></li>
+    <li class="page-item current-page "><a class="page-link" href="#">4</a></li>
+    <li class="page-item current-page"><a class="page-link" href="#">5</a></li>
+    <li class="page-item current-page"><a class="page-link" href="#">6</a></li>
+    <li class="page-item dots"><a class="page-link" href="#">...</a></li>
+    <li class="page-item current-page"><a class="page-link" href="#">10</a></li>
+    <li class="page-item next-page"><a href="javascript:nextPage()" id="btn_next">Next</a></li>-->
+
+    <!-- </div>-->
+    <!--       <a href="javascript:prevPage()" id="btn_prev">Prev</a>
+        <a href="javascript:nextPage()" id="btn_next">Next</a>
+        page: <span id="page"></span>-->
 
 
     </section>
@@ -123,10 +109,6 @@
 </script>
 </body>
 </html>
-
-
-
-
 
 
 <!--
@@ -141,16 +123,6 @@
             <li class="page-item current-page"><a class="page-link" href="#">10</a></li>
             <li class="page-item next-page"><a class="page-link" href="#">Next</a></li>
 -->
-
-
-
-
-
-
-
-
-
-
 
 
 <!--
@@ -236,23 +208,6 @@
 
 
 -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 <!--            <template id="matchTemplate">-->
@@ -500,7 +455,6 @@
           </div>
       </div>
   </div>-->
-
 
 
 <!--<h5>Interesses</h5>

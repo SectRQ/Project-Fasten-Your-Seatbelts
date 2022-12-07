@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", function () {
     otherPage();
     on();
     off();
+    sendEmail();
     passwordChange();
     loginProcedure();
     eyePassword();
@@ -145,9 +146,10 @@ function passwordChange() {
         }
 
         FYSCloud.API.queryDatabase(
-            "SELECT * FROM user WHERE email = ?",
+            "SELECT special_code FROM user WHERE email = ?",
             [passwordChangeMail]
         ).then(function (data) {
+            console.log(data[0])
             // als account niet bestaat een alert geven.
             if (data.length === 0) {
                 alert("Voer een email in van een bestaand account!")
@@ -160,26 +162,7 @@ function passwordChange() {
             }
 
             // Guard clauses
-            FYSCloud.API.sendEmail({
-                from: {
-                    name: "CorWithMe",
-                    address: "group@fys.cloud"
-                },
-                to: [
-                    {
-                        name: "l",
-                        address: passwordChangeMail,
-                    }
-                ],
-                subject: "RE: Verander uw wachtwoord",
-                html: `<h3>Beste gebruiker,<br>U heeft een verzoek gedaan om uw wachtwoord te veranderen.
- Dit kan gemakkelijk door op de link te klikken<a href="http://localhost:63342/CorWithMe/FYS/wwwroot/login.html">
-LINK</a>. En dan uw email, speciale code en uw nieuw wachtwoord invullen.<br>Namens, CorWithMe</h3>`,
-            }).then(function (data) {
-                console.log(data);
-            }).catch(function (err) {
-                console.log(err);
-            });
+            sendEmail(data[0]["special_code"]);
             alert("Bekijk uw mail!");
         }).catch(function (reason) {
             console.log(reason);
@@ -189,12 +172,12 @@ LINK</a>. En dan uw email, speciale code en uw nieuw wachtwoord invullen.<br>Nam
 
 /**
  * Pagina vertalen
- * @see differences
+ * @see translated
  */
 function translate() {
-    var initialLanguage = "nl";
+    let initialLanguage = "nl";
 
-    var translations = {
+    let translations = {
         login: {
             sideText: {
                 nl: "Vindt uw reisgenoot met CorWithMe",
@@ -245,5 +228,32 @@ function translate() {
 
     document.querySelector("#localizationLanguageSwitch").addEventListener("change", function () {
         FYSCloud.Localization.switchLanguage(this.value);
+    });
+}
+
+function sendEmail(specialCode) {
+    let passwordChangeMail = document.getElementById('mailForget').value;
+
+    FYSCloud.API.sendEmail({
+        from: {
+            name: "CorWithMe",
+            address: "group@fys.cloud"
+        },
+        to: [
+            {
+                name: "Gebruiker",
+                address: passwordChangeMail,
+            }
+        ],
+        subject: "RE: Verander uw wachtwoord",
+        html: `<h3>Beste gebruiker,<br>U heeft een verzoek gedaan om uw wachtwoord te veranderen.
+ Dit kan gemakkelijk door op de link te klikken
+ <a href="http://localhost:63342/CorWithMe/wwwroot/wachtwoord_veranderen.html">
+LINK</a>. En dan uw email, speciale code en uw nieuw wachtwoord invullen. Jouw speciale code is:` + specialCode +
+`<br>Namens, CorWithMe</h3>`,
+    }).then(function (data) {
+        console.log(data);
+    }).catch(function (err) {
+        console.log(err);
     });
 }
