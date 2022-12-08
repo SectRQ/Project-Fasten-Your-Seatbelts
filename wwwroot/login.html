@@ -11,23 +11,19 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css"/>
 
     <script src="https://cdn.fys.cloud/fyscloud/0.0.4/fyscloud.min.js"></script>
-    <script src="assets/js/config.js"></script>
+    <script src="assets/js/config.dev.js"></script>
     <script src="assets/js/app.js"></script>
     <script src="assets/js/pages/login.js"></script>
 </head>
 <body>
-<select id="localizationLanguageSwitch">
-    <option value="nl">Nederlands</option>
-    <option value="en">English</option>
-</select>
 <article class="inlogPage">
     <!--De sidetext toevegen-->
     <article class="sideFunction">
         <section class="sideTextLogin">
             <h2 id="headText">CorWithMe</h2>
             <h5>
-                <div data-translate="login.sideText">Vindt uw reisgenoot met CorWithMe en</div>
-                <span data-translate="sideTextVervolg" >geniet van een vakantie vol met gezelschap.</span>
+                <div data-translate="login.subheader">Vindt uw reisgenoot met CorWithMe en</div>
+                <span data-translate="login.subheader_2">geniet van een vakantie vol met gezelschap.</span>
             </h5>
         </section>
         <section class="fotoLogin">
@@ -38,25 +34,25 @@
     <section class="logInBlock">
         <section class="aanmeldenProcedure">
             <form method="post">
-                <h2>Log in</h2>
+                <h2 data-translate="login.login">Log in</h2>
                 <input id="mail" type="email" class="placeHolerMail" placeholder="Email" required>
                 <div class="password-container">
                     <input type="password" id="placeHolerPassword" placeholder="Wachtwoord" required>
                     <i class="bi bi-eye-slash" id="eye"></i>
                 </div>
                 <article id="logIn">
-                    <button data-translate="login.aanmelden" type="submit" id="aanmelden">Aanmelden</button>
+                    <button data-translate="login.signup" type="submit" id="aanmelden">Aanmelden</button>
                 </article>
             </form>
             <div id="overlay">
                 <section id="text">
                     <article class="extraText">
                         <div id="wachtwoordText">
-                            <h3 data-translate="login.passwordForget">Wachtwoord vergeten?</h3>
+                            <h3 data-translate="login.forgot_password">Wachtwoord vergeten?</h3>
                             <span id="leaveButton">X</span>
                         </div>
                         <br>
-                        <h5 data-translate="login.instruction" >Vul uw mail in en verander
+                        <h5 data-translate="login.instruction">Vul uw mail in en verander
                             <br>
                             uw wachtwoord via uw mail.
                         </h5>
@@ -68,7 +64,8 @@
                         </article>
                         <article id="verzendPassword">
                             <button data-translate="login.verzendPassword" id="sendPassword" type="submit"
-                                    class="verzendPassword">Verzend</button>
+                                    class="verzendPassword">Verzend
+                            </button>
                         </article>
                     </form>
 
@@ -77,14 +74,16 @@
         </section>
         <hr>
         <div class="wachtwoordVergeten">
-            <button data-translate="login.passwordForget" class="wwVergeten" id="wachtwoordForgot"
-            >Wachtwoord vergeten?</button>
+            <button data-translate="login.forgot_password" class="wwVergeten" id="wachtwoordForgot"
+            >Wachtwoord vergeten?
+            </button>
         </div>
-        <h6 data-translate="login.noAccount" class="aanmakenText">
+        <h6 data-translate="login.create_account" class="aanmakenText">
             Nog geen account? Maak hier uw gratis <br> account aan!</h6>
         <h4 id="chooseNewAccount">
-            <button data-translate="login.sendToRegister" type="button" class="login" id="register"
-            >Nieuw account maken</button>
+            <button data-translate="login.create" type="button" class="login" id="register"
+            >Nieuw account maken
+            </button>
         </h4>
     </section>
 </article>
