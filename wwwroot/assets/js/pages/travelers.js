@@ -3,13 +3,15 @@ const arrayOfInteresses = [];
 document.addEventListener("DOMContentLoaded", function () {
 
 
+
+
 // initializeSearchbar();
     document.querySelector("#search-item").addEventListener("click", () => {
         //reset kaarten
         document.querySelector('#btn-search').addEventListener('click', initializeSearchbar)
 
 
-        //like toevoegen
+
 
 
         /**minimum maximum budget aan benoemen**/
@@ -82,10 +84,7 @@ document.addEventListener("DOMContentLoaded", function () {
         console.log(reason);
     });
 
-    function checking(e) {
-        e.preventDefault()
-        let check = document.getElementById('unchecked-checkbox1').value
-        let check1 = document.getElementsByClassName('.checkmark')
+
         FYSCloud.API.queryDatabase(
             "SELECT * FROM interest"
         ).then(function (data) {
@@ -96,7 +95,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }).catch(function (reason) {
             console.log(reason);
         });
-    }
+
 
 
     function handleData(data) {
@@ -134,6 +133,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
+
     /**
      * checkboxen uit database halen
      */
@@ -142,7 +142,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         FYSCloud.Utils.fetchAndParseHtml("assets/templates/checkboxTemplate.html")
             .then(function (xhtml) {
-                let checkbox = document.getElementById('template-checkox')
                 const template = xhtml[0];
 
                 template.querySelector(".interestText").innerHTML = data1["name"];
@@ -184,7 +183,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
         }
-
+    }
         /**
          * Zorgen dat je persee iets
          * moet typen bij zoek namen
@@ -199,6 +198,13 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-    }
+
 })
+
+function openForm() {
+    document.getElementById("popupForm").style.display = "block";
+}
+function closeForm() {
+    document.getElementById("popupForm").style.display = "none";
+}
 
