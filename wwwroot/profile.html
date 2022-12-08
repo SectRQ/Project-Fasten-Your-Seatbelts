@@ -6,6 +6,7 @@
     <title>Profiel</title>
     <link rel="stylesheet" href="assets/css/default.css">
     <link rel="stylesheet" href="assets/css/profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
     <script src="https://cdn.fys.cloud/fyscloud/0.0.4/fyscloud.min.js"></script>
     <script src="assets/js/config.js"></script>
     <script src="assets/js/app.js"></script>
@@ -17,25 +18,25 @@
     <img src="assets/img/header.png" alt="banner" class="banner">
 </div>
 
-<div class="dropdown">
-    <button class="drop-btn">verzoeken</button>
-    <div class="card dropdown-content">
-        <img src="assets/img/travelers2.png" alt="request">
-        <p class="info-drop"><b>Niko Amstel.</b></p>
-        <div class="button-block">
-            <div class="confirm">Accepteer</div>
-            <div class="delete">Verwijder</div>
-        </div>
-    </div>
-    <div class="card dropdown-content">
-        <img src="assets/img/travelers20.png" alt="request">
-        <p class="info-drop"><b>Elizabeth Karachi.</b></p>
-        <div class="button-block">
-            <div class="confirm">Accepteer</div>
-            <div class="delete">Verwijder</div>
-        </div>
-    </div>
-</div>
+<!--<div class="dropdown">-->
+<!--    <button class="drop-btn">verzoeken</button>-->
+<!--    <div class="card dropdown-content">-->
+<!--        <img src="assets/img/travelers2.png" alt="request">-->
+<!--        <p class="info-drop"><b>Niko Amstel.</b></p>-->
+<!--        <div class="button-block">-->
+<!--            <div class="confirm">Accepteer</div>-->
+<!--            <div class="delete">Verwijder</div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--    <div class="card dropdown-content">-->
+<!--        <img src="assets/img/travelers20.png" alt="request">-->
+<!--        <p class="info-drop"><b>Elizabeth Karachi.</b></p>-->
+<!--        <div class="button-block">-->
+<!--            <div class="confirm">Accepteer</div>-->
+<!--            <div class="delete">Verwijder</div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
 
 
 <main class="m-container profile">
@@ -56,15 +57,16 @@
         <div class="output">
             <button class="btn" id="profileButton">Uploaden</button>
         </div>
+
         <!-- biografie article met edit icoon -->
         <img src="assets/img/biografie.png" alt="biografie" class="bio-icon">
         <article class="bio">
-            <img src="assets/img/edit-icon.png" alt="edit icoon" class="edit-icon">
-            <p class="bio-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-                incididunt ut labore et dolore magna aliqua.
-                Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
-                consequat.
-                Duis aute irure dolor in reprehenderit in voluptate velit esse.</p>
+            <button class="edit-icon">
+                <i class="fa fa-check"></i>
+            </button>
+            <label>
+                <textarea class="bio-text" maxlength="250">Vul hier u biografie in. Klaar? klik dan op de check knop.</textarea>
+            </label>
         </article>
         <!-- interesses informatie -->
         <div class="interesse-cage">
@@ -84,17 +86,18 @@
     <section>
         <div class="art-input">
             <label for="naam">Naam</label>
-            <input type="text" id="naam" placeholder="Tom">
+            <input type="text" id="naam" placeholder="Naam">
 
             <label for="achternaam">Achternaam</label>
-            <input type="text" id="achternaam" placeholder="Janssen">
+            <input type="text" id="achternaam" placeholder="Achternaam">
 
             <label for="leeftijd">Geboortedatum</label>
             <input type="date" id="leeftijd">
 
             <label for="mail">E-mail</label>
-            <input type="email" id="mail" placeholder="Baskooistral@gmail.com">
-            <input type="submit" value="Bevestig" class="button">
+            <input type="email" id="mail" placeholder="voorbeeld-email@gmail.com">
+
+            <input type="submit" value="Bevestig" id="button-change" class="button">
         </div>
     </section>
 </main>
