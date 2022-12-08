@@ -40,9 +40,10 @@ function loginProcedure() {
             }
 
             FYSCloud.API.queryDatabase(
-                "SELECT * FROM User WHERE email = ? and pasword = ?",
+                "SELECT * FROM User WHERE email = ? and password = ?",
                 [mail, wachtwoord]
             ).then(function (data) {
+                console.log(data);
                 if (data.length === 0) {
                     alert("U heeft nog geen account of uw wachtwoord/email klopt niet.")
                     return;

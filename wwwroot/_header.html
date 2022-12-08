@@ -1,25 +1,27 @@
 <nav class="navbar">
     <article class="top-navbar">
         <header class="logo">
-            <h4>Corwithme</h4>
+            <a href="index.html"><img src="assets/img/logo-white.png" alt="Logo"></a>
         </header>
         <article>
+            <select id="localizationLanguageSwitch">
+                <option value="nl">Nederlands</option>
+                <option value="en">English</option>
+            </select>
             <a href="register.html">
-                <button class="btn btn-auth">Registreer</button>
+                <button data-translate="header.register_btn" class="btn btn-auth">Registreer</button>
             </a>
             <a href="login.html">
-                <button class="btn btn-auth">Log in</button>
+                <button data-translate="header.login_btn" class="btn btn-auth">Inloggen</button>
             </a>
         </article>
     </article>
     <article class="bottom-navbar container">
         <ul class="navbar-links">
-            <li class="navbar-link"><a class="link index" href="index.html">Home</a></li>
-            <li class="navbar-link"><a class="link travelers" href="travelers.html">Reizigers</a></li>
-            <li class="navbar-link"><a class="link about_us" href="about_us.html">Over ons</a></li>
-            <li class="navbar-link"><a class="link contact" href="contact.html">Contact</a></li>
-            <li class="navbar-link"><a class="link admin" href="admin.html">Admin</a></li>
-            <li class="navbar-link"><a class="link profile" href="profile.html">Profiel</a></li>
+            <li class="navbar-link"><a data-translate="header.home_link" class="link index" href="index.html">Home</a></li>
+            <li class="navbar-link"><a data-translate="header.travelers_link" class="link travelers" href="travelers.html">Reizigers</a></li>
+            <li class="navbar-link"><a data-translate="header.about_us_link" class="link about_us" href="about_us.html">Over ons</a></li>
+            <li class="navbar-link"><a data-translate="header.contact_link" class="link contact" href="contact.html">Contact</a></li>
         </ul>
     </article>
 </nav>
