@@ -40,7 +40,7 @@ function loginProcedure() {
             }
 
             FYSCloud.API.queryDatabase(
-                "SELECT * FROM User WHERE email = ? and pasword = ?",
+                "SELECT * FROM User WHERE email = ? and password = ?",
                 [mail, wachtwoord]
             ).then(function (data) {
                 if (data.length === 0) {
