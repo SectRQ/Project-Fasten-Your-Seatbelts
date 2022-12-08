@@ -1,19 +1,13 @@
 const arrayOfInteresses = [];
-let arrayOfPersonen = [];
-
-const userCardTemplate = document.querySelector("[data-user-template]")
-const userCardContainer = document.querySelector("[data-user-cards-container]")
-const searchInput = document.querySelector("[data-search]")
-
-let users = []
 
 document.addEventListener("DOMContentLoaded", function () {
 
-// initializeSearchbar();
-    document.querySelector('#btn-search').addEventListener('click', initializeSearchbar)
 
+// initializeSearchbar();
     document.querySelector("#search-item").addEventListener("click", () => {
         //reset kaarten
+        document.querySelector('#btn-search').addEventListener('click', initializeSearchbar)
+
 
         //like toevoegen
 
@@ -36,6 +30,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 event.preventDefault();
             }
 
+
             form.addEventListener('btn-submit', handleForm);
 
             if (minBudget > maxBudget) {
@@ -44,60 +39,59 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         })
 
-        /**kaart uit database halen*/
-        FYSCloud.API.queryDatabase(
-            "SELECT * FROM user"
-        ).then(function (data) {
 
-            arrayOfPersonen = data
-            data.forEach(element => {
-                handleData(element);
-
+        function initializeSearchbar(e) {
+            e.preventDefault()
+            let name = document.getElementById('search-item').value
+            FYSCloud.API.queryDatabase(
+                "SELECT * FROM user WHERE name like ? ", [`${name}%`]
+            ).then(function (data) {
+                console.log(data)
+                data.forEach(element => {
+                    searchNames(element);
+                });
+            }).catch(function (reason) {
+                console.log(reason);
             });
-        }).catch(function (reason) {
-            console.log(reason);
+        }
+    });
+
+    /**kaart uit database halen*/
+    FYSCloud.API.queryDatabase(
+        "SELECT * FROM user"
+    ).then(function (data) {
+
+        data.forEach(element => {
+            handleData(element);
+
         });
+    }).catch(function (reason) {
+        console.log(reason);
+    });
 
 
-        /**checkbox interesses uit database halen*/
+    /**checkbox interesses uit database halen*/
+    FYSCloud.API.queryDatabase(
+        "SELECT * FROM interest"
+    ).then(function (data) {
+        data.forEach(element => {
+            console.log(element)
+            getInterestCheckboxData(element);
+        });
+    }).catch(function (reason) {
+        console.log(reason);
+    });
+
+    function checking(e) {
+        e.preventDefault()
+        let check = document.getElementById('unchecked-checkbox1').value
+        let check1 = document.getElementsByClassName('.checkmark')
         FYSCloud.API.queryDatabase(
             "SELECT * FROM interest"
         ).then(function (data) {
             data.forEach(element => {
                 console.log(element)
                 getInterestCheckboxData(element);
-            });
-        }).catch(function (reason) {
-            console.log(reason);
-        });
-
-        /**naam krijgen uit database*/
-
-
-        /*  FYSCloud.API.queryDatabase(
-              "SELECT * FROM user WHERE email"
-          ).then(function (data) {
-              data.forEach(element => {
-                  sendEmail(element);
-              });
-          }).catch(function (reason) {
-              console.log(reason);
-          });*/
-
-
-    });
-
-    function initializeSearchbar(e) {
-        e.preventDefault()
-        let name = document.getElementById('search-item').value
-        FYSCloud.API.queryDatabase(
-            "SELECT * FROM user WHERE name like ? ", [`${name}%`]
-        ).then(function (data) {
-            console.log(data)
-            arrayOfPersonen = data
-            data.forEach(element => {
-                searchNames(element);
-
             });
         }).catch(function (reason) {
             console.log(reason);
@@ -120,7 +114,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     //template informatie gecreerd
                     template.querySelector(".img").src = data["image"];
-                    template.querySelector(".name").innerHTML = data["name"] + ", " + data["last_name"];
+                    template.querySelector(".name").innerHTML = data["name"] + " " + data["last_name"];
                     template.querySelector(".locatie").innerHTML = data["state"];
                     template.querySelector(".Introduction").innerHTML = "Interesses: " + data["interest1"] + ", " + data["interest2"] + ", " +
                         data["interest3"] + ", " + data["interest4"];
@@ -148,12 +142,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
         FYSCloud.Utils.fetchAndParseHtml("assets/templates/checkboxTemplate.html")
             .then(function (xhtml) {
+                let checkbox = document.getElementById('template-checkox')
                 const template = xhtml[0];
 
                 template.querySelector(".interestText").innerHTML = data1["name"];
                 document.querySelector(".checkboxAlle").appendChild(template);
                 template.addEventListener("click", (e) => {
                     arrayOfInteresses.push(data1['name']);
+
 
                 })
             })
@@ -201,6 +197,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 return false;
             }
         }
+
+
     }
 })
 
