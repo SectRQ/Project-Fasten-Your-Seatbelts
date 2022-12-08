@@ -197,14 +197,14 @@ sub, sup {
     display: flex;
 }
 
-.profile-icon-link {
+.profile-icon-link, .translate {
     display: flex;
     align-items: center;
 }
 
 .profile-icon {
     margin-right: 10px;
-    width: 30px;
+    width: 75px;
 }
 
 .navbar {
@@ -296,3 +296,17 @@ sub, sup {
     color: white;
 }
 
+#localizationLanguageSwitch {
+    padding: 8px 10px;
+    text-align: center;
+    border: 1px solid #0071C2;
+    font-size: 14px;
+    margin: 0 8px 0 8px;
+    line-height: 20px;
+    color: #0071C2;
+}
+
+.translate-icon {
+    max-width: 30px;
+    margin-right: 10px;
+}

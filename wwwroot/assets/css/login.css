@@ -268,8 +268,3 @@ hr {
 [data-translate][translated] {
     visibility: visible;
 }
-
-#localizationLanguageSwitch {
-    border: 2px solid black;
-    max-width: 200px;
-}

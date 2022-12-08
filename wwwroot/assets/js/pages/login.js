@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", function () {
-    translate();
     otherPage();
     on();
     off();
@@ -168,67 +167,6 @@ function passwordChange() {
         }).catch(function (reason) {
             console.log(reason);
         });
-    });
-}
-
-/**
- * Pagina vertalen
- * @see translated
- */
-function translate() {
-    let initialLanguage = "nl";
-
-    let translations = {
-        login: {
-            sideText: {
-                nl: "Vindt uw reisgenoot met CorWithMe",
-                en: "Find your travelmate with CorWithMe"
-            },
-            aanmelden: {
-                nl: "Aanmelden",
-                en: "Sign Up"
-            },
-            passwordForget: {
-                nl: "Wachtwoord vergeten?",
-                en: "Forget password?"
-            },
-            instruction: {
-                nl: "Vul uw mail in en verander <br> uw wachtwoord via uw mail.",
-                en: "Fill in your email and change your <br> password through your email"
-            },
-            verzendPassword: {
-                nl: "Verzend",
-                en: "Send"
-            },
-            passwordForget: {
-                nl: "Uw wachtwoord vergeten?",
-                en: "Forgot your password?"
-            },
-            noAccount: {
-                nl: "Nog geen account? Maak hier uw gratis <br> account aan!",
-                en: "No account yet? Create your free <br> account here!"
-            },
-            sendToRegister: {
-                nl: "Nieuw account aanmaken",
-                en: "Create new account"
-
-            }
-
-        },
-        sideTextVervolg: {
-            nl: "en geniet van een vakantie vol met gezelschap.",
-            en: "and enjoy your vacation full with joyness."
-        }
-
-    };
-
-    FYSCloud.Localization.setTranslations(translations);
-    FYSCloud.Localization.switchLanguage(initialLanguage);
-
-    document.querySelector("#localizationLanguageSwitch").value = initialLanguage;
-
-    document.querySelector("#localizationLanguageSwitch").addEventListener("change", function () {
-        FYSCloud.Localization.switchLanguage(this.value);
     });
 }
 
