@@ -2,7 +2,7 @@ const code = FYSCloud.URL.queryString("code");
 let userId = 0;
 
 FYSCloud.API.queryDatabase(
-    "SELECT * FROM fys_is106_4_mockup.verification WHERE code=?", [code]
+    "SELECT * FROM fys_is106_4_mockup.verification WHERE code = ?", [code]
 ).then(function(data) {
     // console.log(data[0]);
 
