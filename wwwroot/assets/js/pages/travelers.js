@@ -1,17 +1,13 @@
 const arrayOfInteresses = [];
 
+
 document.addEventListener("DOMContentLoaded", function () {
-
-
 
 
 // initializeSearchbar();
     document.querySelector("#search-item").addEventListener("click", () => {
         //reset kaarten
         document.querySelector('#btn-search').addEventListener('click', initializeSearchbar)
-
-
-
 
 
         /**minimum maximum budget aan benoemen**/
@@ -58,9 +54,11 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
+
     /**kaart uit database halen*/
     FYSCloud.API.queryDatabase(
         "SELECT * FROM user"
+
     ).then(function (data) {
 
         data.forEach(element => {
@@ -72,24 +70,55 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    /**checkbox interesses uit database halen*/
+    document.querySelector("#unchecked-checkbox1").addEventListener("click", () => {
+        //reset kaarten
+        document.querySelector('#searchFilter').addEventListener('click', unitiliazeCheckbox)
+
+function unitiliazeCheckbox(e) {
+    e.preventDefault()
+    let checkbox = document.getElementById('unchecked-checkbox1').checked
+
     FYSCloud.API.queryDatabase(
-        "SELECT * FROM interest"
+        "SELECT * FROM user"
     ).then(function (data) {
+
         data.forEach(element => {
-            console.log(element)
-            getInterestCheckboxData(element);
+            handleData(element);
+
         });
     }).catch(function (reason) {
         console.log(reason);
     });
+}})
 
 
+
+    /*document.querySelector("#template-checkox").addEventListener("click", () => {
+        //reset kaarten
+        document.querySelector('#btn-search').addEventListener('click', initializeCheckbox)*/
+
+     /*   function initializeCheckbox(e) {
+            e.preventDefault()
+            FYSCloud.API.queryDatabase(
+                "SELECT * ALL FROM user ", [`${interest1}%`], [`${interest2}%`], [`${interest3}%`], [`${interest4}%`]
+            ).then(function (data) {
+
+                data.forEach(element => {
+                    handleData(element);
+
+                });
+            }).catch(function (reason) {
+                console.log(reason);
+            });
+        }
+    })*/
+
+        /**checkbox interesses uit database halen*/
         FYSCloud.API.queryDatabase(
             "SELECT * FROM interest"
         ).then(function (data) {
             data.forEach(element => {
-                console.log(element)
+                console.log(element);
                 getInterestCheckboxData(element);
             });
         }).catch(function (reason) {
@@ -97,93 +126,89 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
 
+        function handleData(data) {
 
-    function handleData(data) {
+            /**
+             * for loop gecreerd om te laten zien alsof ik meer kaarten heb
+             * */
+
+            for (let i = 0; i < 1; i++) {
+
+                FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
+                    .then(function (xhtml) {
+
+                        const template = xhtml[0];
+
+                        //template informatie gecreerd
+                        template.querySelector(".img").src = data["image"];
+                        template.querySelector(".name").innerHTML = data["name"] + " " + data["last_name"];
+                        template.querySelector(".locatie").innerHTML = data["state"];
+                        template.querySelector(".Introduction").innerHTML = "Interesses: " + data["interest_one"] + ", "
+                            + data["interest_two"] + ", " + data["interest_three"] /*+ ", " + data["interest4"];*/
+
+                        /**
+                         *  datum berekend en in template gezet
+                         * */
+
+                        const date = new Date(data["birth"]);
+                        const today = new Date();
+                        const yearOld = today.getFullYear() - date.getFullYear();
+                        template.querySelector('#leeftijd').innerHTML = `${yearOld} jaar oud`;
+
+                        document.querySelector(".grid-container").appendChild(template);
+
+                    })
+            }
+        }
+
 
         /**
-         * for loop gecreerd om te laten zien alsof ik meer kaarten heb
-         * */
+         * checkboxen uit database halen
+         */
 
-        for (let i = 0; i < 1; i++) {
+        function getInterestCheckboxData(data1) {
 
-            FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
+            FYSCloud.Utils.fetchAndParseHtml("assets/templates/checkboxTemplate.html")
                 .then(function (xhtml) {
-
                     const template = xhtml[0];
 
-                    //template informatie gecreerd
-                    template.querySelector(".img").src = data["image"];
-                    template.querySelector(".name").innerHTML = data["name"] + " " + data["last_name"];
-                    template.querySelector(".locatie").innerHTML = data["state"];
-                    template.querySelector(".Introduction").innerHTML = "Interesses: " + data["interest1"] + ", " + data["interest2"] + ", " +
-                        data["interest3"] + ", " + data["interest4"];
+                    template.querySelector(".interestText").innerHTML = data1["name"];
+                    document.querySelector(".checkboxAlle").appendChild(template);
+                    template.addEventListener("click", (e) => {
+                        arrayOfInteresses.push(data1['name']);
 
-                    /**
-                     *  datum berekend en in template gezet
-                     * */
 
-                    const date = new Date(data["birth"]);
-                    const today = new Date();
-                    const yearOld = today.getFullYear() - date.getFullYear();
-                    template.querySelector('#leeftijd').innerHTML = `${yearOld} jaar oud`;
+                    })
+                })
 
-                    document.querySelector(".grid-container").appendChild(template);
-
+                .catch((err) => {
+                    console.error(err);
                 })
         }
-    }
 
 
-    /**
-     * checkboxen uit database halen
-     */
+        /**
+         * zoek namen functie word aangemaakt
+         * */
+        function searchNames() {
 
-    function getInterestCheckboxData(data1) {
-
-        FYSCloud.Utils.fetchAndParseHtml("assets/templates/checkboxTemplate.html")
-            .then(function (xhtml) {
-                const template = xhtml[0];
-
-                template.querySelector(".interestText").innerHTML = data1["name"];
-                document.querySelector(".checkboxAlle").appendChild(template);
-                template.addEventListener("click", (e) => {
-                    arrayOfInteresses.push(data1['name']);
+            let input = document.getElementById('search-item').value
+            input = input.toLowerCase();
 
 
-                })
-            })
+            let x = document.getElementsByClassName('card');
 
-            .catch((err) => {
-                console.error(err);
-            })
-    }
+            for (i = 0; i < x.length; i++) {
+                if (!x[i].innerHTML.toLowerCase().includes(input)) {
+                    x[i].style.display = "none";
 
 
-    /**
-     * zoek namen functie word aangemaakt
-     * */
-
-
-
-    function searchNames() {
-
-        let input = document.getElementById('search-item').value
-        input = input.toLowerCase();
-
-
-        let x = document.getElementsByClassName('card');
-
-        for (i = 0; i < x.length; i++) {
-            if (!x[i].innerHTML.toLowerCase().includes(input)) {
-                x[i].style.display = "none";
-
-
-            } else {
-                x[i].style.display = "block";
+                } else {
+                    x[i].style.display = "block";
+                }
             }
-
         }
-    }
+
         /**
          * Zorgen dat je persee iets
          * moet typen bij zoek namen
@@ -197,14 +222,17 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
 
+        document.querySelector("#btn-profile-vriend").addEventListener("click", () => {
+            //reset kaarten
+        })
+    })
 
+    function openForm() {
+        document.getElementById("popupForm").style.display = "block";
+    }
 
-})
+    function closeForm() {
+        document.getElementById("popupForm").style.display = "none";
+    }
 
-function openForm() {
-    document.getElementById("popupForm").style.display = "block";
-}
-function closeForm() {
-    document.getElementById("popupForm").style.display = "none";
-}
 
