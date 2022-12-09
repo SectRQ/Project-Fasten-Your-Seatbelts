@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         initialLanguage = "nl";
     }
 
-    var translations = {
+    let translations = {
         header: {
             register_btn: {
                 nl: "Registreer", en: "Register",
@@ -218,9 +218,9 @@ document.addEventListener("DOMContentLoaded", async function () {
     });
 
     document.querySelector("#localizationDynamicClick").addEventListener("click", function () {
-        var template = document.querySelector("#localizationDynamicTemplate").innerHTML;
+        let template = document.querySelector("#localizationDynamicTemplate").innerHTML;
 
-        var element = FYSCloud.Utils.parseHtml(template)[0];
+        let element = FYSCloud.Utils.parseHtml(template)[0];
 
         document.querySelector(".localizationSubheaderTarget").appendChild(element);
 
