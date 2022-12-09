@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     let language = FYSCloud.Session.get("language");
-    var initialLanguage;
+    let initialLanguage;
     if (language) {
         initialLanguage = language;
     } else {
