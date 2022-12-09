@@ -7,25 +7,26 @@ document.addEventListener("DOMContentLoaded", function () {
     const userId = FYSCloud.Session.get("userId")
     console.log(userId)
 
-    FYSCloud.API.queryDatabase("SELECT id, birth, name, image, last_name, state, email, biografie, TIMESTAMPDIFF(YEAR, birth, CURRENT_DATE()) AS age FROM user WHERE id =?",[userId])
+    FYSCloud.API.queryDatabase("SELECT id, birth, name, profile_picture, last_name, state, email, bio, TIMESTAMPDIFF(YEAR, birth, CURRENT_DATE()) AS age FROM user WHERE id =?",[userId])
         .then(function (data) {
             const user = data[0];
             name.innerHTML = user["name"] + " " + user["last_name"] + ", " + user["age"];
             provincie.innerHTML = user["state"]
             email.innerHTML = user["email"]
-            biografie.innerHTML = user["biografie"]
+            biografie.innerHTML = user["bio"]
+            uploadedImage.src = user["profile_picture"]
             console.log(data);
         }).catch(function (reason) {
         console.log(reason);
     });
 
+    let nameChange = document.querySelector("#naam")
+    const lastNameChange = document.querySelector("#achternaam")
+    const ageChange = document.querySelector("#leeftijd")
+    const emailChange = document.querySelector("#mail")
     document.querySelector("#button-change").addEventListener("click", function (){
-        const nameChange = document.querySelector("#naam");
-        const lastNameChange = document.querySelector("#achternaam")
-        const ageChange = document.querySelector("#leeftijd")
-        const email = document.querySelector("#mail")
         FYSCloud.API.queryDatabase("UPDATE user SET name =?, last_name =?, birth =?, email =? WHERE id =?",
-            [nameChange.value, lastNameChange.value, ageChange.value, email.value, userId])
+            [nameChange.value, lastNameChange.value, ageChange.value, emailChange.value, userId])
             .then(function (data){
                 alert('Bevestigd!')
                 console.log(data)
@@ -36,7 +37,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const biografie = document.querySelector(".bio-text");
     document.querySelector(".edit-icon").addEventListener("click", function (){
-        FYSCloud.API.queryDatabase("UPDATE user SET biografie=? WHERE id=?", [biografie.value, userId])
+        FYSCloud.API.queryDatabase("UPDATE user SET bio=? WHERE id=?", [biografie.value, userId])
             .then(function (edit){
                 alert("Biografie is aangepast!")
                 console.log(edit)
@@ -75,7 +76,7 @@ document.addEventListener("DOMContentLoaded", function () {
             .then(function (data) {
                 FYSCloud.API.uploadFile("profiel-"+userId+".png", data.url, true)
                     .then(function (data1) {
-                    FYSCloud.API.queryDatabase("UPDATE user SET image =? WHERE id =?",[data1, userId])
+                    FYSCloud.API.queryDatabase("UPDATE user SET profile_picture =? WHERE id =?",[data1, userId])
                         .then(function (data2){
                             console.log(data2)
                         }).catch(function (reason2){
