@@ -62,7 +62,7 @@
         <img src="assets/img/biografie.png" alt="biografie" class="bio-icon">
         <article class="bio">
             <button class="edit-icon">
-                <i class="fa fa-check"></i>
+                <i class="fa-solid fa-circle-chevron-down"></i>
             </button>
             <label>
                 <textarea class="bio-text" maxlength="250">Vul hier u biografie in. Klaar? klik dan op de check knop.</textarea>
@@ -70,17 +70,27 @@
         </article>
         <!-- interesses informatie -->
         <div class="interesse-cage">
-            <img src="assets/img/edit-icon.png" alt="edit icoon" class="edit-icon2">
+                <i id="myBtn" class="fa-sharp fa-solid fa-pen-to-square edit-icon2"></i>
+            <!-- The Modal -->
+            <div id="myModal" class="modal">
+                <!-- Modal content -->
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h4>Kies u interesses.</h4>
+                    <button class="confirm">Confirm</button>
+                </div>
+            </div>
             <h5 class="Interesses">Interesses</h5>
             <hr>
             <ul>
-                <li class="lijst">Zonnen</li>
-                <li class="lijst">Zwemmen</li>
-                <li class="lijst">Wandelingen in een park</li>
                 <li class="lijst">Musea</li>
+                <li class="lijst">Wandelen</li>
+                <li class="lijst">Dieren</li>
+                <li class="lijst">Sport</li>
             </ul>
         </div>
     </section>
+
 
     <!-- RECHTER SECTION -->
     <section>
@@ -99,7 +109,17 @@
 
             <input type="submit" value="Bevestig" id="button-change" class="button">
         </div>
-    </section>
+        </section>
 </main>
 </body>
 </html>
+<!--<option id="interestChange">Zwemmen</option>-->
+<!--<option id="interestChange-2">Musea</option>-->
+<!--<option selected id="interestChange-3">Wandelingen</option>-->
+<!--<option id="interestChange-4">Sport</option>-->
+<!--<option id="interestChange-5">Sport</option>-->
+<!--<option id="interestChange-6">Sport</option>-->
+<!--<option id="interestChange-7">Sport</option>-->
+<!--<option id="interestChange-8">Sport</option>-->
+<!--<option id="interestChange-9">Sport</option>-->
+<!--<option id="interestChange-10">Sport</option>-->

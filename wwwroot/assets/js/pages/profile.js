@@ -27,6 +27,7 @@ document.addEventListener("DOMContentLoaded", function () {
         FYSCloud.API.queryDatabase("UPDATE user SET name =?, last_name =?, birth =?, email =? WHERE id =?",
             [nameChange.value, lastNameChange.value, ageChange.value, email.value, userId])
             .then(function (data){
+                alert('Bevestigd!')
                 console.log(data)
             }).catch(function (reason){
                 console.log(reason)
@@ -91,6 +92,42 @@ document.addEventListener("DOMContentLoaded", function () {
             console.log(reason);
             });
     });
+    // Get the modal
+    let modal = document.getElementById("myModal");
+
+// Get the button that opens the modal
+    let btn = document.getElementById("myBtn");
+
+// Get the <span> element that closes the modal
+    let span = document.getElementsByClassName("close")[0];
+
+// When the user clicks on the button, open the modal
+    btn.onclick = function() {
+        modal.style.display = "block";
+    }
+
+// When the user clicks on <span> (x), close the modal
+    span.onclick = function() {
+        modal.style.display = "none";
+    }
+
+// When the user clicks anywhere outside of the modal, close it
+    window.onclick = function(event) {
+        if (event.target === modal) {
+            modal.style.display = "none";
+        }
+    }
+
+
+    // const down = document.getElementsByTagName("option")
+    // FYSCloud.API.queryDatabase("SELECT name FROM interest ")
+    //     .then(function (data){
+    //         const up = data[0];
+    //         down.innerHTML = up["name"]
+    //     }).catch(function (reason){
+    //         console.log(reason)
+    // })
+
 
     // Functie voor de foto preview
     function updateProfielPreview(url) {
@@ -101,6 +138,57 @@ document.addEventListener("DOMContentLoaded", function () {
             previewElement.style.display = "none";
         }
     }
+
+    // const nomba1 = document.querySelector("#interest1")
+    // const options = ['herfst', 'zomer', 'lente'];
+    // options.forEach((element, key) =>{
+    //     if (element === 'herfst') {
+    //         nomba1[key] = new Option(element, nomba1.options.length, false, false);
+    //     }
+    //     if (element === 'zomer') {
+    //         nomba1[key] = new Option(element, s.options.length, true, false); // Will add the "selected" attribute
+    //     }
+    //     if (element === 'lente') {
+    //         nomba1[key] = new Option(element, s.options.length, false, true); // Just will be selected in "view"
+    //     }
+    // });
+
+
+
+
+
+
+
+    //Multiple options dropdown
+    // const optionMenu = document.querySelector(".select-menu")
+    // const selectBtn = optionMenu.querySelector(".select-btn")
+    // const options = optionMenu.querySelectorAll(".option")
+    // const sBtn_text = optionMenu.querySelector(".sBtn-text");
+    //
+    // selectBtn.addEventListener("click", function (){
+    //     optionMenu.classList.toggle("active")
+    //
+    // }
+    // );
+    // options.forEach((option) => {
+    //     option.addEventListener("click", () => {
+    //         sBtn_text.innerText = option.querySelector(".option-text").innerText;
+    //
+    //         optionMenu.classList.remove("active");
+    //     });
+    // });
+
+
+
+
+
+    // for (let i=0; i<1; i++){
+    //     FYSCloud.Utils.FetchAndParseHtml("assets/templates/profileTemplate.html")
+    //         .then(function (xhtml){
+    //             const interestCard = xhtml[0];
+    //
+    //         })
+    // }
 
 
 
