@@ -170,6 +170,10 @@ function passwordChange() {
     });
 }
 
+/**
+ * Je krijgt een mail met je speciale code binnen.
+ * @param specialCode
+ */
 function sendEmail(specialCode) {
     let passwordChangeMail = document.getElementById('mailForget').value;
 

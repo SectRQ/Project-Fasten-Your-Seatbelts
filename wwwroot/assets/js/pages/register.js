@@ -3,7 +3,8 @@ document.addEventListener("DOMContentLoaded", function () {
     passwordEye2();
     registreerProces();
     generateRandomNumber()
-    createUser()
+    sendEmail();
+    createUser();
 })
 
 /**
@@ -129,35 +130,14 @@ function registreerProces() {
                 naam: naam, achternaam: achternaam, email: email, wachtwoord: wachtwoord,
                 provincie: provincie, birthday: geboorteDatum, specialCode: generateRandomNumber()
             };
+
+            // Insert Query met de fyscloud querydatabase
             createUser(user);
 
             if (email || naam || achternaam || wachtwoord || wachtwoordRepeat || geboorteDatum) {
-                alert("Verifieer uw account via uw mail");
-
-                // Insert Query met de fyscloud querydatabase
-
-                // email verzenden
-                FYSCloud.API.sendEmail({
-                    from: {
-                        name: "CorWithMe",
-                        address: "group@fys.cloud"
-                    },
-                    to: [
-                        {
-                            name: naam,
-                            address: email,
-                        }
-                    ],
-                    subject: "RE: Verifieer uw account",
-                    html: `<h2>Beste ${naam},</h2> <h4>fijn dat je bij ons een account wilt aanmaken! <br> klik op deze </h4>
-<h3><a href="http://localhost:63342/CorWithMe/FYS/wwwroot/verify.html?_ijt=r4kn0h11hmdumnjaqvu6lgl2ji?code=JK3S12IW">
-LINK</a></h3>
-<h4>en bevestig uw account!</h4> Namens, CorWithMe`,
-                }).then(function (data) {
-                    console.log(data);
-                }).catch(function (err) {
-                    console.log(err);
-                });
+                alert("U kunt optioneel uw account verifiëren via uw mail.");
+                sendEmail(naam, email);
+                goToOtherPage();
             }
         }).catch(function (reason) {
             console.log(reason);
@@ -169,4 +149,36 @@ function generateRandomNumber() {
     let minm = 100000;
     let maxm = 999999;
     return Math.floor(Math.random() * (maxm - minm + 1)) + minm;
+}
+
+/**
+ * Email verzenden
+ * @see email wanneer inloggen
+ */
+function sendEmail(naam, email) {
+    FYSCloud.API.sendEmail({
+        from: {
+            name: "CorWithMe",
+            address: "group@fys.cloud"
+        },
+        to: [
+            {
+                name: naam,
+                address: email,
+            }
+        ],
+        subject: "RE: Verifieer uw account",
+        html: `<h2>Beste ${naam},</h2> <h4>fijn dat je bij ons een account wilt aanmaken! <br> klik op deze </h4>
+<h3><a href="http://localhost:63342/CorWithMe/FYS/wwwroot/verify.html?_ijt=r4kn0h11hmdumnjaqvu6lgl2ji?code=JK3S12IW">
+LINK</a></h3>
+<h4>en bevestig uw account!</h4> Namens, CorWithMe`,
+    }).then(function (data) {
+        console.log(data);
+    }).catch(function (err) {
+        console.log(err);
+    });
+}
+
+function goToOtherPage() {
+    FYSCloud.URL.redirect("login.html");
 }
