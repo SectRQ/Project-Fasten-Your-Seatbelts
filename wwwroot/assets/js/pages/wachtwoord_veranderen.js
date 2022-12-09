@@ -58,7 +58,7 @@ function changePasswoord() {
             console.log(data);
 
             FYSCloud.API.queryDatabase(
-                "UPDATE User SET password = ? WHERE email = ?",
+                "UPDATE User SET password = MD5(?) WHERE email = ?",
                 [passwordValue, mail]
             ).then(function (data) {
                 alert("Uw wachtwoord is succesvol veranderd!")
