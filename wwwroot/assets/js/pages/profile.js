@@ -92,6 +92,9 @@ document.addEventListener("DOMContentLoaded", function () {
             console.log(reason);
             });
     });
+    // document.querySelector('.btn-friend').addEventListener('click', function (){
+    // })
+
     // Get the modal
     let modal = document.getElementById("myModal");
 
