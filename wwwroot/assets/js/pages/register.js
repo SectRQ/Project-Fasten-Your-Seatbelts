@@ -173,7 +173,7 @@ function sendEmail(naam, email) {
 LINK</a></h3>
 <h4>en bevestig uw account!</h4> Namens, CorWithMe`,
     }).then(function (data) {
-        console.log(data);
+        console.log(dta);
     }).catch(function (err) {
         console.log(err);
     });

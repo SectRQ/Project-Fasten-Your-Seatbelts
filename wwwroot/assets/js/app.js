@@ -208,6 +208,10 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     document.querySelector("#localizationLanguageSwitch").value = initialLanguage;
 
+    document.querySelector(".logout-btn").addEventListener("click", function (e) {
+        FYSCloud.Session.remove("userId");
+        FYSCloud.URL.redirect("login.html");
+    })
     document.querySelector("#localizationLanguageSwitch").addEventListener("change", function () {
         FYSCloud.Localization.switchLanguage(this.value);
         FYSCloud.Session.set("language", this.value);
