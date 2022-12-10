@@ -779,39 +779,6 @@ iconen onder elkaar zetten
 
 
 
-.openBtn {
-    display: flex;
-    justify-content: left;
-}
-.openButton {
-    border: none;
-    background-color: #1c87c9;
-    color: white;
-    padding: 14px 20px;
-    cursor: pointer;
-    position: fixed;
-}
-.Popup {
-    position: relative;
-    text-align: center;
-    width: 100%;
-}
-.formPopup {
-
-    display: none;
-    position: fixed;
-    left: 50%;
-    top: 20%;
-    transform: translate(-50%, 5%);
-    border: 3px solid lightslategrey;
-    z-index: 99;
-}
-.formContainer {
-    max-width: 300px;
-    padding: 20px;
-    background-color: #fff;
-}
-
 
 
 .btn-cancel {
@@ -846,6 +813,43 @@ iconen onder elkaar zetten
 
 
 
+#notification-area {
+    position:fixed;
+    top:0px;
+    right:10px;
+    width:250px;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    z-index: 100;
+}
+#notification-area .notification {
+    position:relative;
+    padding:15px 10px;
+    background:#111;
+    color:#f5f5f5;
+    font-family:"Raleway";
+    font-size:14px;
+    font-weight:600;
+    border-radius:5px;
+    margin:5px 0px;
+    opacity:0;
+    left:20px;
+    animation:showNotification 500ms ease-in-out forwards;
+
+}
+@keyframes showNotification {
+    to {
+        opacity:1;
+        left:0px;
+
+    }
+}
+#notification-area .notification.success {
+    background:#389838;
+
+}
 
 
 
