@@ -1,17 +1,8 @@
 document.addEventListener("DOMContentLoaded", async function () {
-    // Voeg footer toe
-    FYSCloud.Utils.fetchAndParseHtml("_footer.html")
-        .then(function (data) {
-            const firstElement = data[0];
+    let path = window.location.pathname;
 
-            checkLoggedIn(firstElement);
-
-            document.body.appendChild(firstElement);
-        });
-
-    // Voeg header toe
-    if (FYSCloud.Session.get("userId")) {
-        let authHeader = FYSCloud.Utils.fetchAndParseHtml("_auth_header.html")
+    if (path.includes("admin")) {
+        FYSCloud.Utils.fetchAndParseHtml("_sidebar.html")
             .then(function (data) {
                 const firstElement = data[0];
 
@@ -20,17 +11,48 @@ document.addEventListener("DOMContentLoaded", async function () {
                 document.body.insertBefore(firstElement, document.body.firstChild);
             })
 
-        await authHeader;
+        FYSCloud.Utils.fetchAndParseHtml("_admin_footer.html")
+            .then(function (data) {
+                const firstElement = data[0];
+
+                checkLoggedIn(firstElement);
+
+                document.body.appendChild(firstElement);
+            });
     } else {
-        let header = FYSCloud.Utils.fetchAndParseHtml("_header.html")
+        // Voeg footer toe
+        FYSCloud.Utils.fetchAndParseHtml("_footer.html")
             .then(function (data) {
                 const firstElement = data[0];
 
                 checkLoggedIn(firstElement);
 
-                document.body.insertBefore(firstElement, document.body.firstChild);
-            })
-        await header;
+                document.body.appendChild(firstElement);
+            });
+
+        // Voeg header toe
+        if (FYSCloud.Session.get("userId")) {
+            let authHeader = FYSCloud.Utils.fetchAndParseHtml("_auth_header.html")
+                .then(function (data) {
+                    const firstElement = data[0];
+
+                    checkLoggedIn(firstElement);
+
+                    document.body.insertBefore(firstElement, document.body.firstChild);
+                })
+
+            await authHeader;
+        } else {
+            let header = FYSCloud.Utils.fetchAndParseHtml("_header.html")
+                .then(function (data) {
+                    const firstElement = data[0];
+
+                    checkLoggedIn(firstElement);
+
+                    document.body.insertBefore(firstElement, document.body.firstChild);
+                })
+            await header;
+        }
     }
 
     let logoutBtn = document.querySelector(".logout-btn");
