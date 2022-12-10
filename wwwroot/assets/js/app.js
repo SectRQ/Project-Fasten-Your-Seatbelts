@@ -1,17 +1,8 @@
 document.addEventListener("DOMContentLoaded", async function () {
-    // Voeg footer toe
-    FYSCloud.Utils.fetchAndParseHtml("_footer.html")
-        .then(function (data) {
-            const firstElement = data[0];
+    let path = window.location.pathname;
 
-            checkLoggedIn(firstElement);
-
-            document.body.appendChild(firstElement);
-        });
-
-    // Voeg header toe
-    if (FYSCloud.Session.get("userId")) {
-        let authHeader = FYSCloud.Utils.fetchAndParseHtml("_auth_header.html")
+    if (path.includes("admin")) {
+        FYSCloud.Utils.fetchAndParseHtml("_sidebar.html")
             .then(function (data) {
                 const firstElement = data[0];
 
@@ -20,17 +11,48 @@ document.addEventListener("DOMContentLoaded", async function () {
                 document.body.insertBefore(firstElement, document.body.firstChild);
             })
 
-        await authHeader;
+        FYSCloud.Utils.fetchAndParseHtml("_admin_footer.html")
+            .then(function (data) {
+                const firstElement = data[0];
+
+                checkLoggedIn(firstElement);
+
+                document.body.appendChild(firstElement);
+            });
     } else {
-        let header = FYSCloud.Utils.fetchAndParseHtml("_header.html")
+        // Voeg footer toe
+        FYSCloud.Utils.fetchAndParseHtml("_footer.html")
             .then(function (data) {
                 const firstElement = data[0];
 
                 checkLoggedIn(firstElement);
 
-                document.body.insertBefore(firstElement, document.body.firstChild);
-            })
-        await header;
+                document.body.appendChild(firstElement);
+            });
+
+        // Voeg header toe
+        if (FYSCloud.Session.get("userId")) {
+            let authHeader = FYSCloud.Utils.fetchAndParseHtml("_auth_header.html")
+                .then(function (data) {
+                    const firstElement = data[0];
+
+                    checkLoggedIn(firstElement);
+
+                    document.body.insertBefore(firstElement, document.body.firstChild);
+                })
+
+            await authHeader;
+        } else {
+            let header = FYSCloud.Utils.fetchAndParseHtml("_header.html")
+                .then(function (data) {
+                    const firstElement = data[0];
+
+                    checkLoggedIn(firstElement);
+
+                    document.body.insertBefore(firstElement, document.body.firstChild);
+                })
+            await header;
+        }
     }
 
     let logoutBtn = document.querySelector(".logout-btn");
@@ -102,18 +124,25 @@ document.addEventListener("DOMContentLoaded", async function () {
             }, login_trouble: {
                 nl: "Wat moet ik doen als ik niet kan inloggen?", en: "What should I do if I cannot log in?"
             }, login_trouble_text: {
-                nl: "Als u niet kunt inloggen, bestaat de mogelijkheid om via het knopje vergeten in te loggen uw " + "wachtwoord te wijzigen. Zo niet kunt u ons bereiken via het contactformulier, of eventueel ons bellen.",
-                en: "If you cannot log in, you can use the button to forget to log in change password. If not, you can " + "reach us via the contact form, or possibly us to call."
+                nl: "Als u niet kunt inloggen, bestaat de mogelijkheid om via het knopje vergeten in te loggen uw " +
+                    "wachtwoord te wijzigen. Zo niet kunt u ons bereiken via het contactformulier, of eventueel ons bellen.",
+                en: "If you cannot log in, you can use the button to forget to log in change password. If not, you can " +
+                    "reach us via the contact form, or possibly us to call."
             }, change_profile: {
                 nl: "Hoe pas ik mijn profiel aan?", en: "How do I adjust my profile?"
             }, change_profile_text: {
-                nl: "U kunt via het knopje bewerken aanpassingen maken aan uw profielpagina. Deze vindt u rechtsboven in" + "het scherm. Zo niet kunt u ons bereiken via het contactformulier, of eventueel ons bellen.",
-                en: "You can make adjustments to your profile page via the edit button. You will find this in the top " + "right in the screen. If not, you can reach us via the contact form, or call us."
+                nl: "U kunt via het knopje bewerken aanpassingen maken aan uw profielpagina. Deze vindt u rechtsboven in"
+                    + "het scherm. Zo niet kunt u ons bereiken via het contactformulier, of eventueel ons bellen.",
+                en: "You can make adjustments to your profile page via the edit button. You will find this in the top "
+                    + "right in the screen. If not, you can reach us via the contact form, or call us."
             }, report: {
                 nl: "Hoe rapporteer ik een reiziger", en: "How do I report a traveler"
             }, report_text: {
-                nl: "U kunt simpelweg via de profiel van de ongepast gedrag vertonende reiziger deze rapporteren" + "dank kijken wij naar de situatie. Zo niet kunt u ons bereiken via het contactformulier, " + "of eventueel ons bellen.",
-                en: "You can simply report the inappropriate behavior via the profile of the traveler, thanks" + "we look at the situation. If not, you can reach us via the contact form, or possibly" + "to call."
+                nl: "U kunt simpelweg via de profiel van de ongepast gedrag vertonende reiziger deze rapporteren"
+                    + "dank kijken wij naar de situatie. Zo niet kunt u ons bereiken via het contactformulier, "
+                    + "of eventueel ons bellen.",
+                en: "You can simply report the inappropriate behavior via the profile of the traveler, thanks"
+                    + "we look at the situation. If not, you can reach us via the contact form, or possibly" + "to call."
             },
         }, travelers: {
             search_btn: {
@@ -123,47 +152,67 @@ document.addEventListener("DOMContentLoaded", async function () {
             header: {
                 nl: "Over ons", en: "About us"
             }, p1: {
-                nl: "Wij van CorWithMe zijn hier om u een reisgenoot te laten vinden. Bij ons kunt u op een" + "vertrouwlijke en een veilige manier mensen contacteren",
-                en: "We at CorWithMe are here to help you find a travel companion. With us you can" + "confidential and secure way of contacting people"
+                nl: "Wij van CorWithMe zijn hier om u een reisgenoot te laten vinden. Bij ons kunt u op een" +
+                    "vertrouwlijke en een veilige manier mensen contacteren",
+                en: "We at CorWithMe are here to help you find a travel companion. With us you can" +
+                    "confidential and secure way of contacting people"
             }, p2: {
-                nl: "U kunt op basis van uw interesses matches vinden van mensen waarmee u op reis zou kunnen gaan. U kunt de" + "reiziger heel gemakkelijk contacteren.",
-                en: "You can find matches of people you could travel with based on your interests. You can use the" + "traveler very easy to contact."
+                nl: "U kunt op basis van uw interesses matches vinden van mensen waarmee u op reis zou kunnen gaan. U kunt de" +
+                    "reiziger heel gemakkelijk contacteren.",
+                en: "You can find matches of people you could travel with based on your interests. You can use the" +
+                    "traveler very easy to contact."
             }, p3: {
-                nl: "Onze doel is om u een zo prettig mogelijk ervaring aan te bieden via onze website. U kan dus een" + "reisgenoot vinden om mee op reis te gaan. Je reist namelijk het aller liefst met " + "een ander want ze zeggen namelijk: “Het is niet waar u heen gaat, het is wie u naast u heeft.",
-                en: "Our goal is to offer you the most pleasant experience possible through our website. So you can have one" + "Find a travel companion to go on a trip with. You prefer to travel with someone else because they" + "saying, “It's not where you go, it's who you have beside you."
+                nl: "Onze doel is om u een zo prettig mogelijk ervaring aan te bieden via onze website. U kan dus een" +
+                    "reisgenoot vinden om mee op reis te gaan. Je reist namelijk het aller liefst met " +
+                    "een ander want ze zeggen namelijk: “Het is niet waar u heen gaat, het is wie u naast u heeft.",
+                en: "Our goal is to offer you the most pleasant experience possible through our website. So you can have one"
+                    + "Find a travel companion to go on a trip with. You prefer to travel with someone else because they"
+                    + "saying, “It's not where you go, it's who you have beside you."
             }
         }, contact: {
             q1: {
                 nl: "Wat moet ik doen als ik niet kan inloggen?", en: "What should I do if I cannot log in?"
             }, q1_text: {
-                nl: "Als u niet kunt inloggen, bestaat de mogelijkheid om via het knopje vergeten in te loggen uw " + "wachtwoord te wijzigen. Zo niet kunt u Ons bereiken via het contactformulier, of eventueel ons bellen.",
-                en: "If you cannot log in, you can change your password via the forgot to log in button. If not, " + "you can reach Us via the contact form, or call Us if necessary."
+                nl: "Als u niet kunt inloggen, bestaat de mogelijkheid om via het knopje vergeten in te loggen uw " +
+                    "wachtwoord te wijzigen. Zo niet kunt u Ons bereiken via het contactformulier, of eventueel ons bellen.",
+                en: "If you cannot log in, you can change your password via the forgot to log in button. If not, " +
+                    "you can reach Us via the contact form, or call Us if necessary."
             }, q2: {
                 nl: "Hoe kun je een reiziger berichten?", en: "How can you message a traveler?"
             }, q2_text: {
-                nl: "Als u naar uw profielfoto gaat kunt u zien dat er een chatfunctie is. Deze kunt u gebruiken. " + "Zo niet kunt u Ons bereiken via het contactformulier, of eventueel ons bellen.",
-                en: "Als u naar uw profielfoto gaat kunt u zien dat er een chatfunctie is. Deze kunt u gebruiken. " + "Zo niet kunt u Ons bereiken via het contactformulier, of eventueel ons bellen."
+                nl: "Als u naar uw profielfoto gaat kunt u zien dat er een chatfunctie is. Deze kunt u gebruiken. " +
+                    "Zo niet kunt u Ons bereiken via het contactformulier, of eventueel ons bellen.",
+                en: "If you go to your profile picture you can see that there is a chat function. You can use these. " +
+                    "If not, you can reach Us via the contact form, or call Us if necessary."
             }, q3: {
                 nl: "Hoe pas ik mijn profiel aan?", en: "How do I adjust my profile?"
             }, q3_text: {
-                nl: "U kunt via het knopje bewerken aanpassingen maken aan uw profielpagina. Deze vindt u rechtsboven " + "in het scherm. Zo niet kunt u Ons bereiken via het contactformulier, of eventueel ons bellen.",
-                en: "You can make adjustments to your profile page via the edit button. You will find this at the top " + "right of the screen. If not, you can reach Us via the contact form, or call Us if necessary."
+                nl: "U kunt via het knopje bewerken aanpassingen maken aan uw profielpagina. Deze vindt u rechtsboven " +
+                    "in het scherm. Zo niet kunt u Ons bereiken via het contactformulier, of eventueel ons bellen.",
+                en: "You can make adjustments to your profile page via the edit button. You will find this at the top " +
+                    "right of the screen. If not, you can reach Us via the contact form, or call Us if necessary."
             }, q4: {
                 nl: "Hoe verander ik mijn wachtwoord?", en: "How do I change my password?"
             }, q4_text: {
-                nl: "U kunt uw wachtwoord veranderen via de registreer pagina. Komt u er niet uit? " + "Dan kunt u ons bereiken via het contactformulier",
-                en: "You can change your password via the register page. Can't figure it out? Then you can reach " + "us via the contact form"
+                nl: "U kunt uw wachtwoord veranderen via de registreer pagina. Komt u er niet uit? " +
+                    "Dan kunt u ons bereiken via het contactformulier",
+                en: "You can change your password via the register page. Can't figure it out? Then you can reach " +
+                    "us via the contact form"
             }, q5: {
                 nl: "Wat moet ik doen als ik geen reizigers partner kan vinden voor mij",
                 en: "What should I do if I can't find a traveler partner for me"
             }, q5_text: {
-                nl: "U kunt via het filterprogramma precies vinden wat voor reisgenoot u zoekt. Als u er niet uitkomt " + "kunt u ons altijd bereiekn via het contactformulier of ons eventueel bellen.",
-                en: "You can use the filter program to find exactly what kind of travel companion you are looking for. " + "If you are unable to find a solution, you can always reach us via the contact form or call us."
+                nl: "U kunt via het filterprogramma precies vinden wat voor reisgenoot u zoekt. Als u er niet uitkomt " +
+                    "kunt u ons altijd bereiekn via het contactformulier of ons eventueel bellen.",
+                en: "You can use the filter program to find exactly what kind of travel companion you are looking for. " +
+                    "If you are unable to find a solution, you can always reach us via the contact form or call us."
             }, q6: {
                 nl: "Hoe gaat het systeem om met mijn privacy?", en: "How does the system handle my privacy?"
             }, q6_text: {
-                nl: "Het systeem zorgt ervoor dat uw privé ten strengste bewaakt wordt en niet wordt vrijgegeven. " + "Dit kunt u ook terugvingden in de user agreement. Mocht dit niet lukken kunt u ons altijd bereiekn " + "via het contactformulier of ons eventueel bellen.",
-                en: "The system ensures that your private information is strictly guarded and not disclosed. " + "You can also find this in the user agreement. If this does not work, you can always reach us " + "via the contact form or call us."
+                nl: "Het systeem zorgt ervoor dat uw privé ten strengste bewaakt wordt en niet wordt vrijgegeven. " +
+                    "Dit kunt u ook terugvingden in de user agreement. Mocht dit niet lukken kunt u ons altijd bereiekn " + "via het contactformulier of ons eventueel bellen.",
+                en: "The system ensures that your private information is strictly guarded and not disclosed. " +
+                    "You can also find this in the user agreement. If this does not work, you can always reach us " + "via the contact form or call us."
             }, name: {
                 nl: "Naam", en: "Name"
             }, message: {
@@ -195,7 +244,16 @@ document.addEventListener("DOMContentLoaded", async function () {
                 nl: "Vindt uw reisgenoot met CorWithMe en", en: "Find your travel companion with CorWithMe and"
             }, subheader_2: {
                 nl: "geniet van een vakantie vol met gezelschap.", en: "enjoy a holiday full of company."
-            }, login: {
+            },
+            instruction: {
+                nl: "Vul uw mail in en verander <br> uw wachtwoord via uw mail.",
+                en: "Enter your e-mail and change <br> your password via your e-mail."
+            },
+            send: {
+                nl: "Versturen",
+                en: "send"
+            },
+            login: {
                 nl: "Log in", en: "Login"
             }, signup: {
                 nl: "Aanmelden", en: "Sign up"

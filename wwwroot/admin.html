@@ -10,15 +10,15 @@
 
     <!-- Javascript -->
     <script src="https://cdn.fys.cloud/fyscloud/0.0.4/fyscloud.min.js"></script>
-    <script src="assets/js/config.js"></script>
+    <script src="assets/js/config.dev.js"></script>
     <script src="assets/js/app.js"></script>
     <script src="assets/js/pages/admin.js"></script>
 </head>
 <body>
-<div class="sidebar shadow-sm">
-    <a class="active" href="/">Statistieken</a>
-    <a href="#">Moderators</a>
-</div>
+<!--<div class="sidebar shadow-sm">-->
+<!--    <a class="active" href="/">Statistieken</a>-->
+<!--    <a href="#">Moderators</a>-->
+<!--</div>-->
 <main class="content">
     <section class="grid-container mini-stats">
         <article class="statistic shadow-sm">
@@ -40,22 +40,21 @@
             </header>
         </article>
         <article class="statistic shadow-sm">
-            <figure>
-                <img src="assets/img/email.png" alt="Oog" width="30">
-            </figure>
-            <header>
-                <h6>Berichten</h6>
-                <p>112.000</p>
-            </header>
+            <a href="admin_messages.html">
+                <figure>
+                    <img src="assets/img/email.png" alt="Oog" width="30">
+                </figure>
+                <header>
+                    <h6>Berichten</h6>
+                    <p class="total_messages">112.000</p>
+                </header>
+            </a>
         </article>
     </section>
     <section class="grid-container chart shadow-sm">
         <div id="piechart" style="height: 500px; width: 1000px"></div>
     </section>
 </main>
-<footer class="text-center">
-    Made by Corwithme
-</footer>
 
 <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
 <script type="text/javascript">
