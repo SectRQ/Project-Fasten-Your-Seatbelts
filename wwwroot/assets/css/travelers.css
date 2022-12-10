@@ -779,6 +779,74 @@ iconen onder elkaar zetten
 
 
 
+.openBtn {
+    display: flex;
+    justify-content: left;
+}
+.openButton {
+    border: none;
+    background-color: #1c87c9;
+    color: white;
+    padding: 14px 20px;
+    cursor: pointer;
+    position: fixed;
+}
+.Popup {
+    position: relative;
+    text-align: center;
+    width: 100%;
+}
+.formPopup {
+
+    display: none;
+    position: fixed;
+    left: 50%;
+    top: 20%;
+    transform: translate(-50%, 5%);
+    border: 3px solid lightslategrey;
+    z-index: 99;
+}
+.formContainer {
+    max-width: 300px;
+    padding: 20px;
+    background-color: #fff;
+}
+
+
+
+.btn-cancel {
+    width: 65%;
+    background: #0071C2;
+    color: white;
+    padding: 10px;
+    margin-left: 5px;
+    font-size: 150%;
+}
+
+.btn-cancel:hover {
+
+
+    text-shadow: 0px 0px 6px rgba(255, 255, 255, 1);
+    -webkit-box-shadow: 0px 5px 4px -10px rgba(0, 0, 0, 0.57);
+    -moz-box-shadow: 0px 5px 4px -10px rgba(0, 0, 0, 0.57);
+    transition: all 0.4s ease 0s;
+}
+
+
+.btn-cancel:active {
+    transform: scale(0.98);
+    box-shadow: 3px 2px 22px 1px rgba(0, 0, 0, 0.24);
+}
+
+
+
+.openButton:hover {
+    opacity: 1;
+}
+
+
+
+
 
 
 

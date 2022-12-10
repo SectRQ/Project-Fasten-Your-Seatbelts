@@ -12,9 +12,11 @@
     <!-- css tags-->
     <link rel="stylesheet" href="assets/css/default.css">
     <link rel="stylesheet" href="assets/css/travelers.css">
+    <link rel="stylesheet" href="assets/css/verifyVriendschapverstuur.css">
+
 
     <script src="https://cdn.fys.cloud/fyscloud/0.0.4/fyscloud.min.js"></script>
-    <script src="assets/js/config.js"></script>
+    <script src="assets/js/config.dev.js"></script>
     <script src="assets/js/app.js"></script>
     <script src="assets/js/pages/travelers.js" type="text/javascript"></script>
 
@@ -25,12 +27,12 @@
 <main class="s-container">
     <aside class="sidebar">
         <!-- <form method="post" id="form"> -->
-        <form name="myForm" onsubmit="return validateForm()" method="post">
+        <form>
             <article class="search">
                 <!--Searchbox-->
                 <article>
                     <i class="fas fa-search"></i>
-                    <input type="text" name="name" id="search-item" 
+                    <input type="text" name="name" id="search-item"
                            placeholder="Zoek namen bijv. Hendrik Jong" data-search>
 
                 </article>
@@ -38,7 +40,7 @@
                 <button data-translate="travelers.search_btn" class="btn btn-search" id="btn-search">Zoeken</button>
             </article>
         </form>
-        <form method="post" id="form">
+        <form>
 
             <!--Checkbox voor interesses-->
             <article class="checkboxAlle"></article>
@@ -63,45 +65,60 @@
                     </div>
                 </div>
             </article>
-            <button data-translate="travelers.search_btn" type="submit" class="btn btn-submit" id="searchFilter">Zoeken</button>
+            <button data-translate="travelers.search_btn" type="submit" class="btn btn-submit" id="searchFilter">
+                Zoeken
+            </button>
         </form>
     </aside>
 
 
-    <article class="grid-container" data-user-cards-container></article>
+    <section>
+        <div class="Popup">
+            <div class="formPopup" id="popupForm">
+                <form class="formContainer">
+                    <h2>Verzonden</h2>
+                    <h3>Uw Vriendschap verzoek is succesvol verzonden. </h3>
+                    <button type="button" class="btn-cancel" onclick="closeForm()">Terug</button>
+                </form>
+            </div>
+        </div>
+        <article class="grid-container">
+        </article>
 
 
-    <!--Pagination-->
 
-    <!--
-             <a href="javascript:prevPage()" id="btn_prev">Prev</a>
-    -->
-    <!--
+        <!--Pagination-->
+
+        <!--
+                 <a href="javascript:prevPage()" id="btn_prev">Prev</a>
+        -->
+        <!--
+                <a href="javascript:nextPage()" id="btn_next">Next</a>
+        -->
+        <!-- page: <span id="page"></span>-->
+
+
+        <!--<div class="pagination">-->
+
+        <!--<li  class="page-item previous-page disable"><a href="javascript:prevPage()" id="btn_prev">Prev</a></li>
+        <li class="page-item current-page active"><a class="page-link" href="#">1</a></li>
+        <li class="page-item current-page "><a class="page-link" href="#">2</a></li>
+        <li class="page-item current-page "><a class="page-link" href="#">3</a></li>
+        <li class="page-item current-page "><a class="page-link" href="#">4</a></li>
+        <li class="page-item current-page"><a class="page-link" href="#">5</a></li>
+        <li class="page-item current-page"><a class="page-link" href="#">6</a></li>
+        <li class="page-item dots"><a class="page-link" href="#">...</a></li>
+        <li class="page-item current-page"><a class="page-link" href="#">10</a></li>
+        <li class="page-item next-page"><a href="javascript:nextPage()" id="btn_next">Next</a></li>-->
+
+        <!-- </div>-->
+        <!--       <a href="javascript:prevPage()" id="btn_prev">Prev</a>
             <a href="javascript:nextPage()" id="btn_next">Next</a>
-    -->
-    <!-- page: <span id="page"></span>-->
-
-
-    <!--<div class="pagination">-->
-
-    <!--<li  class="page-item previous-page disable"><a href="javascript:prevPage()" id="btn_prev">Prev</a></li>
-    <li class="page-item current-page active"><a class="page-link" href="#">1</a></li>
-    <li class="page-item current-page "><a class="page-link" href="#">2</a></li>
-    <li class="page-item current-page "><a class="page-link" href="#">3</a></li>
-    <li class="page-item current-page "><a class="page-link" href="#">4</a></li>
-    <li class="page-item current-page"><a class="page-link" href="#">5</a></li>
-    <li class="page-item current-page"><a class="page-link" href="#">6</a></li>
-    <li class="page-item dots"><a class="page-link" href="#">...</a></li>
-    <li class="page-item current-page"><a class="page-link" href="#">10</a></li>
-    <li class="page-item next-page"><a href="javascript:nextPage()" id="btn_next">Next</a></li>-->
-
-    <!-- </div>-->
-    <!--       <a href="javascript:prevPage()" id="btn_prev">Prev</a>
-        <a href="javascript:nextPage()" id="btn_next">Next</a>
-        page: <span id="page"></span>-->
+            page: <span id="page"></span>-->
 
 
     </section>
+
     </div>
 
 </main>

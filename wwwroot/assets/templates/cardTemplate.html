@@ -18,9 +18,10 @@
 <!--        </div>-->
 <!--    </div>-->
 <!--</div>-->
+<li>
 <div class="card" id="template">
     <div class="img">
-        <img id="img" alt="Profiel" src="https://mockup-is106-4.fys.cloud/uploads/profiel.png" width="100px">
+        <img id="img" alt="Profiel">
     </div>
     <div class="card-container">
         <span class="nam1">
@@ -34,9 +35,17 @@
         </div>
         <p class="Introduction">Interesses:</p>
         <div class="buttons">
-            <button data-translate="travelers.add_friend" class="btn btn-profile-vriend" id="btn-profile-vriend"><span>Vriend+</span></button>
+           <!-- <button data-translate="travelers.add_friend" class="btn btn-profile-vriend" id="btn-profile-vriend"><span>Vriend+</span></button>
             <button data-translate="travelers.show_profile" class="btn btn-profile"><span>Profiel Inzien</span></button>
+-->
+            <div class="openBtn">
+                <button class="btn btn-profile"><span>Profiel Inzien</span></button>
+            <button  class="btn btn-profile-vriend" id="btn-profile-vriend" onclick="openForm()"><span>Vriend+</span></button>
+            </div>
+
+
         </div>
     </div>
 </div>
+</li>
 

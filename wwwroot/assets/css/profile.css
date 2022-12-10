@@ -72,7 +72,6 @@ h4{
     box-shadow: 0 0 5px;
     border-radius: 5px;
     padding: 15px;
-    margin-left: 10px;
     margin-top: 60px;
     background-color: #5FA8D3;
     width: 300px;
@@ -89,31 +88,31 @@ input {                         /* css voor binnenkant van inputs */
     margin-bottom: 16px;
     border-radius: 4px;
 }
-.dropdown{
-    position: absolute;  top: 450px; left: 1450px;
-    display: inline-block;
-    padding: 5px;
-}
-.dropdown-content{
-    display: none;
-    position: absolute; right: 245px;
-    background-color: #f9f9f9;
-    min-width: 160px;
-    padding: 12px 12px;
-    z-index: 5;
-}
-.dropdown:hover .dropdown-content{
-    display: block;
-}
-.drop-btn{
-    background-color: #003580;
-    color: white;
-    padding: 16px;
-    font-size: 16px;
-    border-radius: 10px;
-    border: none;
-    cursor: pointer;
-}
+/*.dropdown{*/
+/*    position: absolute;  top: 450px; left: 1450px;*/
+/*    display: inline-block;*/
+/*    padding: 5px;*/
+/*}*/
+/*.dropdown-content{*/
+/*    display: none;*/
+/*    position: absolute; right: 245px;*/
+/*    background-color: #f9f9f9;*/
+/*    min-width: 160px;*/
+/*    padding: 12px 12px;*/
+/*    z-index: 5;*/
+/*}*/
+/*.dropdown:hover .dropdown-content{*/
+/*    display: block;*/
+/*}*/
+/*.drop-btn{*/
+/*    background-color: #003580;*/
+/*    color: white;*/
+/*    padding: 16px;*/
+/*    font-size: 16px;*/
+/*    border-radius: 10px;*/
+/*    border: none;*/
+/*    cursor: pointer;*/
+/*}*/
 .card{
     background-color: floralwhite;
     width: 350px;
@@ -135,14 +134,14 @@ input {                         /* css voor binnenkant van inputs */
     border-radius: 5px;
 }
 
-.info-drop{
-    position:absolute;
-    left:160px;
-    top:30px;
-    color: black;
-    line-height:25px;
-    font-size:18px;
-}
+/*.info-drop{*/
+/*    position:absolute;*/
+/*    left:160px;*/
+/*    top:30px;*/
+/*    color: black;*/
+/*    line-height:25px;*/
+/*    font-size:18px;*/
+/*}*/
 .button-block{
     position: absolute;
     right: 10px;
@@ -151,12 +150,13 @@ input {                         /* css voor binnenkant van inputs */
 .button-block div{
     display: inline-block;
 }
-.confirm, .delete{
+.confirm{
     background-color: #5FA8D3;
     color: black;
     padding: 7px;
     border-radius: 2px;
     margin-right: 10px;
+    cursor: pointer;
 }
 .delete{
     border: 1px solid black;
@@ -205,19 +205,24 @@ input {                         /* css voor binnenkant van inputs */
     border-radius: 5px;
     box-shadow: 0 0 5px;
     margin-top: -40px;
+    margin-bottom: 150px;
     margin-left: -136px;
     padding: 5px;
     width: 400px;
-    height: 282px;
+    height: 265px;
     font-size: 15px;
 }
-
+select {
+    text-align: center;
+    padding: 5px;
+    font-size: larger;
+}
 .lijst {
     list-style-type: none;
     margin: 15px;
     text-align: center;
-    box-shadow: 0 0 5px;
     padding: 5px;
+    box-shadow: 0 0 5px;
     background-color: white;
 }
 hr {
@@ -329,6 +334,156 @@ hr {
     padding: 0.2em;
     height: 2em;
 }
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: hidden; /* Enable scroll if needed */
+    background-color: rgb(0,0,0); /* Fallback color */
+    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+}
+
+/* Modal Content/Box */
+.modal-content {
+    background-color: #fefefe;
+    text-align: center;
+    margin: 15% auto; /* 15% from the top and centered */
+    padding: 20px;
+    border: 1px solid #888;
+    width: 50%; /* Could be more or less, depending on screen size */
+    height: 50%;
+}
+.modal-content ul{
+    margin-top: 70px;
+    margin-bottom: 80px;
+}
+.modal-content li{
+    display: inline;
+    font-size: 20px;
+    margin: 40px;
+}
+
+/* The Close Button */
+.close {
+    color: black;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+
+
+
+/*.select-menu {*/
+/*    max-width: 330px;*/
+/*    margin: 50px auto;*/
+/*}*/
+/*.select-menu .select-btn {*/
+/*    display: flex;*/
+/*    height: 55px;*/
+/*    background: #fff;*/
+/*    padding: 20px;*/
+/*    font-size: 18px;*/
+/*    font-weight: 400;*/
+/*    border-radius: 8px;*/
+/*    align-items: center;*/
+/*    cursor: pointer;*/
+/*    justify-content: space-between;*/
+/*    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);*/
+/*}*/
+/*.select-menu .options {*/
+/*    position: relative;*/
+/*    width: 330px;*/
+/*    overflow-y: auto;*/
+/*    max-height: 295px;*/
+/*    padding: 10px;*/
+/*    margin-top: 10px;*/
+/*    border-radius: 8px;*/
+/*    background: #fff;*/
+/*    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);*/
+/*    animation-name: fadeInDown;*/
+/*    -webkit-animation-name: fadeInDown;*/
+/*    animation-duration: 0.35s;*/
+/*    animation-fill-mode: both;*/
+/*    -webkit-animation-duration: 0.35s;*/
+/*    -webkit-animation-fill-mode: both;*/
+/*}*/
+/*.select-menu .options .option {*/
+/*    display: flex;*/
+/*    height: 55px;*/
+/*    cursor: pointer;*/
+/*    padding: 0 16px;*/
+/*    border-radius: 8px;*/
+/*    align-items: center;*/
+/*    background: #fff;*/
+/*}*/
+/*.select-menu .options .option:hover {*/
+/*    background: #f2f2f2;*/
+/*}*/
+/*.select-menu .options .option i {*/
+/*    font-size: 25px;*/
+/*    margin-right: 12px;*/
+/*}*/
+/*.select-menu .options .option .option-text {*/
+/*    font-size: 18px;*/
+/*    color: #333;*/
+/*}*/
+
+/*.select-btn i {*/
+/*    font-size: 25px;*/
+/*    transition: 0.3s;*/
+/*}*/
+
+/*.select-menu.active .select-btn i {*/
+/*    transform: rotate(-180deg);*/
+/*}*/
+/*.select-menu.active .options {*/
+/*    display: block;*/
+/*    opacity: 0;*/
+/*    z-index: 10;*/
+/*    animation-name: fadeInUp;*/
+/*    -webkit-animation-name: fadeInUp;*/
+/*    animation-duration: 0.4s;*/
+/*    animation-fill-mode: both;*/
+/*    -webkit-animation-duration: 0.4s;*/
+/*    -webkit-animation-fill-mode: both;*/
+/*}*/
+/*.options {*/
+/*    display: none;*/
+/*}*/
+/*.select-btn{*/
+/*    margin: 0;*/
+/*}*/
+/*@keyframes fadeInUp {*/
+/*    from {*/
+/*        transform: translate3d(0, 30px, 0);*/
+/*    }*/
+/*    to {*/
+/*        transform: translate3d(0, 0, 0);*/
+/*        opacity: 1;*/
+/*    }*/
+/*}*/
+/*@keyframes fadeInDown {*/
+/*    from {*/
+/*        transform: translate3d(0, 0, 0);*/
+/*        opacity: 1;*/
+/*    }*/
+/*    to {*/
+/*        transform: translate3d(0, 20px, 0);*/
+/*        opacity: 0;*/
+/*    }*/
+/*}*/
 @media (max-width: 360px){
     main {
         flex-direction: column;

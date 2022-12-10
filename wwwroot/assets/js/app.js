@@ -33,15 +33,24 @@ document.addEventListener("DOMContentLoaded", async function () {
         await header;
     }
 
+    let logoutBtn = document.querySelector(".logout-btn");
+
+    if (logoutBtn) {
+        logoutBtn.addEventListener("click", function(e) {
+            FYSCloud.Session.remove("userId");
+            FYSCloud.URL.redirect("login.html");
+        })
+    }
+
     let language = FYSCloud.Session.get("language");
-    var initialLanguage;
+    let initialLanguage;
     if (language) {
         initialLanguage = language;
     } else {
         initialLanguage = "nl";
     }
 
-    var translations = {
+    let translations = {
         header: {
             register_btn: {
                 nl: "Registreer", en: "Register",
@@ -250,13 +259,14 @@ document.addEventListener("DOMContentLoaded", async function () {
     });
 
     document.querySelector("#localizationDynamicClick").addEventListener("click", function () {
-        var template = document.querySelector("#localizationDynamicTemplate").innerHTML;
+        let template = document.querySelector("#localizationDynamicTemplate").innerHTML;
 
-        var element = FYSCloud.Utils.parseHtml(template)[0];
+        let element = FYSCloud.Utils.parseHtml(template)[0];
 
         document.querySelector(".localizationSubheaderTarget").appendChild(element);
 
         FYSCloud.Localization.translate();
+
     });
 });
 

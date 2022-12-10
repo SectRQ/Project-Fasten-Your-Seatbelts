@@ -39,7 +39,7 @@ function loginProcedure() {
             }
 
             FYSCloud.API.queryDatabase(
-                "SELECT * FROM User WHERE email = ? and password = ?",
+                "SELECT * FROM user WHERE email = ? and password = MD5(?)",
                 [mail, wachtwoord]
             ).then(function (data) {
                 console.log(data);
@@ -170,6 +170,10 @@ function passwordChange() {
     });
 }
 
+/**
+ * Je krijgt een mail met je speciale code binnen.
+ * @param specialCode
+ */
 function sendEmail(specialCode) {
     let passwordChangeMail = document.getElementById('mailForget').value;
 
