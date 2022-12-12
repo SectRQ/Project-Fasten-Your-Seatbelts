@@ -13,6 +13,16 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         FYSCloud.Utils.fetchAndParseHtml("_admin_footer.html")
             .then(function (data) {
+                var path = window.location.pathname.split("/").pop();
+
+                if (path === "admin.html") {
+                    document.querySelector(".dashboard").classList.add("active");
+                }
+
+                if (path === "admin_messages.html") {
+                    document.querySelector(".messages").classList.add("active");
+                }
+
                 const firstElement = data[0];
 
                 checkLoggedIn(firstElement);
