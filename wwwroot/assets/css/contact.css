@@ -48,6 +48,12 @@
     padding: 12px;
 }
 
+.verzendMessage {
+    color: #fff;
+    background: #0071C2;
+    cursor: pointer;
+}
+
 .contact-container {
     flex-basis: 50%;
     margin-right: 10px;
