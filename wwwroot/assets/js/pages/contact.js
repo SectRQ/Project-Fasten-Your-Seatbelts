@@ -1,7 +1,8 @@
 
 document.addEventListener("DOMContentLoaded", function () {
-verzendMessage();
-
+    document.querySelector("#name").value = FYSCloud.Session.get("userName");
+    document.querySelector("#email").value = FYSCloud.Session.get("userMail");
+    verzendMessage();
 });
 
 
@@ -40,6 +41,19 @@ function verzendMessage(evt) {
             console.log(reason);
         });
     });
+
+    FYSCloud.API.queryDatabase(
+        "SELECT name, email FROM user WHERE id = ?",
+        [userId]
+    ).then(function(data) {
+        const contact = data[0];
+        contact.innerHTML
+        console.log(data);
+    }).catch(function(reason) {
+        console.log(reason);
+    });
+
+
 
 }
 
