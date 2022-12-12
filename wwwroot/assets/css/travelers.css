@@ -53,7 +53,26 @@
     box-shadow: 3px 2px 22px 1px rgba(0, 0, 0, 0.24);
 }
 
-/*Checkbox in search*/
+.option .align-item-start {
+    align-items: flex-start;
+}
+
+.option {
+
+    padding-bottom: 5px;
+    display: block;
+    position: relative;
+    padding-left: 35px;
+    margin: 12px 0;
+    cursor: pointer;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+
+/*Checkbox in search*//*
 .checkboxAlle {
     margin-top: 20px;
 }
@@ -121,7 +140,7 @@
     -webkit-transform: rotate(45deg);
     -ms-transform: rotate(45deg);
     transform: rotate(45deg);
-}
+}*/
 
 /*Submit button*/
 .btn-submit {

@@ -25,86 +25,8 @@ function notifySuccess() {
 }
 
 
-/*
-
-let current_page = 1;
-let records_per_page = 3;
-
-let objJson = [
-    { adName: "AdName 1"},
-    { adName: "AdName 2"},
-    { adName: "AdName 3"},
-    { adName: "AdName 4"},
-    { adName: "AdName 5"},
-    { adName: "AdName 6"},
-    { adName: "AdName 7"},
-    { adName: "AdName 8"},
-    { adName: "AdName 9"},
-    { adName: "AdName 10"}]; // Can be obtained from another source, such as your objJson variable
-
-function prevPage()
-{
-    if (current_page > 1) {
-        current_page--;
-        changePage(current_page);
-    }
-}
-
-function nextPage()
-{
-    if (current_page < numPages()) {
-        current_page++;
-        changePage(current_page);
-    }
-}
-
-function changePage(page)
-{
-    let btn_next = document.getElementById("btn_next");
-    let btn_prev = document.getElementById("btn_prev");
-    let listing_table = document.getElementById("listingTable");
-    let page_span = document.getElementById("page");
-
-    // Validate page
-    if (page < 1) page = 1;
-    if (page > numPages()) page = numPages();
-
-    listing_table.innerHTML = "";
-
-    for (let i = (page-1) * records_per_page; i < (page * records_per_page) && i < objJson.length; i++) {
-        listing_table.innerHTML += objJson[i].adName + "<br>";
-    }
-    page_span.innerHTML = page + "/" + numPages();
-
-    if (page == 1) {
-        btn_prev.style.visibility = "hidden";
-    } else {
-        btn_prev.style.visibility = "visible";
-    }
-
-    if (page == numPages()) {
-        btn_next.style.visibility = "hidden";
-    } else {
-        btn_next.style.visibility = "visible";
-    }
-}
-
-function numPages()
-{
-    return Math.ceil(objJson.length / records_per_page);
-}
-
-window.onload = function() {
-    changePage(1);
-};
-
-
-
-
-*/
-
-
 document.addEventListener("DOMContentLoaded", function () {
+
 
 // initializeSearchbar();
     document.querySelector("#search-item").addEventListener("click", () => {
@@ -157,8 +79,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-
-
     /**kaart uit database halen*/
     FYSCloud.API.queryDatabase(
         "SELECT * FROM user"
@@ -172,86 +92,30 @@ document.addEventListener("DOMContentLoaded", function () {
         console.log(reason);
     });
 
-   /* let form = document.getElementById("#yourformname1"),
-        inputs = form.getElementsByClassName(".unchekcedcheckbox"),
-        arr = [];
 
-    for (let i = 0, max = inputs.length; i < max; i += 1) {
-        // Take only those inputs which are checkbox
-        if (inputs[i].type === "checkbox" && inputs[i].checked) {
-            arr.push(inputs[i].value);
-        }
-    }
+
+
+   /* SELECT * FROM fys_is106_4_dev.user INNER JOIN fys_is106_4_dev.interest
+    ON fys_is106_4_dev.user.interest_one=fys_is106_4_dev.interest.name;
 */
-    document.querySelector(".unchekcedcheckbox").addEventListener("click", () => {
-        //reset kaarten
-        document.querySelector('#btn-search').addEventListener('click', initializeCheckbox)
 
-        function initializeCheckbox(e) {
-            e.preventDefault()
-            let checkoxes=document.getElementsByClassName()
-            let checkbox = document.getElementById('unchecked-checkbox1').value
-            FYSCloud.API.queryDatabase(
-                "SELECT * FROM user WHERE interest_one = ?", [`${checkbox}%`,
-                    [`${interest_one}%`],[`${name}%`], [`${checkbox}%`]]
-            ).then(function (data) {
 
-                data.forEach(element => {
-                    handleData(element);
-                    data = arrayOfInteresses;
-                    console.log(data);
-                    console.log("before");
-                    console.log(element);
-                    console.log("abc");
-
-                });
-            }).catch(function (reason) {
-                console.log(reason);
-            });
-        }
-    })
-    /*
-        document.querySelector("#unchecked-checkbox1").addEventListener("click", () => {
-            //reset kaarten
-            document.querySelector('#searchFilter').addEventListener('click', unitiliazeCheckbox)
-
-    function unitiliazeCheckbox(e) {
+   /* function inititalizecheckbox(e) {
         e.preventDefault()
-        let checkbox = document.getElementById('unchecked-checkbox1').value
-        if(checkbox==checked)
-
+        let checkboxes = document.querySelectorAll('#unchecked-checkbox1:checked');
         FYSCloud.API.queryDatabase(
-            "SELECT * FROM user"
+            "SELECT * FROM interest INNER JOIN interest_one "
         ).then(function (data) {
-
+            console.log(data)
             data.forEach(element => {
-                handleData(element);
-
+                searchNames(element);
             });
         }).catch(function (reason) {
             console.log(reason);
         });
-    }})*/
+    }
+});*/
 
-    /*document.querySelector("#template-checkox").addEventListener("click", () => {
-        //reset kaarten
-        document.querySelector('#btn-search').addEventListener('click', initializeCheckbox)*/
-
-    /*   function initializeCheckbox(e) {
-           e.preventDefault()
-           FYSCloud.API.queryDatabase(
-               "SELECT * ALL FROM user ", [`${interest1}%`], [`${interest2}%`], [`${interest3}%`], [`${interest4}%`]
-           ).then(function (data) {
-
-               data.forEach(element => {
-                   handleData(element);
-
-               });
-           }).catch(function (reason) {
-               console.log(reason);
-           });
-       }
-   })*/
 
     /**checkbox interesses uit database halen*/
     FYSCloud.API.queryDatabase(
@@ -269,19 +133,6 @@ document.addEventListener("DOMContentLoaded", function () {
      *  maandag
      * */
 
-    /*const btn = document.querySelector('#searchFilter');
-    btn.addEventListener('click', (event) => {
-        // ...
-        let checkboxes = document.querySelectorAll('#unchecked-checkbox1:checked');
-
-        let values = [];
-        checkboxes.forEach((checkbox) => {
-            values.push(checkbox.value);
-            console.log(values);
-        });
-
-        alert(values);
-    });*/
 
 
     function handleData(data) {
@@ -325,16 +176,25 @@ document.addEventListener("DOMContentLoaded", function () {
      * checkboxen uit database halen
      */
 
+
+
+
+
+
+
+
     function getInterestCheckboxData(data1) {
 
         FYSCloud.Utils.fetchAndParseHtml("assets/templates/checkboxTemplate.html")
             .then(function (xhtml) {
                 const template = xhtml[0];
 
-                template.querySelector(".interestText").innerHTML = data1["name"];
+                const at = template.querySelector(".interestText").innerHTML = data1["name"];
+                template.querySelector(".unchekcedcheckbox").value = at;
                 document.querySelector(".checkboxAlle").appendChild(template);
                 template.addEventListener("click", (e) => {
                     arrayOfInteresses.push(data1['name']);
+                    getCheckBoxData();
 
 
                 })
@@ -344,6 +204,46 @@ document.addEventListener("DOMContentLoaded", function () {
                 console.error(err);
             })
     }
+
+
+
+    function getCheckBoxData(e) {
+
+        const btn = document.querySelector('.btn-submit');
+        btn.addEventListener('click', (event) => {
+
+            let checkboxes = document.querySelectorAll('#unchecked-checkbox1:checked');
+            let values = [];
+            checkboxes.forEach((checkbox) => {
+                values.push(checkbox.value);
+            });
+
+            console.log(values);
+
+
+
+
+
+            let xs = document.getElementsByClassName('card');
+
+
+            for (i = 0; i < xs.length; i++) {
+                if (!xs[i].innerHTML.includes(values)) {
+                    xs[i].style.display = "none";
+
+
+                } else {
+                    xs[i].style.display = "block";
+                }
+            }
+
+
+
+
+        });
+    }
+
+
 
 
     /**
@@ -380,26 +280,26 @@ document.addEventListener("DOMContentLoaded", function () {
     //         return false;
     //     }
     // }
-/*
+    /*
 
-    document.querySelector("#btn-profile-vriend").addEventListener("click", () => {
-        //reset kaarten
-    })
-*/
+        document.querySelector("#btn-profile-vriend").addEventListener("click", () => {
+            //reset kaarten
+        })
+    */
 
 
-  /*  let fetchUserCardTemplate = FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html");
-    let getUsers = FYSCloud.API.queryDatabase(
-        "SELECT * FROM user"
-    ).then(function (data) {
+    /*  let fetchUserCardTemplate = FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html");
+      let getUsers = FYSCloud.API.queryDatabase(
+          "SELECT * FROM user"
+      ).then(function (data) {
 
-        data.forEach(element => {
-            handleData(element);
-            console.log(element);
-        });
-    }).catch(function (reason) {
-        console.log(reason);
-    });*/
+          data.forEach(element => {
+              handleData(element);
+              console.log(element);
+          });
+      }).catch(function (reason) {
+          console.log(reason);
+      });*/
 
 
 })
