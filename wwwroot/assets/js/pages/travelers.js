@@ -24,8 +24,7 @@ function notifySuccess() {
     notify("success", "Uw vriendschapsverzoek is succesvol verzonden");
 }
 
-
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", async function () {
 
 // initializeSearchbar();
     document.querySelector("#search-item").addEventListener("click", () => {
@@ -84,7 +83,6 @@ document.addEventListener("DOMContentLoaded", function () {
             handleData(element);
 
         });
-        updatePagination();
     }).catch(function (reason) {
         console.log(reason);
     });
@@ -102,26 +100,81 @@ document.addEventListener("DOMContentLoaded", function () {
         console.log(reason);
     });
 
-        /*FYSCloud.API.queryDatabase(
-            "SELECT * FROM user " +
-            "INNER JOIN interest i1 ON user.interest1= i1.name " +
-            "INNER JOIN interest i2 ON user.interest2= i2.name " +
-            "INNER JOIN interest i3 ON user.interest3= i3.name "
-        ).then(function (data) {
-            data.forEach(element => {
-                console.log(element);
-                getInterestCheckboxData(element);
-            });
-        }).catch(function (reason) {
-            console.log(reason);
+    /*FYSCloud.API.queryDatabase(
+        "SELECT * FROM user " +
+        "INNER JOIN interest i1 ON user.interest1= i1.name " +
+        "INNER JOIN interest i2 ON user.interest2= i2.name " +
+        "INNER JOIN interest i3 ON user.interest3= i3.name "
+    ).then(function (data) {
+        data.forEach(element => {
+            console.log(element);
+            getInterestCheckboxData(element);
         });
+    }).catch(function (reason) {
+        console.log(reason);
+    });
 */
+
 
     function handleData(data) {
 
         /**
          * for loop gecreerd om te laten zien alsof ik meer kaarten heb
          * */
+        for (let i = 0; i < 1; i++) {
+
+            FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
+                .then(function (xhtml) {
+
+                    const template = xhtml[0];
+                    const match = data[i];
+                    template.dataset.id = match.id;
+
+                    //template informatie gecreerd
+                    template.querySelector("#img").src = data["profile_picture"];
+                    template.querySelector(".name").innerHTML = data["name"] + " " + data["last_name"];
+                    template.querySelector(".locatie").innerHTML = data["state"];
+                    template.querySelector(".Introduction").innerHTML = "Interesses: " + data["interest_one"] + ", "
+                        + data["interest_two"] + ", " + data["interest_three"] /+ ", " + data["interest4"];
+
+                 /*
+                 * Datum berekend
+                 * */
+
+                    const date = new Date(data["birth"]);
+                    const today = new Date();
+                    const yearOld = today.getFullYear() - date.getFullYear();
+                    template.querySelector('#leeftijd').innerHTML = `${yearOld} jaar oud`;
+
+
+
+                    template.addEventListener("click", function () {
+                        const matchId = this.dataset.id;
+
+                        FYSCloud.URL.redirect("match.html", {
+                            id: matchId
+                        });
+                    });
+
+
+
+
+                    document.querySelector(".grid-container").appendChild(template);
+
+
+                })
+        }
+
+
+    }
+
+
+
+  /*  function handleData(data) {
+
+        /!**
+         * for loop gecreerd om te laten zien alsof ik meer kaarten heb
+         * *!/
 
         for (let i = 0; i < 1; i++) {
 
@@ -135,11 +188,11 @@ document.addEventListener("DOMContentLoaded", function () {
                     template.querySelector(".name").innerHTML = data["name"] + " " + data["last_name"];
                     template.querySelector(".locatie").innerHTML = data["state"];
                     template.querySelector(".Introduction").innerHTML = "Interesses: " + data["interest_one"] + ", "
-                        + data["interest_two"] + ", " + data["interest_three"] /*+ ", " + data["interest4"];*/
+                        + data["interest_two"] + ", " + data["interest_three"] /!*+ ", " + data["interest4"];*!/
 
-                    /**
+                    /!**
                      *  datum berekend en in template gezet
-                     * */
+                     * *!/
 
                     const date = new Date(data["birth"]);
                     const today = new Date();
@@ -148,10 +201,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     document.querySelector(".grid-container").appendChild(template);
 
+
                 })
         }
-    }
-
+    }*/
 
     /**
      * checkboxen uit database halen
@@ -175,6 +228,18 @@ document.addEventListener("DOMContentLoaded", function () {
             })
 
 
+
+       /* let btnFriend=document.querySelector('.btn-profile');
+        btnFriend.addEventListener('click',(event)=> {
+
+            id = FYSCloud.URL.queryString("id");
+            console.log(id);
+
+        })*/
+
+
+
+
         const btn = document.querySelector('.btn-submit');
         btn.addEventListener('click', (event) => {
             let checkboxes = document.querySelectorAll('#unchecked-checkbox1:checked');
@@ -187,7 +252,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
             for (i = 0; i < xs.length; i++) {
-                let interest =xs[i].getElementsByClassName('Introduction')[0];
+                let interest = xs[i].getElementsByClassName('Introduction')[0];
                 if (!interest) continue;
                 if (!interest.innerHTML.includes(values)) {
                     xs[i].style.display = "none";
@@ -231,160 +296,64 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    /* function getCheckBoxData(e) {
-         e.preventDefault();
-         let checkbox = document.getElementById('unchecked-checkbox1').value
-         FYSCloud.API.queryDatabase(
-             "SELECT * FROM user INNER JOIN interest ON user.interest_one = interest.name",[`checkbox`]
-         ).then(function (data) {
-             data.forEach(element => {
-                 console.log(element);
-                 getInterestCheckboxData(element);
-                 getCheckBoxData(element);
-             });
-         }).catch(function (reason) {
-             console.log(reason);
-         });
-     }*/
 
-
-    /**
-     * Zorgen dat je persee iets
-     * moet typen bij zoek namen
-     * */
-
-    /* function validateForm() {
-         let x = document.forms["myForm"]["search-item"].value;
-         if (x == "") {
-             alert("Je moet een naam opschrijven voordat je op zoeknamen knop drukt");
-             return false;
-         }
-     }*/
-    /*
-
-        document.querySelector("#btn-profile-vriend").addEventListener("click", () => {
-            //reset kaarten
-        })
-    */
-
-
-    /*  let fetchUserCardTemplate = FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html");
-      let getUsers = FYSCloud.API.queryDatabase(
-          "SELECT * FROM user"
-      ).then(function (data) {
-
-          data.forEach(element => {
-              handleData(element);
-              console.log(element);
-          });
-      }).catch(function (reason) {
-          console.log(reason);
-      });*/
-
-
-
-    const paginationNumbers = document.getElementById("pagination-numbers");
-    const paginatedList = document.querySelector(".grid-container");
-    const listItems = paginatedList.querySelectorAll(".card");
-    const nextButton = document.getElementById("next-button");
-    const prevButton = document.getElementById("prev-button");
-
-    const paginationLimit = 10;
-    const pageCount = Math.ceil(listItems.length / paginationLimit);
-    let currentPage = 1;
-
-    const disableButton = (button) => {
-        button.classList.add("disabled");
-        button.setAttribute("disabled", true);
-    };
-
-    const enableButton = (button) => {
-        button.classList.remove("disabled");
-        button.removeAttribute("disabled");
-    };
-
-    const handlePageButtonsStatus = () => {
-        if (currentPage === 1) {
-            disableButton(prevButton);
-        } else {
-            enableButton(prevButton);
-        }
-
-        if (pageCount === currentPage) {
-            disableButton(nextButton);
-        } else {
-            enableButton(nextButton);
-        }
-    };
-
-    const handleActivePageNumber = () => {
-        document.querySelectorAll(".pagination-number").forEach((button) => {
-            button.classList.remove("active");
-            const pageIndex = Number(button.getAttribute("page-index"));
-            if (pageIndex == currentPage) {
-                button.classList.add("active");
-            }
-        });
-    };
-
-    const appendPageNumber = (index) => {
-        const pageNumber = document.createElement("button");
-        pageNumber.className = "pagination-number";
-        pageNumber.innerHTML = index;
-        pageNumber.setAttribute("page-index", index);
-        pageNumber.setAttribute("aria-label", "Page " + index);
-
-        paginationNumbers.appendChild(pageNumber);
-    };
-
-    const getPaginationNumbers = () => {
-        for (let i = 1; i <= pageCount; i++) {
-            appendPageNumber(i);
-        }
-    };
-
-    const setCurrentPage = (pageNum) => {
-        currentPage = pageNum;
-
-        handleActivePageNumber();
-        handlePageButtonsStatus();
-
-        const prevRange = (pageNum - 1) * paginationLimit;
-        const currRange = pageNum * paginationLimit;
-
-        listItems.forEach((item, index) => {
-            item.classList.add("hidden");
-            if (index >= prevRange && index < currRange) {
-                item.classList.remove("hidden");
-            }
-        });
-    };
-
-    const updatePagination = () => {
-        getPaginationNumbers();
-        setCurrentPage(1);
-
-        prevButton.addEventListener("click", () => {
-            setCurrentPage(currentPage - 1);
-        });
-
-        nextButton.addEventListener("click", () => {
-            setCurrentPage(currentPage + 1);
-        });
-
-        document.querySelectorAll(".pagination-number").forEach((button) => {
-            const pageIndex = Number(button.getAttribute("page-index"));
-
-            if (pageIndex) {
-                button.addEventListener("click", () => {
-                    setCurrentPage(pageIndex);
-                });
-            }
-        });
-    };
-
-
+    /* function visitPage(){
+        window.location='http://www.example.com';
+    }*/
 })
+
+
+/* function getCheckBoxData(e) {
+     e.preventDefault();
+     let checkbox = document.getElementById('unchecked-checkbox1').value
+     FYSCloud.API.queryDatabase(
+         "SELECT * FROM user INNER JOIN interest ON user.interest_one = interest.name",[`checkbox`]
+     ).then(function (data) {
+         data.forEach(element => {
+             console.log(element);
+             getInterestCheckboxData(element);
+             getCheckBoxData(element);
+         });
+     }).catch(function (reason) {
+         console.log(reason);
+     });
+ }*/
+
+
+/**
+ * Zorgen dat je persee iets
+ * moet typen bij zoek namen
+ * */
+
+/* function validateForm() {
+     let x = document.forms["myForm"]["search-item"].value;
+     if (x == "") {
+         alert("Je moet een naam opschrijven voordat je op zoeknamen knop drukt");
+         return false;
+     }
+ }*/
+/*
+
+    document.querySelector("#btn-profile-vriend").addEventListener("click", () => {
+        //reset kaarten
+    })
+*/
+
+
+/*  let fetchUserCardTemplate = FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html");
+  let getUsers = FYSCloud.API.queryDatabase(
+      "SELECT * FROM user"
+  ).then(function (data) {
+
+      data.forEach(element => {
+          handleData(element);
+          console.log(element);
+      });
+  }).catch(function (reason) {
+      console.log(reason);
+  });*/
+
+
 /*
 
 function openForm() {
