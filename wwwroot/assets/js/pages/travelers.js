@@ -121,7 +121,100 @@ document.addEventListener("DOMContentLoaded", async function () {
         /**
          * for loop gecreerd om te laten zien alsof ik meer kaarten heb
          * */
-        for (let i = 0; i < 1; i++) {
+
+            /*
+            * for loop gecreerd om te laten zien alsof ik meer kaarten heb
+            */
+
+          /*  for (let i = 0; i < 1; i++) {
+                const match = data[i];
+                template.dataset.id = match.id;
+
+                FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
+                    .then(function (xhtml) {
+
+                        const template = xhtml[0];
+
+                        //template informatie gecreerd
+                        template.querySelector("#img").src = data["profile_picture"];
+                        template.querySelector(".name").innerHTML = data["name"] + " " + data["last_name"];
+                        template.querySelector(".locatie").innerHTML = data["state"];
+                        template.querySelector(".Introduction").innerHTML = "Interesses: " + data["interest_one"] + ", "
+                            + data["interest_two"] + ", " + data["interest_three"] + ", " + data["interest4"];
+
+                        /!*
+                        *  datum berekend en in template gezet
+                         *!/
+
+                        const date = new Date(data["birth"]);
+                        const today = new Date();
+                        const yearOld = today.getFullYear() - date.getFullYear();
+                        template.querySelector('#leeftijd').innerHTML = `${yearOld} jaar oud`;
+
+
+const btnsub=document.querySelector('.bt')
+                        template.addEventListener("click", function () {
+                            const matchId = this.dataset.id;
+
+                            FYSCloud.URL.redirect("profile.html", {
+                                id: matchId
+                            });
+                        });
+
+                        document.querySelector(".grid-container").appendChild(template);
+
+
+                    })*/
+
+
+
+
+              /**
+               * for loop gecreerd om te laten zien alsof ik meer kaarten heb
+               * */
+
+              for (let i = 0; i < 1; i++) {
+
+
+
+                  FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
+                      .then(function (xhtml) {
+
+                          const template = xhtml[0];
+
+                          //template informatie gecreerd
+                          template.querySelector("#img").src = data["profile_picture"];
+                          template.querySelector(".name").innerHTML = data["name"] + " " + data["last_name"];
+                          template.querySelector(".locatie").innerHTML = data["state"];
+                          template.querySelector(".Introduction").innerHTML = "Interesses: " + data["interest_one"] + ", "
+                              + data["interest_two"] + ", " + data["interest_three"]
+
+                          /**
+                           *  datum berekend en in template gezet
+                           * */
+
+                          const date = new Date(data["birth"]);
+                          const today = new Date();
+                          const yearOld = today.getFullYear() - date.getFullYear();
+                          template.querySelector('#leeftijd').innerHTML = `${yearOld} jaar oud`;
+
+
+                          template.addEventListener("click", function () {
+
+                              FYSCloud.URL.redirect("profiel_match.html", {
+                                  id: data.id
+                              });
+                          });
+
+
+                          document.querySelector(".grid-container").appendChild(template);
+
+
+                      })
+              }
+
+
+       /* for (let i = 0; i < 1; i++) {
 
             FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
                 .then(function (xhtml) {
@@ -137,9 +230,9 @@ document.addEventListener("DOMContentLoaded", async function () {
                     template.querySelector(".Introduction").innerHTML = "Interesses: " + data["interest_one"] + ", "
                         + data["interest_two"] + ", " + data["interest_three"] /+ ", " + data["interest4"];
 
-                 /*
+                 /!*
                  * Datum berekend
-                 * */
+                 * *!/
 
                     const date = new Date(data["birth"]);
                     const today = new Date();
@@ -164,7 +257,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
                 })
         }
-
+*/
 
     }
 
