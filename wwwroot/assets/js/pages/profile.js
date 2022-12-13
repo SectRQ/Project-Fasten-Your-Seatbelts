@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
     const name = document.querySelector("#name-1");
-    const provincie = document.querySelector("#staat");
+    const provincie = document.querySelector("#staat")
     const email = document.querySelector("#profiel-mail");
     const imageInput = document.querySelector("#profilePicture");
     const uploadedImage = document.querySelector("#profilePreview");
@@ -10,22 +10,21 @@ document.addEventListener("DOMContentLoaded", function () {
     const userId = FYSCloud.Session.get("userId")
     console.log(userId)
 
-
     const nameChange = document.querySelector("#naam")
     const lastNameChange = document.querySelector("#achternaam")
     const ageChange = document.querySelector("#leeftijd")
     const emailChange = document.querySelector("#mail")
+    const provincieInput = document.querySelector(".input-provincie")
     document.querySelector("#button-change").addEventListener("click", function (){
-        FYSCloud.API.queryDatabase("UPDATE user SET name =?, last_name =?, birth =?, email =? WHERE id =?",
-            [nameChange.value, lastNameChange.value, ageChange.value, emailChange.value, userId])
+        FYSCloud.API.queryDatabase("UPDATE user SET name =?, last_name =?, birth =?, email =?, state =? WHERE id =?",
+            [nameChange.value, lastNameChange.value, ageChange.value, emailChange.value, provincieInput.value, userId])
             .then(function (data){
-                alert('Bevestigd!')
+                alert('Aanpassingen bevestigd!')
                 console.log(data)
             }).catch(function (reason){
                 console.log(reason)
         })
     })
-
     const biografie = document.querySelector(".bio-text");
     document.querySelector(".edit-icon").addEventListener("click", function (){
         FYSCloud.API.queryDatabase("UPDATE user SET bio=? WHERE id=?", [biografie.value, userId])
@@ -36,7 +35,6 @@ document.addEventListener("DOMContentLoaded", function () {
             console.log(reden)
         })
     })
-
 
     // Update de foto wanneer pagina word geladen
     FYSCloud.API
@@ -62,7 +60,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 console.log(reason);
             });
     });
-    //Upload het bestand naar de FYSCloud
+    //Upload het bestand naar de FYSCloud wanneer de file veranderd
     imageInput.addEventListener("change", function () {
         FYSCloud.Utils.getDataUrl(imageInput)
             .then(function (data) {
@@ -188,7 +186,6 @@ document.addEventListener("DOMContentLoaded", function () {
             selectOne.options[selectOne.selectedIndex].text = user["interest_one"]
             selectTwo.options[selectTwo.selectedIndex].text = user["interest_two"]
             selectThree.options[selectThree.selectedIndex].text = user["interest_three"]
-
             console.log(data);
         }).catch(function (reason) {
         console.log(reason);

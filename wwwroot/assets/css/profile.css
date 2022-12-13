@@ -34,6 +34,11 @@ section {
     font-size: 15px;
     text-align: left;
 }
+.info-match {
+    position: relative; left: 305px; bottom: 20px;
+    font-size: 15px;
+    text-align: left;
+}
 .one{
     display: flex;
     flex-direction: row;
@@ -65,7 +70,7 @@ h4{
     color: white;
     background-color: #5FA8D3;
     height: 150px;
-    font-size: 1.2em;
+    font-size: 1.3em;
     font-family: 'Open Sans', sans-serif;
     resize: none;
 }
@@ -92,6 +97,20 @@ input {                         /* css voor binnenkant van inputs */
     margin-bottom: 16px;
     border-radius: 4px;
 }
+.age{
+    width: 160px;
+}
+.input-provincie{
+    margin-top: 6px;
+    margin-left: 10px;
+    width: 130px;
+    border-radius: 4px;
+    height: 40px;
+}
+.div-age-prov{
+    display: flex;
+}
+
 /*.dropdown{*/
 /*    position: absolute;  top: 450px; left: 1450px;*/
 /*    display: inline-block;*/
@@ -185,18 +204,20 @@ input {                         /* css voor binnenkant van inputs */
     border-radius: 5px;
     padding: 10px;
     margin-bottom: -100px;
-    font-size: 15px;
+    font-size: 0.8em;
+}
+.bio2{
+    position: relative; right: 60px; bottom: 160px;
 }
 
 .tweede-interest {                    /* buitenkant interesses box */
     background-color: #5FA8D3;
     border-radius: 5px;
     box-shadow: 0 0 5px;
-    margin-top: 135px;
-    margin-left: -50px;
+    margin-top: 148px;
     padding: 5px;
     width: 400px;
-    height: 282px;
+    height: 210px;
     font-size: 15px;
 }
 .Interesses {                     /* binnenkant interesses box*/
@@ -273,6 +294,10 @@ hr {
     width: 60px;
     height: 66px;
 }
+.bio-icon2{
+    position: relative; left: -60px; bottom: 145px;
+
+}
 .button {                        /* bevestig knopje voor inputs */
     margin-top: 15px;
     width: 120px;
@@ -288,7 +313,7 @@ hr {
     height: 40px;
     width: 120px;
     margin-top: 35px;
-    margin-left: 30px;
+    margin-left: 150px;
     border-radius: 10px;
     font-size: 17px;
     font-weight: bold;
@@ -313,12 +338,16 @@ hr {
 .btn-interesses:hover{
     opacity: .7;
 }
-/*.profile-image{*/
-/*    border: 2px solid black;*/
-/*    height: 228px;*/
-/*    width: 330px;*/
-/*    border-radius: 100px;*/
-/*}*/
+.profile-image{
+    position: relative; right: 55px; bottom: 240px;
+    border: 2px solid black;
+    object-fit: cover;
+    width: 330px;
+    height: 228px;
+    box-shadow: 0 0 10px 0 rgba(255, 255, 255, 0.35);
+    border-radius: 10px;
+    z-index: 0;
+}
 .output {
     position: relative; right: 200px; bottom: 240px;
     color: transparent;

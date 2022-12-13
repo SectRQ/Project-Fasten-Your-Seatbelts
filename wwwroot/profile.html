@@ -54,9 +54,6 @@
             <img src="" alt="profielfoto" id="profilePreview"/>
             <input id="profilePicture" type="file"/>
         </div>
-<!--        <div class="output">-->
-<!--            <button class="btn" id="profileButton">Uploaden</button>-->
-<!--        </div>-->
 
         <!-- biografie article met edit icoon -->
         <img src="assets/img/biografie.png" alt="biografie" class="bio-icon">
@@ -118,9 +115,28 @@
 
             <label for="achternaam">Achternaam</label>
             <input type="text" id="achternaam" placeholder="Achternaam">
-
             <label for="leeftijd">Geboortedatum</label>
-            <input type="date" id="leeftijd">
+
+            <div class="div-age-prov">
+                <input type="date" id="leeftijd" class="age">
+                <label>
+                    <select class="input-provincie">
+                        <option selected hidden disabled value="">Provincie</option>
+                        <option value="Drenthe">Drenthe</option>
+                        <option value="Flevoland">Flevoland</option>
+                        <option value="Friesland">Friesland</option>
+                        <option value="Gelderland">Gelderland</option>
+                        <option value="Groningen">Groningen</option>
+                        <option value="Limburg">Limburg</option>
+                        <option value="Noord-Brabant">Noord-Brabant</option>
+                        <option value="Noord-Holland">Noord-Holland</option>
+                        <option value="Overijssel">Overijssel</option>
+                        <option value="Utrecht">Utrecht</option>
+                        <option value="Zeeland">Zeeland</option>
+                        <option value="Zuid-Holland">Zuid-Holland</option>
+                    </select>
+                </label>
+            </div>
 
             <label for="mail">E-mail</label>
             <input type="email" id="mail" placeholder="voorbeeld-email@gmail.com">
