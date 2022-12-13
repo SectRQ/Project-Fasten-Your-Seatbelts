@@ -4,23 +4,14 @@ document.addEventListener("DOMContentLoaded", function () {
     const email = document.querySelector("#profiel-mail");
     const imageInput = document.querySelector("#profilePicture");
     const uploadedImage = document.querySelector("#profilePreview");
+    const selectThree = document.querySelector(".select3")
+    const selectTwo = document.querySelector(".select2")
+    const selectOne = document.querySelector(".select1")
     const userId = FYSCloud.Session.get("userId")
     console.log(userId)
 
-    FYSCloud.API.queryDatabase("SELECT id, birth, name, profile_picture, last_name, state, email, bio, TIMESTAMPDIFF(YEAR, birth, CURRENT_DATE()) AS age FROM user WHERE id =?",[userId])
-        .then(function (data) {
-            const user = data[0];
-            name.innerHTML = user["name"] + " " + user["last_name"] + ", " + user["age"];
-            provincie.innerHTML = user["state"]
-            email.innerHTML = user["email"]
-            biografie.innerHTML = user["bio"]
-            uploadedImage.src = user["profile_picture"]
-            console.log(data);
-        }).catch(function (reason) {
-        console.log(reason);
-    });
 
-    let nameChange = document.querySelector("#naam")
+    const nameChange = document.querySelector("#naam")
     const lastNameChange = document.querySelector("#achternaam")
     const ageChange = document.querySelector("#leeftijd")
     const emailChange = document.querySelector("#mail")
@@ -46,6 +37,7 @@ document.addEventListener("DOMContentLoaded", function () {
         })
     })
 
+
     // Update de foto wanneer pagina word geladen
     FYSCloud.API
         .fileExists("profiel-"+userId+".png")
@@ -53,7 +45,7 @@ document.addEventListener("DOMContentLoaded", function () {
             if (exists){
                 updateProfielPreview(environmentUrl + "uploads/profiel-"+userId+".png");
             } else {
-                updateProfielPreview(environmentUrl + "uploads/no-image-available.jpeg");
+                updateProfielPreview(environmentUrl + "uploads/default.png");
             }
         });
 
@@ -71,7 +63,7 @@ document.addEventListener("DOMContentLoaded", function () {
             });
     });
     //Upload het bestand naar de FYSCloud
-    document.querySelector("#profileButton").addEventListener("click", function () {
+    imageInput.addEventListener("change", function () {
         FYSCloud.Utils.getDataUrl(imageInput)
             .then(function (data) {
                 FYSCloud.API.uploadFile("profiel-"+userId+".png", data.url, true)
@@ -93,34 +85,192 @@ document.addEventListener("DOMContentLoaded", function () {
             console.log(reason);
             });
     });
+
+    const optionOneCreate = document.createElement("option")
+    selectOne.options.add(optionOneCreate, 1)
+
+    const optionTwoCreate = document.createElement("option")
+    selectOne.options.add(optionTwoCreate, 2)
+
+    const optionThreeCreate = document.createElement("option")
+    selectOne.options.add(optionThreeCreate, 3)
+
+    const optionFourCreate = document.createElement("option")
+    selectOne.options.add(optionFourCreate, 4)
+
+    const optionFiveCreate = document.createElement("option")
+    selectOne.options.add(optionFiveCreate, 5)
+
+    const optionSixCreate = document.createElement("option")
+    selectOne.options.add(optionSixCreate, 6)
+
+    const optionSevenCreate = document.createElement("option")
+    selectOne.options.add(optionSevenCreate, 7)
+
+    const optionEightCreate = document.createElement("option")
+    selectOne.options.add(optionEightCreate, 8)
+    FYSCloud.API.queryDatabase("SELECT * FROM interest")
+        .then(function (interest){
+            const interesse1 = interest[0]
+            const interesse2 = interest[1]
+            const interesse3 = interest[2]
+            const interesse4 = interest[3]
+            const interesse5 = interest[4]
+            const interesse6 = interest[5]
+            const interesse7 = interest[6]
+            const interesse8 = interest[7]
+            optionOneCreate.text = interesse1["name"]
+            optionOneCreate.value = interesse1["name"]
+
+            optionTwoCreate.text = interesse2["name"]
+            optionTwoCreate.value = interesse2["name"]
+
+            optionThreeCreate.text = interesse3["name"]
+            optionThreeCreate.value = interesse3["name"]
+
+            optionFourCreate.text = interesse4["name"]
+            optionFourCreate.value = interesse4["name"]
+
+            optionFiveCreate.text = interesse5["name"]
+            optionFiveCreate.value = interesse5["name"]
+
+            optionSixCreate.text = interesse6["name"]
+            optionSixCreate.value = interesse6["name"]
+
+            optionSevenCreate.text = interesse7["name"]
+            optionSevenCreate.value = interesse7["name"]
+
+            optionEightCreate.text = interesse8["name"]
+            optionEightCreate.value = interesse8["name"]
+
+            for (let i=0; i < selectOne.options.length; i++){
+                let opties = selectOne.options[i].cloneNode(true);
+                selectTwo.appendChild(opties)
+            }
+            for (let i=0; i < selectOne.options.length; i++){
+                let opties = selectOne.options[i].cloneNode(true);
+                selectThree.appendChild(opties)
+            }
+        })
+    const selectButton = document.querySelector(".btn-interesses");
+    selectButton.addEventListener("click", function (e){
+        e.preventDefault()
+        if (!selectOne.value || !selectTwo.value || !selectThree.value){
+            alert("Kies alle 3 de interesses!")
+
+        }
+        else {
+            FYSCloud.API.queryDatabase("UPDATE user SET interest_one=?, interest_two=?, interest_three=? WHERE id=?"
+                ,[selectOne.value, selectTwo.value, selectThree.value, userId])
+                .then(function (interest){
+                    console.log(interest)
+                })
+            alert("interesses succesvol opgeslagen!")
+        }
+    })
+    function updateProfielPreview(url) {
+        const previewElement = uploadedImage;
+        if (url) {
+            previewElement.src = url;
+        } else {
+            previewElement.style.display = "none";
+        }
+    }
+    FYSCloud.API
+        .queryDatabase("SELECT id, birth, name, profile_picture, last_name, state, email, bio, interest_one, interest_two, interest_three, TIMESTAMPDIFF(YEAR, birth, CURRENT_DATE()) AS age FROM user WHERE id =?",[userId])
+        .then(function (data) {
+            const user = data[0];
+            name.innerHTML = user["name"] + " " + user["last_name"] + ", " + user["age"];
+            provincie.innerHTML = user["state"]
+            email.innerHTML = user["email"]
+            biografie.innerHTML = user["bio"]
+            uploadedImage.src = user["profile_picture"]
+            selectOne.options[selectOne.selectedIndex].text = user["interest_one"]
+            selectTwo.options[selectTwo.selectedIndex].text = user["interest_two"]
+            selectThree.options[selectThree.selectedIndex].text = user["interest_three"]
+
+            console.log(data);
+        }).catch(function (reason) {
+        console.log(reason);
+    });
+
+
+
+
+
+
+
+
+
+
+
+
+    // if (selectOne.value === selectTwo.value === selectThree.value){
+    //     alert("Kies verschillende interesses!")
+    // }
+    // let selectedOption = selectOne.options[selectOne.selectedIndex]
+    // selectOne.addEventListener("change", function (){
+    //     selectedOption.remove();
+    //     selectOne.options.add(selectedOption);
+    //
+    // })
+    // selectOne.addEventListener("change", function (){
+    //     selectOne.options.add(selectedOption);
+    //
+    // })
+
+
+
+
+    // selectTwo.addEventListener("change", function (){
+    //     FYSCloud.API.queryDatabase("UPDATE user SET interest_two=? WHERE id=?"
+    //         ,[selectTwo.value, userId])
+    //         .then(function (interest){
+    //             console.log(interest)
+    //         })
+    // })
+    // selectThree.addEventListener("change", function (){
+    //     FYSCloud.API.queryDatabase("UPDATE user SET interest_three=? WHERE id=?"
+    //         ,[selectThree.value, userId])
+    //         .then(function (interest){
+    //             console.log(interest)
+    //         })
+    // })
+
+
+
+
+
+
+
     // document.querySelector('.btn-friend').addEventListener('click', function (){
     // })
 
-    // Get the modal
-    let modal = document.getElementById("myModal");
-
-// Get the button that opens the modal
-    let btn = document.getElementById("myBtn");
-
-// Get the <span> element that closes the modal
-    let span = document.getElementsByClassName("close")[0];
-
-// When the user clicks on the button, open the modal
-    btn.onclick = function() {
-        modal.style.display = "block";
-    }
-
-// When the user clicks on <span> (x), close the modal
-    span.onclick = function() {
-        modal.style.display = "none";
-    }
-
-// When the user clicks anywhere outside of the modal, close it
-    window.onclick = function(event) {
-        if (event.target === modal) {
-            modal.style.display = "none";
-        }
-    }
+//     // Get the modal
+//     let modal = document.getElementById("myModal");
+//
+// // Get the button that opens the modal
+//     let btn = document.getElementById("myBtn");
+//
+// // Get the <span> element that closes the modal
+//     let span = document.getElementsByClassName("close")[0];
+//
+// // When the user clicks on the button, open the modal
+//     btn.onclick = function() {
+//         modal.style.display = "block";
+//     }
+//
+// // When the user clicks on <span> (x), close the modal
+//     span.onclick = function() {
+//         modal.style.display = "none";
+//     }
+//
+// // When the user clicks anywhere outside of the modal, close it
+//     window.onclick = function(event) {
+//         if (event.target === modal) {
+//             modal.style.display = "none";
+//         }
+//     }
 
 
     // const down = document.getElementsByTagName("option")
@@ -134,14 +284,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // Functie voor de foto preview
-    function updateProfielPreview(url) {
-        const previewElement = uploadedImage;
-        if (url) {
-            previewElement.src = url;
-        } else {
-            previewElement.style.display = "none";
-        }
-    }
 
     // const nomba1 = document.querySelector("#interest1")
     // const options = ['herfst', 'zomer', 'lente'];

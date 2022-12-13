@@ -40,7 +40,7 @@
 
 
 <main class="m-container profile">
-    <!-- linker section -->
+    <!-- linker     section -->
     <section>
         <div class="info">
             <h4 id="name-1">Naam Achternaam, leeftijd</h4>    <!-- naam/age gebruiker -->
@@ -51,43 +51,61 @@
             <label class="-label" for="profilePicture">
                 <span>Wijzig Foto</span>
             </label>
-            <img src="assets/img/no-image-available.jpeg" alt="profielfoto" id="profilePreview"/>
+            <img src="" alt="profielfoto" id="profilePreview"/>
             <input id="profilePicture" type="file"/>
         </div>
-        <div class="output">
-            <button class="btn" id="profileButton">Uploaden</button>
-        </div>
+<!--        <div class="output">-->
+<!--            <button class="btn" id="profileButton">Uploaden</button>-->
+<!--        </div>-->
 
         <!-- biografie article met edit icoon -->
         <img src="assets/img/biografie.png" alt="biografie" class="bio-icon">
         <article class="bio">
             <button class="edit-icon">
-                <i class="fa-solid fa-check"></i>
+                <i class="fa-sharp fa-solid fa-square-check"></i>
             </button>
             <label>
                 <textarea class="bio-text" maxlength="250">Vul hier u biografie in. Klaar? klik dan op de check knop.</textarea>
             </label>
         </article>
+        <hr>
         <!-- interesses informatie -->
-        <div class="interesse-cage">
-                <i id="myBtn" class="fa-sharp fa-solid fa-pen-to-square edit-icon2"></i>
-            <!-- The Modal -->
-            <div id="myModal" class="modal">
-                <!-- Modal content -->
-                <div class="modal-content">
-                    <span class="close">&times;</span>
-                    <h4>Kies u interesses.</h4>
-                    <button class="confirm">Confirm</button>
-                </div>
+        <div class="drie-interests">
+            <div class="interesse-cage">
+                <h5 class="Interesses">eerste interesse</h5>
+                <ul>
+                    <li class="lijst">
+                        <label>
+                            <select class="select1">
+                                <option selected disabled hidden value="">-- klik en kies hier --</option>
+                            </select>
+                        </label>
+                    </li>
+                </ul>
             </div>
-            <h5 class="Interesses">Interesses</h5>
-            <hr>
-            <ul>
-                <li class="lijst">Musea</li>
-                <li class="lijst">Wandelen</li>
-                <li class="lijst">Dieren</li>
-                <li class="lijst">Sport</li>
-            </ul>
+            <div class="interesse-cage and2">
+                <h5 class="Interesses">tweede interesse</h5>
+                <ul>
+                    <li class="lijst">
+                        <label>
+                            <select class="select2">
+                            </select>
+                        </label>
+                    </li>
+                </ul>
+                <button class="btn btn-interesses">opslaan</button>
+            </div>
+            <div class="interesse-cage and3">
+                <h5 class="Interesses">derde interesse</h5>
+                <ul>
+                    <li class="lijst">
+                        <label>
+                            <select class="select3">
+                            </select>
+                        </label>
+                    </li>
+                </ul>
+            </div>
         </div>
     </section>
 
@@ -95,8 +113,8 @@
     <!-- RECHTER SECTION -->
     <section>
         <div class="art-input">
-            <label for="naam">Naam</label>
-            <input type="text" id="naam" placeholder="Naam">
+            <label for="naam">Voornaam</label>
+            <input type="text" id="naam" placeholder="Voornaam">
 
             <label for="achternaam">Achternaam</label>
             <input type="text" id="achternaam" placeholder="Achternaam">
@@ -113,6 +131,16 @@
 </main>
 </body>
 </html>
+<!--                <i id="myBtn" class="fa-sharp fa-solid fa-pen-to-square edit-icon2"></i>-->
+<!--            &lt;!&ndash; The Modal &ndash;&gt;-->
+<!--            <div id="myModal" class="modal">-->
+<!--                &lt;!&ndash; Modal content &ndash;&gt;-->
+<!--                <div class="modal-content">-->
+<!--                    <span class="close">&times;</span>-->
+<!--                    <h4>Kies u interesses.</h4>-->
+<!--                    <button class="confirm">Confirm</button>-->
+<!--                </div>-->
+<!--            </div>-->
 <!--<option id="interestChange">Zwemmen</option>-->
 <!--<option id="interestChange-2">Musea</option>-->
 <!--<option selected id="interestChange-3">Wandelingen</option>-->
@@ -123,3 +151,9 @@
 <!--<option id="interestChange-8">Sport</option>-->
 <!--<option id="interestChange-9">Sport</option>-->
 <!--<option id="interestChange-10">Sport</option>-->
+<!--<option value="Eten"></option>-->
+<!--<option value="Zonnen"></option>-->
+<!--<option value="Skiën"></option>-->
+<!--<option value="Interessant eten"></option>-->
+<!--<option value="Toeristische attracties"></option>-->
+<!--<option value="wielrennen"></option>-->
