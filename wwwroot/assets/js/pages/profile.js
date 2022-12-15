@@ -154,7 +154,7 @@ document.addEventListener("DOMContentLoaded", function () {
     selectButton.addEventListener("click", function (e){
         e.preventDefault()
         if (!selectOne.value || !selectTwo.value || !selectThree.value){
-            alert("Kies alle 3 de interesses!")
+            alert("Kies alle 3 de interesses! Voor verandering selecter huidige interesse opnieuw.")
 
         }
         else {
@@ -174,6 +174,26 @@ document.addEventListener("DOMContentLoaded", function () {
             previewElement.style.display = "none";
         }
     }
+    let modal = document.querySelector("#myModal");
+    let btn = document.querySelector("#myBtn");
+    let span = document.querySelector(".close");
+
+// When the user clicks on the button, open the modal
+    btn.onclick = function() {
+        modal.style.display = "block";
+    }
+
+// When the user clicks on (x), close the modal
+    span.onclick = function() {
+        modal.style.display = "none";
+    }
+
+// When the user clicks anywhere outside of the modal, close it
+//     window.onclick = function(event) {
+//         if (event.target === modal) {
+//             modal.style.display = "none";
+//         }
+//     }
     FYSCloud.API
         .queryDatabase("SELECT id, birth, name, profile_picture, last_name, state, email, bio, interest_one, interest_two, interest_three, TIMESTAMPDIFF(YEAR, birth, CURRENT_DATE()) AS age FROM user WHERE id =?",[userId])
         .then(function (data) {

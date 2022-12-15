@@ -30,7 +30,7 @@ section {
 
 /* stukje info onder profiel foto */
 .info {
-    position: relative; left: 365px; bottom: 20px;
+    position: relative; left: 365px; bottom: 45px;
     font-size: 15px;
     text-align: left;
 }
@@ -111,87 +111,72 @@ input {                         /* css voor binnenkant van inputs */
     display: flex;
 }
 
-/*.dropdown{*/
-/*    position: absolute;  top: 450px; left: 1450px;*/
-/*    display: inline-block;*/
-/*    padding: 5px;*/
-/*}*/
-/*.dropdown-content{*/
-/*    display: none;*/
-/*    position: absolute; right: 245px;*/
-/*    background-color: #f9f9f9;*/
-/*    min-width: 160px;*/
-/*    padding: 12px 12px;*/
-/*    z-index: 5;*/
-/*}*/
-/*.dropdown:hover .dropdown-content{*/
-/*    display: block;*/
-/*}*/
-/*.drop-btn{*/
-/*    background-color: #003580;*/
-/*    color: white;*/
-/*    padding: 16px;*/
-/*    font-size: 16px;*/
-/*    border-radius: 10px;*/
-/*    border: none;*/
-/*    cursor: pointer;*/
-/*}*/
-/*.card{*/
-/*    background-color: floralwhite;*/
-/*    width: 350px;*/
-/*    height: 120px;*/
-/*    border: 1px solid black;*/
-/*    border-radius: 5px;*/
-/*    position: relative;*/
-/*    margin: 5px;*/
-/*    box-shadow: 0 0 5px;*/
-/*}*/
-/*.card p{*/
-/*    font-family: sans-serif;*/
-/*    margin: 0 0 0 10px;*/
-/*}*/
-/*.card img{*/
-/*    height: 95px;*/
-/*    width: 110px;*/
-/*    border: 1px solid black;*/
-/*    border-radius: 5px;*/
-/*}*/
 
-/*.info-drop{*/
-/*    position:absolute;*/
-/*    left:160px;*/
-/*    top:30px;*/
-/*    color: black;*/
-/*    line-height:25px;*/
-/*    font-size:18px;*/
-/*}*/
-/*.button-block{*/
-/*    position: absolute;*/
-/*    right: 10px;*/
-/*    top: 70px;*/
-/*}*/
+.dropdown-content{
+    background-color: #f9f9f9;
+    min-width: 160px;
+    padding: 12px 12px;
+    z-index: 5;
+}
 
-/*.button-block div{*/
-/*    display: inline-block;*/
-/*}*/
-/*.confirm{*/
-/*    background-color: #5FA8D3;*/
-/*    color: black;*/
-/*    padding: 7px;*/
-/*    border-radius: 2px;*/
-/*    margin-right: 10px;*/
-/*    cursor: pointer;*/
-/*}*/
-/*.delete{*/
-/*    border: 1px solid black;*/
-/*    color: black;*/
-/*    background-color: darkgray;*/
-/*    margin-right: 0;*/
-/*}*/
-/*.button-block div:hover{*/
-/*    opacity: .8;*/
-/*    cursor: pointer;*/
-/*}*/
+.card{
+    display: flex;
+    background-color: floralwhite;
+    width: 493px;
+    height: 120px;
+    border: 1px solid black;
+    border-radius: 5px;
+    position: relative;
+    margin: 20px;
+    box-shadow: 0 0 5px;
+}
+.card p{
+    font-family: sans-serif;
+    margin: 0 0 0 10px;
+}
+.card img{
+    height: 95px;
+    width: 110px;
+    border: 1px solid black;
+    border-radius: 5px;
+}
+
+.info-drop{
+    margin-top: 40px;
+    text-align: left;
+    color: black;
+    line-height:25px;
+    font-size:18px;
+}
+.button-block{
+    position: absolute;
+    right: 10px;
+    top: 10px;
+}
+
+.button-block div{
+    display: flex;
+    margin: 10px;
+}
+.confirm{
+    background-color: #5FA8D3;
+    color: black;
+    padding: 7px;
+    border-radius: 2px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+.delete{
+    border: 1px solid black;
+    color: black;
+    padding: 7px;
+    background-color: darkgray;
+    margin-right: 0;
+}
+.button-block div:hover{
+    opacity: .8;
+    cursor: pointer;
+}
 
 .bio {                            /* de biografie */
     position: relative; right: 10px; bottom: 160px;
@@ -273,11 +258,19 @@ hr {
     cursor: pointer;
 }
 
-.edit-icon2 {                       /* edit icoon interesses */
-    position: relative; left: 370px;
-    height: 20px;
-    width: 20px;
+.verzoeken {                       /* vriendschap verzoeken */
+    position: relative; left: 1365px;
+    background-color: #5FA8D3;
+    width: 220px;
+    padding: 10px;
+    font-size: 17px;
+    font-weight: bold;
+    box-shadow: 0 0 5px;
+    z-index: 1;
     cursor: pointer;
+}
+.fa-user-group{
+    font-size: 40px;
 }
 .edit-icon-3{
     position: relative; right: 157px; bottom: 338px;
@@ -349,7 +342,7 @@ hr {
     z-index: 0;
 }
 .output {
-    position: relative; right: 200px; bottom: 240px;
+    position: relative; right: 200px; bottom: 270px;
     color: transparent;
     transition: all 0.3s ease;
     display: flex;
@@ -398,36 +391,34 @@ hr {
 .and3{
     position: relative; left: 360px;
 }
-.fa-square-check{
 
-}
 .fa-square-check:hover{
     opacity: .7;
 }
 
-/*.modal {*/
-/*    display: none; !* Hidden by default *!*/
-/*    position: fixed; !* Stay in place *!*/
-/*    z-index: 1; !* Sit on top *!*/
-/*    left: 0;*/
-/*    top: 0;*/
-/*    width: 100%; !* Full width *!*/
-/*    height: 100%; !* Full height *!*/
-/*    overflow: hidden; !* Enable scroll if needed *!*/
-/*    background-color: rgb(0,0,0); !* Fallback color *!*/
-/*    background-color: rgba(0,0,0,0.4); !* Black w/ opacity *!*/
-/*}*/
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 2; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: hidden; /* Enable scroll if needed */
+    background-color: rgba(0,0,0,0.6); /* Black w/ opacity */
+}
 
-/*!* Modal Content/Box *!*/
-/*.modal-content {*/
-/*    background-color: #fefefe;*/
-/*    text-align: center;*/
-/*    margin: 15% auto; !* 15% from the top and centered *!*/
-/*    padding: 20px;*/
-/*    border: 1px solid #888;*/
-/*    width: 50%; !* Could be more or less, depending on screen size *!*/
-/*    height: 50%;*/
-/*}*/
+/* Modal Content/Box */
+.modal-content {
+    background-color: #fefefe;
+    text-align: center;
+    margin: 15% auto; /* 15% from the top and centered */
+    padding: 15px;
+    border: 1px solid #888;
+    width: 40%; /* Could be more or less, depending on screen size */
+    height: 50%;
+    border-radius: 10px;
+}
 /*.modal-content ul{*/
 /*    margin-top: 70px;*/
 /*    margin-bottom: 80px;*/
@@ -438,20 +429,21 @@ hr {
 /*    margin: 40px;*/
 /*}*/
 
-/*!* The Close Button *!*/
-/*.close {*/
-/*    color: black;*/
-/*    float: right;*/
-/*    font-size: 28px;*/
-/*    font-weight: bold;*/
-/*}*/
+/* The Close Button */
+.close {
+    position: relative; bottom: 10px;
+    color: black;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
 
-/*.close:hover,*/
-/*.close:focus {*/
-/*    color: black;*/
-/*    text-decoration: none;*/
-/*    cursor: pointer;*/
-/*}*/
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
 
 @media (max-width: 360px){
     main {
