@@ -5,7 +5,6 @@ document.addEventListener("DOMContentLoaded", function () {
     passwordChange();
     loginProcedure();
     eyePassword();
-
 })
 
 /**

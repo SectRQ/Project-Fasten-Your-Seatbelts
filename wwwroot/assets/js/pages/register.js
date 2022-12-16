@@ -18,6 +18,19 @@ function createUser(user) {
         [user.email, user.wachtwoord, user.naam, user.achternaam, user.provincie, user.birthday, user.specialCode]
     ).then(function (data) {
         FYSCloud.Session.set("userId", data.insertId);
+        // FYSCloud.API.queryDatabase(
+        //     "INSERT INTO verification (code, user_id) VALUES (? ?)",
+        // [user.specialCode, data.insertId]
+        // ).then(function (data) {
+        //   console.log(data)
+        // }).catch(reason => {
+        //     console.log(reason);
+        // })
+
+
+        // FYSCloud.API.queryDatabase(
+        //     "SELECT u.id, u.special_code FROM fys_is106_4_dev.verification v INNER JOIN  fys_is106_4_dev.user u ON v.user_id = ?",
+
         console.log(data);
     }).catch(function (reason) {
         console.log(reason);
@@ -132,6 +145,7 @@ function registreerProces() {
                 provincie: provincie, birthday: geboorteDatum, specialCode: generateRandomNumber()
             };
 
+
             // Insert Query met de fyscloud querydatabase
             createUser(user);
 
@@ -175,7 +189,7 @@ function sendEmail(naam, email) {
 >--><h3>
 <a href="https://www.corendon.nl/?gclid=CjwKCAiAv9ucBhBXEiwA6N8nYCRBNmvoKOw0AZTPxdhPqWoio8HqwEfhInFR9omr3elQUT2j709fVxoCpnIQAvD_BwE&gclsrc=aw.ds">
 LINK</a> voor de actuele vluchtaanbiedingen van Corendob</h3>
-<h3>en bevestig uw account!</h3> Namens, CorWithMe`,
+<h>en bevestig uw account!</h> Namens, CorWithMe`,
     }).then(function (data) {
         console.log(data);
     }).catch(function (err) {
