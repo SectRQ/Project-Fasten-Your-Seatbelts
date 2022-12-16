@@ -195,7 +195,7 @@ function sendEmail(specialCode) {
         subject: "RE: Verander uw wachtwoord",
         html: `<h3>Beste gebruiker,<br>U heeft een verzoek gedaan om uw wachtwoord te veranderen.
  Dit kan gemakkelijk door op de link te klikken
- <a href="http://localhost:63342/CorWithMe/wwwroot/wachtwoord_veranderen.html">
+ <a href="https://dev-is106-4.fys.cloud/wachtwoord_veranderen.html">
 LINK</a>. En dan uw email, speciale code en uw nieuw wachtwoord invullen. Jouw speciale code is:` + specialCode +
 `<br>Namens, CorWithMe</h3>`,
     }).then(function (data) {
