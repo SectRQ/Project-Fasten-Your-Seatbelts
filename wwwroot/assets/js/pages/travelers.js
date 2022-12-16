@@ -456,6 +456,43 @@ function closeForm() {
 */
 
 
+    function handeFriend(data){
+        FYSCloud.Utils.fetchAndParseHtml("assets/templates/verzoekenTemplate.html")
+            .then(function (xhtml) {
+
+                const friendTemplate = xhtml[0];
+
+                //template informatie gecreerd
+                friendTemplate.querySelector("#img").src = data["profile_picture"];
+                friendTemplate.querySelector(".name").innerHTML = data["name"] + " " + data["last_name"];
+                friendTemplate.querySelector(".locatie").innerHTML = data["state"];
+                friendTemplate.querySelector(".Introduction").innerHTML = "Interesses: " + data["interest_one"] + ", "
+                    + data["interest_two"] + ", " + data["interest_three"]
+
+                /**
+                 *  datum berekend en in template gezet
+                 * */
+
+                const date = new Date(data["birth"]);
+                const today = new Date();
+                const yearOld = today.getFullYear() - date.getFullYear();
+                template.querySelector('#leeftijd').innerHTML = `${yearOld} jaar oud`;
+
+
+                template.addEventListener("click", function () {
+
+                    FYSCloud.URL.redirect("profiel_match.html", {
+                        id: data.id
+                    });
+                });
+
+
+                document.querySelector(".grid-container").appendChild(template);
+
+
+            })
+    }
+
 
 
 

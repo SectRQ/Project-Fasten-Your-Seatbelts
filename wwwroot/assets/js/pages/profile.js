@@ -153,9 +153,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const selectButton = document.querySelector(".btn-interesses");
     selectButton.addEventListener("click", function (e){
         e.preventDefault()
-        if (!selectOne.value || !selectTwo.value || !selectThree.value){
-            alert("Kies alle 3 de interesses! Voor verandering selecter huidige interesse opnieuw.")
-
+        if(!selectOne.value || !selectTwo.value || !selectThree.value){
+            alert("U heeft geen interesse aangepast.")
         }
         else {
             FYSCloud.API.queryDatabase("UPDATE user SET interest_one=?, interest_two=?, interest_three=? WHERE id=?"
