@@ -42,6 +42,7 @@ body{
 
 .bi-eye-slash {
     right: 1%;
+    top: 1%;
     cursor: pointer;
     color: black;
 }

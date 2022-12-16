@@ -7,7 +7,7 @@
 .question {
     border-radius: 8px;
     padding: 16px;
-    border: 1px solid #E7E7E7;
+    border: 1px solid #0071C2;
 
 
 }
@@ -46,6 +46,12 @@
     background: #0071C2;
     color: #fff;
     padding: 12px;
+}
+
+.verzendMessage {
+    color: #fff;
+    background: #0071C2;
+    cursor: pointer;
 }
 
 .contact-container {

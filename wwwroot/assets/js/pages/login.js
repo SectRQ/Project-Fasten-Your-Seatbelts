@@ -2,10 +2,10 @@ document.addEventListener("DOMContentLoaded", function () {
     otherPage();
     on();
     off();
-    sendEmail();
     passwordChange();
     loginProcedure();
     eyePassword();
+
 })
 
 /**
@@ -60,6 +60,11 @@ function loginProcedure() {
 
                 console.log(data.id)
                 FYSCloud.Session.set("userId", data.id);
+                FYSCloud.Session.set("userName", data.name);
+                FYSCloud.Session.set("userMail", data.email)
+
+
+
                 console.log(FYSCloud.Session.get("userId"));
                 FYSCloud.URL.redirect("index.html");
 

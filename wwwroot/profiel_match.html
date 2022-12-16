@@ -7,6 +7,9 @@
     <link rel="stylesheet" href="assets/css/default.css">
     <link rel="stylesheet" href="assets/css/profile.css">
     <script src="https://cdn.fys.cloud/fyscloud/0.0.4/fyscloud.min.js"></script>
+    <script src="assets/js/config.dev.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/pages/profile_match.js"></script>
 </head>
 
 <body>
@@ -16,17 +19,17 @@
 <main class="m-container profile">
     <!-- linker section -->
     <section>
-        <div class="info">
-            <h4>Niko Amstel, 58</h4>    <!-- naam/age gebruiker -->
-            <p class="one"><img src="assets/img/locatie-icon.png" alt="locatie icoon" class="small-icon">Noord-holland</p>
-            <p class="two two-blur"><img src="assets/img/e-mail_icon.png" alt="e-mail icoon" class="small-icon">NikoNumber15@hotmail.com</p>
+        <div class="info-match">
+            <h4 id="name-1">Niko Amstel, 58</h4>    <!-- naam/age gebruiker -->
+            <div class="one"><img src="assets/img/locatie-icon.png" alt="locatie icoon" class="small-icon"><p id="staat">Noord-holland</p></div>
+            <div class="two two-blur"><img src="assets/img/e-mail_icon.png" alt="e-mail icoon" class="small-icon"><p id="profiel-mail">Baskooistra1@gmail.com</p></div>
         </div>
         <article>
-            <img src="assets/img/travelers2.png" alt="profiel foto" class="profile-image">
+            <img id="profilePreview" src="assets/img/travelers2.png" alt="profiel foto" class="profile-image">
         </article>
         <!-- biografie article met edit icoon -->
-        <img src="assets/img/biografie.png" alt="biografie" class="bio-icon">
-        <article class="bio">
+        <img src="assets/img/biografie.png" alt="biografie" class="bio-icon bio-icon2">
+        <article class="bio bio2">
             <p class="bio-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
                 incididunt ut labore et dolore magna aliqua.
                 Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
@@ -41,18 +44,14 @@
         <!-- interesses informatie -->
         <div class="tweede-interest">
             <h5 class="Interesses Interesses2">Interesses</h5>
-            <hr>
             <ul>
-                <li class="lijst">Natuur</li>
-                <li class="lijst">Sporten</li>
-                <li class="lijst">Uit eten</li>
-                <li class="lijst">Skieën</li>
+                <li class="lijst it1"></li>
+                <li class="lijst it2"></li>
+                <li class="lijst it3"></li>
             </ul>
         </div>
 
     </section>
 </main>
 </body>
-<script src="assets/js/config.dev.js"></script>
-<script src="assets/js/app.js"></script>
 </html>
