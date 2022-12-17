@@ -7,10 +7,11 @@ document.addEventListener("DOMContentLoaded", function (){
     const interest1 = document.querySelector(".it1")
     const interest2 = document.querySelector(".it2")
     const interest3 = document.querySelector(".it3")
+    const userId = FYSCloud.Session.get("userId")
 
     const matchId = FYSCloud.URL.queryString("id")
     if(!matchId) {
-        FYSCloud.URL.redirect("travelers.html");
+        FYSCloud.URL.redirect("profile.html");
 
         return;
     }
@@ -27,7 +28,16 @@ document.addEventListener("DOMContentLoaded", function (){
             interest1.innerHTML = match["interest_one"]
             interest2.innerHTML = match["interest_two"]
             interest3.innerHTML = match["interest_three"]
-
+            const btnFriend = document.querySelector(".btn-friend")
+            btnFriend.addEventListener("click", function(){
+                FYSCloud.API.queryDatabase("INSERT INTO friend_request (from_request_id, to_request_id, accepted) VALUES (?,?,?)",[userId, matchId, 0])
+                    .then(function (data1){
+                        alert("Vriendschap verzoek is verzonden!")
+                        console.log(data1)
+                    }).catch(function (reason1){
+                    console.log(reason1)
+                })
+            });
             console.log(data)
         }).catch(function (reason){
             console.log(reason)
