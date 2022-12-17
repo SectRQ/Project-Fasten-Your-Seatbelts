@@ -125,44 +125,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     console.log(sessionId);
 
 
-
-                    let btnFriendReq = template.querySelector('#btn-profile-vriend');
-
-                    btnFriendReq.addEventListener("click", function () {
-
-                        FYSCloud.API.queryDatabase(
-                            "INSERT INTO friend_request (from_request_id,to_request_id,accepted) VALUES (?,?,?)", [sessionId, data.id, 0])
-                            .then(function (data) {
-                                data.forEach(element => {
-                                    console.log(element);
-
-                                });
-                            }).catch(function (reason) {
-                            console.log(reason);
-                        });
-                        FYSCloud.Utils.fetchAndParseHtml("assets/templates/verzoekenTemplate.html").then(function (xhtml) {
-
-
-                            const xtemplate = xhtml[0];
-
-                            //template informatie gecreerd
-                            xtemplate.querySelector("#verzoekImage").src = data["profile_picture"];
-                            xtemplate.querySelector(".name").innerHTML = data["name"] + " " + data["last_name"];
-
-
-
-                            document.querySelector(".modal-content").appendChild(xtemplate);
-
-                        })
-                           });
-
-
-
-
-
-
-
-                  /*  const btnFriend = template.querySelector("#btn-profile-vriend")
+                    const btnFriend = template.querySelector("#btn-profile-vriend")
                     btnFriend.addEventListener("click", function(){
                         FYSCloud.API.queryDatabase("INSERT INTO friend_request (from_request_id, to_request_id, accepted) VALUES (?,?,?)",[userId, data.id, 0])
                             .then(function (data1){
@@ -173,7 +136,6 @@ document.addEventListener("DOMContentLoaded", function () {
                     });
 
                     let userId = FYSCloud.Session.get("userId")
-                    console.log(userId)*/
 
 
 

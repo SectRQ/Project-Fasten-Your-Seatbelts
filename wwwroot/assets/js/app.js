@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
                 document.body.insertBefore(firstElement, document.body.firstChild);
 
-                document.querySelector(".logout").addEventListener("click", function() {
+                document.querySelector(".logout").addEventListener("click", function () {
                     removeUser();
                 })
             })
@@ -72,7 +72,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     let logoutBtn = document.querySelector(".logout-btn");
 
     if (logoutBtn) {
-        logoutBtn.addEventListener("click", function(e) {
+        logoutBtn.addEventListener("click", function (e) {
             removeUser();
         })
     }
@@ -167,8 +167,13 @@ document.addEventListener("DOMContentLoaded", async function () {
             },
         }, travelers: {
             search_btn: {
-                nl: "Zoeken", en: "Search"
+                nl: "Zoeken",
+                en: "Search"
             },
+            radioButtons: {
+
+            }
+
         }, about_us: {
             header: {
                 nl: "Over ons", en: "About us"
