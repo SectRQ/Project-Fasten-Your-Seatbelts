@@ -57,8 +57,6 @@ function loginProcedure() {
                 console.log(data);
 
                 // Guard clauses
-
-                console.log(data.id)
                 FYSCloud.Session.set("userId", data.id);
                 FYSCloud.Session.set("userName", data.name);
                 FYSCloud.Session.set("userMail", data.email)
@@ -66,7 +64,13 @@ function loginProcedure() {
 
 
                 console.log(FYSCloud.Session.get("userId"));
-                FYSCloud.URL.redirect("index.html");
+
+                if (data.admin === 1) {
+                    FYSCloud.Session.set("admin", 1);
+                    FYSCloud.URL.redirect("admin.html");
+                } else {
+                    FYSCloud.URL.redirect("index.html");
+                }
 
                 FYSCloud.API.sendEmail({
                     from: {

@@ -9,6 +9,10 @@ document.addEventListener("DOMContentLoaded", async function () {
                 checkLoggedIn(firstElement);
 
                 document.body.insertBefore(firstElement, document.body.firstChild);
+
+                document.querySelector(".logout").addEventListener("click", function() {
+                    removeUser();
+                })
             })
 
         FYSCloud.Utils.fetchAndParseHtml("_admin_footer.html")
@@ -69,9 +73,16 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     if (logoutBtn) {
         logoutBtn.addEventListener("click", function(e) {
-            FYSCloud.Session.remove("userId");
-            FYSCloud.URL.redirect("login.html");
+            removeUser();
         })
+    }
+
+    function removeUser() {
+        FYSCloud.Session.remove("userId");
+        FYSCloud.Session.remove("userName");
+        FYSCloud.Session.remove("userMail");
+        FYSCloud.Session.remove("admin");
+        FYSCloud.URL.redirect("login.html");
     }
 
     let language = FYSCloud.Session.get("language");

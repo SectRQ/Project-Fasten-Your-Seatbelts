@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", function () {
-    let countMessages = FYSCloud.API.queryDatabase("SELECT * FROM contact_form");
+    let messages = FYSCloud.API.queryDatabase("SELECT * FROM contact_form");
 
-    countMessages.then(
+    messages.then(
         function (data) {
             data.forEach(message => {
                 let row = document.createElement("tr");
