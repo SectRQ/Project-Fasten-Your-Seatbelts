@@ -4,17 +4,20 @@ document.addEventListener("DOMContentLoaded", function () {
     const email = document.querySelector("#profiel-mail");
     const imageInput = document.querySelector("#profilePicture");
     const uploadedImage = document.querySelector("#profilePreview");
-    const selectThree = document.querySelector(".select3")
-    const selectTwo = document.querySelector(".select2")
-    const selectOne = document.querySelector(".select1")
+    let selectThree = document.querySelector(".select3")
+    let selectTwo = document.querySelector(".select2")
+    let selectOne = document.querySelector(".select1")
+
     const userId = FYSCloud.Session.get("userId")
     console.log(userId)
 
-    const nameChange = document.querySelector("#naam")
-    const lastNameChange = document.querySelector("#achternaam")
-    const ageChange = document.querySelector("#leeftijd")
-    const emailChange = document.querySelector("#mail")
-    const provincieInput = document.querySelector(".input-provincie")
+    let nameChange = document.querySelector("#naam")
+    let lastNameChange = document.querySelector("#achternaam")
+    let ageChange = document.querySelector("#leeftijd")
+    let emailChange = document.querySelector("#mail")
+    let provincieInput = document.querySelector(".input-provincie")
+
+    // Gegevens updaten
     document.querySelector("#button-change").addEventListener("click", function (){
         FYSCloud.API.queryDatabase("UPDATE user SET name =?, last_name =?, birth =?, email =?, state =? WHERE id =?",
             [nameChange.value, lastNameChange.value, ageChange.value, emailChange.value, provincieInput.value, userId])
@@ -25,6 +28,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 console.log(reason)
         })
     })
+    // Biografie update
     const biografie = document.querySelector(".bio-text");
     document.querySelector(".edit-icon").addEventListener("click", function (){
         FYSCloud.API.queryDatabase("UPDATE user SET bio=? WHERE id=?", [biografie.value, userId])
@@ -179,24 +183,21 @@ document.addEventListener("DOMContentLoaded", function () {
     let span = document.querySelector(".close");
 
 // When the user clicks on the button, open the modal
-    btn.onclick = function() {
+    btn.addEventListener("click", function (){
         modal.style.display = "block";
-    }
+        document.body.style.overflowY = "hidden";
+    })
 
-// When the user clicks on (x), close the modal
-    span.onclick = function() {
+    // When the user clicks on (x), close the modal
+    span.addEventListener("click", function (){
         modal.style.display = "none";
-    }
+        document.body.style.overflowY = "auto";
+    })
 
-// When the user clicks anywhere outside of the modal, close it
-//     window.onclick = function(event) {
-//         if (event.target === modal) {
-//             modal.style.display = "none";
-//         }
-//     }
     FYSCloud.API
-        .queryDatabase("SELECT id, birth, name, profile_picture, last_name, state, email, bio, interest_one, interest_two, interest_three, TIMESTAMPDIFF(YEAR, birth, CURRENT_DATE()) AS age FROM user WHERE id =?",[userId])
+        .queryDatabase("SELECT birth, name, profile_picture, last_name, state, email, bio, interest_one, interest_two, interest_three, TIMESTAMPDIFF(YEAR, birth, CURRENT_DATE()) AS age FROM user WHERE id =?",[userId])
         .then(function (data) {
+
             const user = data[0];
             name.innerHTML = user["name"] + " " + user["last_name"] + ", " + user["age"];
             provincie.innerHTML = user["state"]
@@ -210,6 +211,34 @@ document.addEventListener("DOMContentLoaded", function () {
         }).catch(function (reason) {
         console.log(reason);
     });
+    FYSCloud.API
+        .queryDatabase("SELECT birth, name, profile_picture, last_name,TIMESTAMPDIFF(YEAR, birth, CURRENT_DATE()) AS age FROM user INNER JOIN friend_request ON id = from_request_id WHERE to_request_id = ?", [userId])
+        .then(function (data){
+            for (let i=0; i < data.length; i++){
+                const user = data[i];
+
+                FYSCloud.Utils.fetchAndParseHtml("assets/templates/verzoekenTemplate.html")
+                    .then(function (data2){
+                        const verzoek = data2[0];
+                        verzoek.querySelector("#verzoekImage").src = user["profile_picture"];
+                        verzoek.querySelector("#verzoekNaam").innerHTML = user["name"] + " " + user["last_name"];
+                        verzoek.querySelector(".smallcard-font").innerHTML = user["age"]+ " " + "jaar";
+                        verzoek.querySelector("#verzoekImage").addEventListener("click", function(){
+                            FYSCloud.URL.redirect("profiel_match.html", {
+                                id: user.id
+                            })
+                        })
+                        document.querySelector(".modal-content").appendChild(verzoek)
+
+                        console.log(data2)
+                    }).catch(function (reason2){
+                    console.log(reason2)
+                })
+            }
+            console.log(data)
+        }).catch(function (reason){
+            console.log(reason)
+    })
 
 
 
@@ -222,6 +251,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
+// When the user clicks anywhere outside of the modal, close it
+//     window.onclick = function(event) {
+//         if (event.target === modal) {
+//             modal.style.display = "none";
+//         }
+//     }
     // if (selectOne.value === selectTwo.value === selectThree.value){
     //     alert("Kies verschillende interesses!")
     // }
