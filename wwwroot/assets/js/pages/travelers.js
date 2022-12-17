@@ -121,43 +121,78 @@ document.addEventListener("DOMContentLoaded", function () {
                     /**
                      * Vriendschapsverzoeksturen
                      * */
-                    const sessionId= FYSCloud.Session.get("userId");
+                    const sessionId = FYSCloud.Session.get('userId');
                     console.log(sessionId);
 
 
-                    let btnFriendReq = template.querySelector('.btn-profile');
+
+                    let btnFriendReq = template.querySelector('#btn-profile-vriend');
 
                     btnFriendReq.addEventListener("click", function () {
 
                         FYSCloud.API.queryDatabase(
-                            "INSERT INTO friend_request (from_request_id,to_request_id,accepted) VALUES (?,?,?)",[sessionId,data.id, 0])
+                            "INSERT INTO friend_request (from_request_id,to_request_id,accepted) VALUES (?,?,?)", [sessionId, data.id, 0])
                             .then(function (data) {
-                            data.forEach(element => {
-                                console.log(element);
-                                getInterestCheckboxData(element);
-                            });
-                        }).catch(function (reason) {
+                                data.forEach(element => {
+                                    console.log(element);
+
+                                });
+                            }).catch(function (reason) {
                             console.log(reason);
                         });
-                    })
+                        FYSCloud.Utils.fetchAndParseHtml("assets/templates/verzoekenTemplate.html").then(function (xhtml) {
 
 
-                    btnProfile.addEventListener("click", function () {
+                            const xtemplate = xhtml[0];
 
-                        FYSCloud.URL.redirect("profiel_match.html", {
-                            id: data.id
-                        });
+                            //template informatie gecreerd
+                            xtemplate.querySelector("#verzoekImage").src = data["profile_picture"];
+                            xtemplate.querySelector(".name").innerHTML = data["name"] + " " + data["last_name"];
+
+
+
+                            document.querySelector(".modal-content").appendChild(xtemplate);
+
+                        })
+                           });
+
+
+
+
+
+
+
+                  /*  const btnFriend = template.querySelector("#btn-profile-vriend")
+                    btnFriend.addEventListener("click", function(){
+                        FYSCloud.API.queryDatabase("INSERT INTO friend_request (from_request_id, to_request_id, accepted) VALUES (?,?,?)",[userId, data.id, 0])
+                            .then(function (data1){
+                                console.log(data1)
+                            }).catch(function (reason1){
+                            console.log(reason1)
+                        })
                     });
 
-                    let btnFriend1 = template.querySelector('.btn-profile-vriend');
-                    btnFriend1.addEventListener("click",function (){
-                        FYSCloud.Utils.fetchAndParseHtml("assets/templates/verzoekenTemplate.html")
+                    let userId = FYSCloud.Session.get("userId")
+                    console.log(userId)*/
 
 
-                    })
+
+
+                        btnProfile.addEventListener("click", function () {
+
+                            FYSCloud.URL.redirect("profiel_match.html", {
+                                id: data.id
+                            });
+                        });
+
+                        /* let btnFriend1 = template.querySelector('.btn-profile-vriend');
+                         btnFriend1.addEventListener("click",function (){
+                             FYSCloud.Utils.fetchAndParseHtml("assets/templates/verzoekenTemplate.html")
+
+
+                         })*/
 
                 })
-
         }
     }
 
