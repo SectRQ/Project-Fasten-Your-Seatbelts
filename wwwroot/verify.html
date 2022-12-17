@@ -6,18 +6,20 @@
     <link rel="stylesheet" href="assets/css/verify.css">
 
     <script src="https://cdn.fys.cloud/fyscloud/0.0.4/fyscloud.min.js"></script>
-    <script src="assets/js/config.js"></script>
+    <script src="assets/js/config.dev.js"></script>
     <script src="assets/js/pages/verify.js"></script>
-<!--    <script src="assets/js/app.js"></script>-->
+    <!--    <script src="assets/js/app.js"></script>-->
 </head>
 <body>
 <article id="verifyBlock">
-<h1>Verifieer uw account</h1>
+    <h1>Verifieer uw account</h1>
     <section id="inside">
-  <form method="post">
-    <h3>Herhaal uw geboortedatum:</h3>
-    <input type="date" class="geboorteDatum" placeholder="Geboortedatum" required>
-  </form>
+        <form method="post">
+            <h3>Herhaal uw geboortedatum:</h3>
+            <input id="mailVerify" type="email" class="placeHolerMail" placeholder="Email" required>
+            <input type="date" class="geboorteDatum" placeholder="Geboortedatum" required>
+            <input id="verifySum" type="email" class="placeHolerMail" placeholder="Email" required>
+        </form>
         <button type="submit" id="verify">Verifieer</button>
     </section>
 </article>

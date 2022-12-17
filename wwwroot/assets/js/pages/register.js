@@ -186,7 +186,7 @@ function sendEmail(naam, email) {
         subject: "RE: Verifieer uw account",
         html: `<h2>Beste ${naam},</h2> <h4>fijn dat je bij ons een account wilt aanmaken! <br> klik op deze </h4>
 
->--><h3>
+<h3>
 <a href="https://www.corendon.nl/?gclid=CjwKCAiAv9ucBhBXEiwA6N8nYCRBNmvoKOw0AZTPxdhPqWoio8HqwEfhInFR9omr3elQUT2j709fVxoCpnIQAvD_BwE&gclsrc=aw.ds">
 LINK</a> voor de actuele vluchtaanbiedingen van Corendon. Hier kunt u uw zelf verivieren:
 <a href="https://dev-is106-4.fys.cloud/verify.html">
