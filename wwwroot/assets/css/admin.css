@@ -69,6 +69,9 @@ footer {
 }
 
 .project-description {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     background: #F2F7FF;
     border-radius: 8px;
     padding: 10px;
@@ -139,6 +142,11 @@ footer {
 
 .project-list li {
     margin: 8px;
+}
+
+.delete-btn {
+    width: 16px;
+    height: 16px;
 }
 
 @media screen and (max-width: 700px) {
