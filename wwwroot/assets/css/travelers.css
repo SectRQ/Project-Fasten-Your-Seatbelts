@@ -151,10 +151,12 @@
 .btn-profile:hover span {
     padding-right: 15px;
 }
-.btn-profile:active{
+
+.btn-profile:active {
     transform: scale(0.98);
     box-shadow: 3px 2px 8px 1px rgba(0, 0, 0, 0.24);;
 }
+
 .btn-profile:hover span:after {
     opacity: 1;
     right: 0;
@@ -250,7 +252,6 @@ h6 {
 }
 
 
-
 /*Buttons in card*/
 .buttons {
     transform: scale(1) translate(-2%, 10%);
@@ -283,6 +284,7 @@ h6 {
     margin: 60px 10px 50px 0;
 
 }
+
 .btn-profile-vriend span {
     cursor: pointer;
     display: inline-block;
@@ -309,14 +311,14 @@ h6 {
 }
 
 
-.btn-profile-vriend:active{
+.btn-profile-vriend:active {
     box-shadow: 3px 2px 8px 1px rgba(0, 0, 0, 0.24);;
 }
 
 /*
 iconen onder elkaar zetten
 */
-.leeftijdPersonen{
+.leeftijdPersonen {
     float-defer-column: unset;
 }
 
@@ -327,9 +329,6 @@ iconen onder elkaar zetten
 [data-translate][translated] {
     visibility: visible;
 }
-
-
-
 
 
 .btn-cancel {
@@ -357,47 +356,76 @@ iconen onder elkaar zetten
 }
 
 
-
 .openButton:hover {
     opacity: 1;
 }
 
 
-
 #notification-area {
-    position:fixed;
-    top:0px;
-    right:10px;
-    width:250px;
-    height:100vh;
-    display:flex;
-    flex-direction:column;
-    justify-content:flex-end;
+    position: fixed;
+    top: 0px;
+    right: 10px;
+    width: 250px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
     z-index: 100;
 }
+
 #notification-area .notification {
-    position:relative;
-    padding:15px 10px;
-    background:#111;
-    color:#f5f5f5;
-    font-family:"Raleway";
-    font-size:14px;
-    font-weight:600;
-    border-radius:5px;
-    margin:5px 0px;
-    opacity:0;
-    left:20px;
-    animation:showNotification 500ms ease-in-out forwards;
+    position: relative;
+    padding: 15px 10px;
+    background: #111;
+    color: #f5f5f5;
+    font-family: "Raleway";
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 5px;
+    margin: 5px 0px;
+    opacity: 0;
+    left: 20px;
+    animation: showNotification 500ms ease-in-out forwards;
 
 }
+
 @keyframes showNotification {
     to {
-        opacity:1;
-        left:0px;
+        opacity: 1;
+        left: 0px;
 
     }
 }
-#notification-area .notification.success {
-    background:#389838;
 
+#notification-area .notification.success {
+    background: #389838;
+
+}
+
+@media screen and (max-width: 600px) {
+    .card {
+        width: 100%;
+        display: block;
+        margin-bottom: 20px;
+    }
+}
+@media screen and (max-width: 600px) {
+    .grid-container {
+        width: 100%;
+        display: block;
+        margin-bottom: 20px;
+    }
+}
+
+@media screen and (max-width: 300px) {
+    .unchekcedcheckbox{
+        width: 100%;
+        display: block;
+        margin-bottom:20px;
+    }
+    .sidebar {
+        width: 100%;
+        display: block;
+        margin-bottom: 20px;
+    }
 }

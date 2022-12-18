@@ -107,84 +107,74 @@ document.addEventListener("DOMContentLoaded", function () {
          * for loop gecreerd om te laten zien alsof ik meer kaarten heb
          * */
 
-
-        for (let i = 0; i < 1; i++) {
-
-
-            FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
-                .then(function (xhtml) {
+        FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
+            .then(function (xhtml) {
 
 
-                    const template = xhtml[0];
+                const template = xhtml[0];
 
-                    //template informatie gecreerd
-                    template.querySelector(".a").value = data["profile_picture"];
+                //template informatie gecreerd
+                template.querySelector(".a").value = data["profile_picture"];
 
-                    template.querySelector("#img").src = data["profile_picture"];
-                    template.querySelector(".name").innerHTML = data["name"] + " " + data["last_name"];
-                    template.querySelector(".locatie").innerHTML = data["state"];
-                    template.querySelector(".Introduction").innerHTML = "Interesses: " + data["interest_one"] + ", "
-                        + data["interest_two"] + ", " + data["interest_three"]
+                template.querySelector("#img").src = data["profile_picture"];
+                template.querySelector(".name").innerHTML = data["name"] + " " + data["last_name"];
+                template.querySelector(".locatie").innerHTML = data["state"];
+                template.querySelector(".Introduction").innerHTML = "Interesses: " + data["interest_one"] + ", "
+                    + data["interest_two"] + ", " + data["interest_three"]
 
-                    /**
-                     *  datum berekend en in template gezet
-                     * */
+                /**
+                 *  datum berekend en in template gezet
+                 * */
 
-                    const date = new Date(data["birth"]);
-                    const today = new Date();
-                    const yearOld = today.getFullYear() - date.getFullYear();
-                    template.querySelector('#leeftijd').innerHTML = `${yearOld} jaar oud`;
-
-
-                    document.querySelector(".grid-container").appendChild(template);
+                const date = new Date(data["birth"]);
+                const today = new Date();
+                const yearOld = today.getFullYear() - date.getFullYear();
+                template.querySelector('#leeftijd').innerHTML = `${yearOld} jaar oud`;
 
 
-                    let btnProfile = template.querySelector('.btn-profile');
+                document.querySelector(".grid-container").appendChild(template);
 
 
-                    /**
-                     * Vriendschapsverzoeksturen
-                     * */
-                    const sessionId = FYSCloud.Session.get('userId');
-                    console.log(sessionId);
+                let btnProfile = template.querySelector('.btn-profile');
 
 
-                    const btnFriend = template.querySelector("#btn-profile-vriend")
-                    btnFriend.addEventListener("click", function () {
-                        FYSCloud.API.queryDatabase("INSERT INTO friend_request (from_request_id, to_request_id, accepted) VALUES (?,?,?)", [userId, data.id, 0])
-                            .then(function (data1) {
-                                console.log(data1)
-                            }).catch(function (reason1) {
-                            console.log(reason1)
-                        })
-                    });
-
-                    let userId = FYSCloud.Session.get("userId")
+                /**
+                 * Vriendschapsverzoeksturen
+                 * */
+                const sessionId = FYSCloud.Session.get('userId');
+                console.log(sessionId);
 
 
-                    if (userId) {
-                        btnProfile.addEventListener("click", function () {
+                const btnFriend = template.querySelector("#btn-profile-vriend")
+                btnFriend.addEventListener("click", function () {
+                    FYSCloud.API.queryDatabase("INSERT INTO friend_request (from_request_id, to_request_id, accepted) VALUES (?,?,?)", [userId, data.id, 0])
+                        .then(function (data1) {
+                            console.log(data1)
+                        }).catch(function (reason1) {
+                        console.log(reason1)
+                    })
+                });
 
-                            FYSCloud.URL.redirect("profiel_match.html", {
-                                id: data.id
-                            });
+                let userId = FYSCloud.Session.get("userId")
+
+                if (userId) {
+                    btnProfile.addEventListener("click", function () {
+
+                        FYSCloud.URL.redirect("profiel_match.html", {
+                            id: data.id
                         });
+                    });
+                } else {
+                    btnProfile.addEventListener("click", function () {
+                        alert("U moet eerst een account aanmaken!")
+                    })
+                }
+            })
 
-                        /* let btnFriend1 = template.querySelector('.btn-profile-vriend');
-                         btnFriend1.addEventListener("click",function (){
-                             FYSCloud.Utils.fetchAndParseHtml("assets/templates/verzoekenTemplate.html")
+        /*
+               let count= "SELECT COUNT(id) AS NumberOfProducts FROM user"";
+        */
 
-
-                         })*/
-
-                    } else {
-                        btnProfile.addEventListener("click", function () {
-                            alert("U moet eerst een account aanmaken!")
-                        })
-                    }
-                })
-
-        }
 
     }
 
@@ -231,6 +221,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
     }
+
 
     /**
      * zoek namen functie word aangemaakt
