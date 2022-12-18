@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", function () {
+    chekIngelogd();
     const name = document.querySelector("#name-1");
     const provincie = document.querySelector("#staat")
     const email = document.querySelector("#profiel-mail");
@@ -411,6 +412,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 
+/**
+ * Error wanneer je niet ingelogd bent en je komt toch bij deze pagina
+ * @author Hakan
+ */
+function chekIngelogd() {
+    if (FYSCloud.Session.get("userId")) {
+
+    }
+    else {
+        location.href = "404.html";
+    }
+}
 
 
 
