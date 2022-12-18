@@ -23,6 +23,7 @@ function notify(type, message) {
 function notifySuccess() {
     notify("success", "Uw vriendschapsverzoek is succesvol verzonden");
 }
+
 /*
 
 function validateForm() {
@@ -50,9 +51,9 @@ function names() {
 }*/
 
 document.addEventListener("DOMContentLoaded", function () {
-/*
-names();
-*/
+    /*
+    names();
+    */
     // initializeSearchbar();
     document.querySelector("#search-item").addEventListener("click", () => {
         //reset kaarten
@@ -98,9 +99,6 @@ names();
     }).catch(function (reason) {
         console.log(reason);
     });
-
-
-
 
 
     function handleData(data) {
@@ -152,11 +150,11 @@ names();
 
 
                     const btnFriend = template.querySelector("#btn-profile-vriend")
-                    btnFriend.addEventListener("click", function(){
-                        FYSCloud.API.queryDatabase("INSERT INTO friend_request (from_request_id, to_request_id, accepted) VALUES (?,?,?)",[userId, data.id, 0])
-                            .then(function (data1){
+                    btnFriend.addEventListener("click", function () {
+                        FYSCloud.API.queryDatabase("INSERT INTO friend_request (from_request_id, to_request_id, accepted) VALUES (?,?,?)", [userId, data.id, 0])
+                            .then(function (data1) {
                                 console.log(data1)
-                            }).catch(function (reason1){
+                            }).catch(function (reason1) {
                             console.log(reason1)
                         })
                     });
@@ -164,8 +162,7 @@ names();
                     let userId = FYSCloud.Session.get("userId")
 
 
-
-
+                    if (userId) {
                         btnProfile.addEventListener("click", function () {
 
                             FYSCloud.URL.redirect("profiel_match.html", {
@@ -180,8 +177,15 @@ names();
 
                          })*/
 
+                    } else {
+                        btnProfile.addEventListener("click", function () {
+                            alert("U moet eerst een account aanmaken!")
+                        })
+                    }
                 })
+
         }
+
     }
 
     /**
