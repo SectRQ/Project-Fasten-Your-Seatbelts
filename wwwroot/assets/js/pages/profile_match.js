@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", function (){
 
     const matchId = FYSCloud.URL.queryString("id")
     if(!matchId) {
-        FYSCloud.URL.redirect("profile.html");
+        FYSCloud.URL.redirect("travelers.html");
 
         return;
     }
