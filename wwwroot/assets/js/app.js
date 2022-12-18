@@ -169,11 +169,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             search_btn: {
                 nl: "Zoeken",
                 en: "Search"
-            },
-            radioButtons: {
-
             }
-
         }, about_us: {
             header: {
                 nl: "Over ons", en: "About us"

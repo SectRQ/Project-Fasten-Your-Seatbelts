@@ -23,11 +23,37 @@ function notify(type, message) {
 function notifySuccess() {
     notify("success", "Uw vriendschapsverzoek is succesvol verzonden");
 }
+/*
 
+function validateForm() {
+    let x = document.forms["myForm"]["fname"].value;
+    if (x == "") {
+        alert("Name must be filled out");
+        return false;
+    }
+}
+*/
+
+/*
+function names() {
+
+    const name=document.getElementById('search-item');
+    const form = document.getElementById('form')
+
+    form.addEventListener('submit',(e)=>{
+        let message=[]
+        if(name.value==''||name.value==null){
+            message.push("Naam is vereist als je op deze knop wilt drukken")
+        }
+    })
+
+}*/
 
 document.addEventListener("DOMContentLoaded", function () {
-
-// initializeSearchbar();
+/*
+names();
+*/
+    // initializeSearchbar();
     document.querySelector("#search-item").addEventListener("click", () => {
         //reset kaarten
         document.querySelector('#btn-search').addEventListener('click', initializeSearchbar)
