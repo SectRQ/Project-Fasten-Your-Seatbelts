@@ -418,7 +418,7 @@ iconen onder elkaar zetten
 }
 
 @media screen and (max-width: 300px) {
-    .unchekcedcheckbox{
+    .option{
         width: 100%;
         display: block;
         margin-bottom:20px;
