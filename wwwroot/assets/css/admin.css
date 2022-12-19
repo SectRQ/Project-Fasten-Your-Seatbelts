@@ -20,8 +20,8 @@
     color: white;
 }
 
-.sidebar a:hover:not(.active) {
-    background-color: #555;
+.slink:hover:not(.active) {
+    background-color: #FEBB02;
     color: white;
 }
 

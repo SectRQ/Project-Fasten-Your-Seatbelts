@@ -53,6 +53,23 @@ document.addEventListener("DOMContentLoaded", async function () {
                     checkLoggedIn(firstElement);
 
                     document.body.insertBefore(firstElement, document.body.firstChild);
+
+                    if (FYSCloud.Session.get("admin")) {
+                        let dropdown = document.querySelector(".dropdown-content-v2");
+                        let drop = document.createElement("a");
+                        drop.setAttribute("data-translate", "header.admin_page");
+                        drop.setAttribute("href", "admin.html");
+                        dropdown.appendChild(drop);
+                        let navbarlinks = document.querySelector(".navbar-links");
+                        let li = document.createElement("li");
+                        li.className = "navbar-link";
+                        let a = document.createElement("a");
+                        a.setAttribute("data-translate", "header.admin_page");
+                        a.className = "link contact";
+                        a.setAttribute("href", "admin.html");
+                        li.appendChild(a);
+                        navbarlinks.appendChild(li);
+                    }
                 })
 
             await authHeader;
@@ -109,7 +126,10 @@ document.addEventListener("DOMContentLoaded", async function () {
                 nl: "Over ons", en: "About us",
             }, contact_link: {
                 nl: "Contact", en: "Contact",
+            }, admin_page: {
+                nl: "Admin paneel", en: "Admin panel"
             }
+
         }, footer: {
             footer_text: {
                 nl: "Aangedreven door corwithme", en: "Powered by corwithme"
@@ -295,11 +315,18 @@ document.addEventListener("DOMContentLoaded", async function () {
     FYSCloud.Localization.setTranslations(translations);
     FYSCloud.Localization.switchLanguage(initialLanguage);
 
+    let country = document.querySelector(".country");
+    language === "nl" ? country.setAttribute("src", "assets/img/netherlands.png") :
+        country.setAttribute("src", "assets/img/english.png");
+
     document.querySelector("#localizationLanguageSwitch").value = initialLanguage;
 
     document.querySelector("#localizationLanguageSwitch").addEventListener("change", function () {
         FYSCloud.Localization.switchLanguage(this.value);
         FYSCloud.Session.set("language", this.value);
+        let country = document.querySelector(".country");
+        this.value === "nl" ? country.setAttribute("src", "assets/img/netherlands.png")
+            : country.setAttribute("src", "assets/img/english.png");
     });
 
     document.querySelector("#localizationDynamicClick").addEventListener("click", function () {
