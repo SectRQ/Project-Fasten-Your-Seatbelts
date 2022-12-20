@@ -1,0 +1,49 @@
+.headerText {
+    background-color: lightgrey;
+    color: #000;
+    text-align: center;
+    margin: 30px 20% 50px 20%;
+}
+
+.container{
+    margin: 20px;
+    padding: 20px;
+}
+
+.subforum{
+    margin-top:20px;
+}
+
+.subforum-title{
+    background-color:#292B2E;
+    padding: 5px;
+    border-radius: 5px;
+    margin:4px;
+}
+
+.subforum-row{
+    display: grid;
+    grid-template-columns: 7% 60% 13% 20%;
+    color: white;
+
+}
+
+.subforum-column{
+    padding: 5px;
+    margin:4px;
+    border-radius: 5px;
+    background-color:#111314;
+}
+
+
+
+.center{
+    display: flex;
+    align-items: center;
+}
+
+.subforum-icon i{
+    font-size: 45px;
+}
+
+
