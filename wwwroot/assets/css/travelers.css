@@ -322,6 +322,7 @@ iconen onder elkaar zetten
     float-defer-column: unset;
 }
 
+/*Vertaling van de site*/
 [data-translate] {
     visibility: hidden;
 }
@@ -330,11 +331,12 @@ iconen onder elkaar zetten
     visibility: visible;
 }
 
+/*
 
 .btn-cancel {
     width: 65%;
     background: #0071C2;
-    color: white;
+    color: black;
     padding: 10px;
     margin-left: 5px;
     font-size: 150%;
@@ -359,8 +361,9 @@ iconen onder elkaar zetten
 .openButton:hover {
     opacity: 1;
 }
+*/
 
-
+/*Als je vriendschapsverzoek stuurt komt er een melding*/
 #notification-area {
     position: fixed;
     top: 0px;
@@ -401,24 +404,44 @@ iconen onder elkaar zetten
     background: #389838;
 
 }
-
-@media screen and (max-width: 600px) {
+/*Responsief maken van de travelers page*/
+@media screen and (max-width: 1100px) {
     .card {
+        grid-auto-columns: auto;
         width: 100%;
         display: block;
         margin-bottom: 20px;
     }
 }
-@media screen and (max-width: 600px) {
+
+@media screen and (max-width: 1200px) {
     .grid-container {
-        width: 100%;
-        display: block;
-        margin-bottom: 20px;
+        grid-template-columns: repeat(3,1fr);
+
+    }
+}
+
+@media screen and (max-width: 1000px) {
+    .grid-container {
+        grid-template-columns: repeat(2,1fr);
+
+    }
+}
+
+@media screen and (max-width: 735px) {
+    .grid-container {
+        grid-template-columns: repeat(1,1fr);
+
     }
 }
 
 @media screen and (max-width: 300px) {
     .option{
+        width: 100%;
+        display: block;
+        margin-bottom:20px;
+    }
+    .interesttext{
         width: 100%;
         display: block;
         margin-bottom:20px;
@@ -429,3 +452,42 @@ iconen onder elkaar zetten
         margin-bottom: 20px;
     }
 }
+
+
+@media screen and (max-width: 600px) {
+    .option{
+        width: 100%;
+        display: block;
+        margin-bottom:20px;
+    }
+    .interesttext{
+        width: 100%;
+        display: block;
+        margin-bottom:20px;
+    }
+    .sidebar {
+        width: 100%;
+        display: block;
+        margin-bottom: 20px;
+    }
+}
+
+@media screen and (max-width: 1000px) {
+    .option{
+        width: 100%;
+        display: block;
+        margin-bottom:20px;
+    }
+    .interesttext{
+        width: 100%;
+        display: block;
+        margin-bottom:20px;
+    }
+    .sidebar {
+        width: 100%;
+        display: block;
+        margin-bottom: 20px;
+    }
+}
+
+
