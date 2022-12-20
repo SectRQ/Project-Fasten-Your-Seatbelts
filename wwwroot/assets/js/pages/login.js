@@ -59,7 +59,7 @@ function loginProcedure() {
 
                 // Guard clauses
                 FYSCloud.Session.set("userId", data.id);
-                FYSCloud.Session.set("userName", data.name);
+                FYSCloud.Session.set("userName", data.name + " " + data.last_name);
                 FYSCloud.Session.set("userMail", data.email)
 
 

@@ -54,6 +54,8 @@ document.addEventListener("DOMContentLoaded", async function () {
 
                     document.body.insertBefore(firstElement, document.body.firstChild);
 
+                    let profile = document.querySelector(".profile-name").innerHTML = FYSCloud.Session.get("userName");
+
                     if (FYSCloud.Session.get("admin")) {
                         let dropdown = document.querySelector(".dropdown-content-v2");
                         let drop = document.createElement("a");
