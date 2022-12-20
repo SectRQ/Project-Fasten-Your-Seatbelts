@@ -1,18 +1,5 @@
 document.addEventListener("DOMContentLoaded", function () {
-/*
-    const btnRevieuw = document.querySelector('.btnReview');
-    const email = document.querySelector('.email');
-    btnRevieuw.addEventListener("click", function () {
-        const inputReview = template.querySelector(".textreview")
-        FYSCloud.API.queryDatabase("INSERT INTO friend_request (reviewText) VALUES (?)", [inputReview.value])
-            .then(function (data1) {
-                console.log(data1)
-            }).catch(function (reason1) {
-            console.log(reason1)
-        })
-    });
 
-    let userId = FYSCloud.Session.get("userId")*/
 })
 
 /*
