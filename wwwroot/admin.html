@@ -13,6 +13,46 @@
     <script src="assets/js/config.dev.js"></script>
     <script src="assets/js/app.js"></script>
     <script src="assets/js/pages/admin.js"></script>
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <script type="text/javascript">
+        google.charts.load('current', {'packages': ['corechart', 'line']});
+        google.charts.setOnLoadCallback(drawChart);
+
+        function drawChart() {
+            let bezoekers = FYSCloud.API.queryDatabase(
+                "SELECT count(*) AS bezoekers, created_at FROM user WHERE YEAR(created_at) = YEAR(CURRENT_DATE - INTERVAL 1 MONTH) " +
+                "AND MONTH(created_at) = MONTH(CURRENT_DATE - INTERVAL 1 MONTH) GROUP BY DATE(created_at)"
+            );
+
+            bezoekers.then(function (data) {
+                let datatable = new google.visualization.DataTable();
+                datatable.addColumn('date', 'Datum');
+                datatable.addColumn('number', 'Gebruikers');
+
+                data.forEach(element => {
+                    datatable.addRows([
+                        [new Date(element["created_at"]), element["bezoekers"]],
+                    ]);
+                });
+
+                let options = {
+                    title: 'Nieuwe gebruikers afgelopen maand',
+                    hAxis: {
+                        title: 'Datum',
+                        format: 'YYYY-MM-dd',
+                    },
+                    vAxis: {
+                        title: 'Aantal gebruikers'
+                    }
+                };
+
+                let chart = new google.visualization.ColumnChart(
+                    document.getElementById('chart_div'));
+
+                chart.draw(datatable, options);
+            });
+        }
+    </script>
 </head>
 <body>
 <main class="content">
@@ -26,15 +66,6 @@
                 <p class="total_users">112.000</p>
             </header>
         </article>
-        <!--        <article class="statistic shadow-sm">-->
-        <!--            <figure>-->
-        <!--                <img src="assets/img/external-link.png" alt="Oog" width="30">-->
-        <!--            </figure>-->
-        <!--            <header>-->
-        <!--                <h6>Website bezoeken</h6>-->
-        <!--                <p>112.000</p>-->
-        <!--            </header>-->
-        <!--        </article>-->
         <article class="statistic shadow-sm">
             <a href="admin_messages.html">
                 <figure>
@@ -47,29 +78,30 @@
             </a>
         </article>
     </section>
-    <section class="stats statistic shadow-sm">
-        <header class="project-header">
-            <h5>Projecten</h5>
-            <button id="myBtn"><img class="plus-icon" src="assets/img/plus.png" alt="Plus icoon"></button>
-        </header>
-        <article>
-            <ul class="project-list"></ul>
-        </article>
-    </section>
-    <div id="myModal" class="modal">
-        <div class="modal-content">
-            <span class="close">&times;</span>
-            <form action="" method="post" class="project-form">
-                <label for="title">Titel</label>
-                <input type="text" name="title" id="title" required>
+    <div id="chart_div"></div>
+    <!--    <section class="stats statistic shadow-sm">-->
+    <!--        <header class="project-header">-->
+    <!--            <h5>Projecten</h5>-->
+    <!--            <button id="myBtn"><img class="plus-icon" src="assets/img/plus.png" alt="Plus icoon"></button>-->
+    <!--        </header>-->
+    <!--        <article>-->
+    <!--            <ul class="project-list"></ul>-->
+    <!--        </article>-->
+    <!--    </section>-->
+    <!--    <div id="myModal" class="modal">-->
+    <!--        <div class="modal-content">-->
+    <!--            <span class="close">&times;</span>-->
+    <!--            <form action="" method="post" class="project-form">-->
+    <!--                <label for="title">Titel</label>-->
+    <!--                <input type="text" name="title" id="title" required>-->
 
-                <label for="description">Omschrijving</label>
-                <textarea name="description" id="description" cols="15" rows="5"></textarea>
+    <!--                <label for="description">Omschrijving</label>-->
+    <!--                <textarea name="description" id="description" cols="15" rows="5"></textarea>-->
 
-                <button type="submit" class="submitBtn">Aanmaken</button>
-            </form>
-        </div>
-    </div>
+    <!--                <button type="submit" class="submitBtn">Aanmaken</button>-->
+    <!--            </form>-->
+    <!--        </div>-->
+    <!--    </div>-->
 </main>
 </body>
 </html>
