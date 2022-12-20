@@ -1,26 +1,9 @@
-* {
-    margin: 0px;
-    padding: 0px;
-    box-sizing: border-box;
-}
-
-a {
-    text-decoration: none;
-}
-
 #testimonials {
-margin-left: 15%;
+    margin-left: 15%;
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-gap: 20px;
     width: 50%;
-}
-
-span {
-    font-size: 1.3rem;
-    color: black;
-    margin-bottom: 10px;
-    letter-spacing: 2px;
 }
 
 .testimonial-box-container {
@@ -93,13 +76,6 @@ span {
     transition: all ease 0.3s;
 }
 
-
-
-
-
-body {font-family: Arial, Helvetica, sans-serif;}
-* {box-sizing: border-box;}
-
 /* Button used to open the chat form - fixed at the bottom of the page */
 .open-button {
     background-color: #555;
@@ -166,7 +142,7 @@ body {font-family: Arial, Helvetica, sans-serif;}
     border: none;
     cursor: pointer;
     width: 100%;
-    margin-bottom:10px;
+    margin-bottom: 10px;
     opacity: 0.8;
 }
 
@@ -186,21 +162,6 @@ body {font-family: Arial, Helvetica, sans-serif;}
 .form-container .btn:hover, .open-button:hover {
     opacity: 1;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 @media (max-width: 1060px) {

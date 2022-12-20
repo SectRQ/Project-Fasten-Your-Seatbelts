@@ -197,14 +197,15 @@ sub, sup {
     display: flex;
 }
 
-.profile-icon-link, .translate {
-    display: flex;
-    align-items: center;
+.profile-icon {
+    width: 28px;
+    margin-right: 10px;
 }
 
-.profile-icon {
-    margin-right: 10px;
-    width: 75px;
+.profile-span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .navbar {
@@ -217,6 +218,16 @@ sub, sup {
 }
 
 .navbar .top-navbar .logo img {
+    width: 200px;
+}
+
+.logo-black {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-black-img {
     width: 200px;
 }
 
@@ -303,9 +314,48 @@ sub, sup {
     font-size: 14px;
     line-height: 20px;
     color: #0071C2;
+    width: 20%;
 }
 
 .translate-icon {
     max-width: 30px;
     margin-right: 10px;
+}
+
+.country {
+    width: 40px;
+}
+
+.pick-country {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin-bottom: 10px;
+}
+
+.dropdown-v2 {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-content-v2 {
+    display: none;
+    position: absolute;
+    background-color: #FEBB02;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    padding: 12px 16px;
+    z-index: 1;
+    color: black;
+}
+
+.dropdown-content-v2 a {
+    display: block;
+    border: 1px solid #FEBB02;
+    padding: 8px;
+}
+
+.dropdown-v2:hover .dropdown-content-v2 {
+    display: block;
 }
