@@ -57,5 +57,20 @@ function verzendMessage(evt) {
 
 }
 
+FYSCloud.API
+    .queryDatabase("SELECT * FROM faq")
+    .then(function (data) {
+        const faq = data[0];
+        question1.innerHTML = faq["1"];
+        question2.innerHTML = faq["2"]
+        question3.innerHTML = faq["3"]
+        question4.innerHTML = faq["4"]
+        question5.innerHTML = faq["5"]
+        question6.innerHTML = faq["6"]
+        console.log(data);
+    }).catch(function (reason) {
+    console.log(reason);
+});
+
 
 
