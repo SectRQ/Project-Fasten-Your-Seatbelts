@@ -32,7 +32,11 @@ document.addEventListener("DOMContentLoaded", function (){
             btnFriend.addEventListener("click", function(){
                 FYSCloud.API.queryDatabase("INSERT INTO friend_request (from_request_id, to_request_id, accepted) VALUES (?,?,?)",[userId, matchId, 0])
                     .then(function (data1){
-                        alert("Vriendschap verzoek is verzonden!")
+                        // const wait = data1[0]
+                        // if (wait){
+                        //     document.querySelector("#addVriendBtn").innerHTML = "Afwachten.."
+                        //     alert("Vriendschap verzoek is verzonden!")
+                        // }
                         console.log(data1)
                     }).catch(function (reason1){
                     console.log(reason1)
@@ -42,4 +46,15 @@ document.addEventListener("DOMContentLoaded", function (){
         }).catch(function (reason){
             console.log(reason)
     })
+    FYSCloud.API.queryDatabase("SELECT * FROM friends WHERE user_id_me=? AND user_id_friend=?",[userId, matchId,])
+        .then(function (data){
+            const user = data[0]
+            if (user){
+                document.querySelector("#blurredMail").classList.remove("two-blur");
+                document.querySelector("#addVriendBtn").innerHTML = "Jouw vriend!"
+                document.querySelector("#addVriendBtn").style.pointerEvents = "none"
+                return
+            }
+            console.log(data)
+        })
 })
