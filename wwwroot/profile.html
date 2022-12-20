@@ -18,15 +18,27 @@
     <img src="assets/img/header.png" alt="banner" class="banner">
 </div>
 <!-- The Modal -->
-<div id="myBtn" class="verzoeken">Vriendschap verzoeken</div>
-<div id="myModal" class="modal">
+<div id="mySecondBtn" class="verzoeken">Vrienden</div>
+<div id="mySecondModal" class="modal">
     <!-- Modal content -->
-    <div class="modal-content">
-        <span class="close"><i class="fa-solid fa-xmark"></i></span>
-        <h4>Vriendschap verzoeken</h4>
+    <div id="modalFriends" class="modal-content">
+        <span class="closeSecond"><i class="fa-solid fa-xmark"></i></span>
+        <h4>Vriendenlijst</h4>
         <hr>
     </div>
 </div>
+
+<!-- The Modal -->
+<div id="myBtn" class="verzoeken">Vriendschap verzoeken</div>
+<div id="myModal" class="modal">
+    <!-- Modal content -->
+    <div id="modalVerzoeken" class="modal-content">
+        <span class="close"><i class="fa-solid fa-xmark"></i></span>
+        <h4>Vriendenschap verzoeken</h4>
+        <hr>
+    </div>
+</div>
+
 
 <main class="m-container profile">
     <!-- linker     section -->
@@ -36,9 +48,6 @@
             <div class="one"><img src="assets/img/locatie-icon.png" alt="locatie icoon" class="small-icon"><p id="staat">Noord-holland</p></div>
             <div class="two"><img src="assets/img/e-mail_icon.png" alt="e-mail icoon" class="small-icon"><p id="profiel-mail">Baskooistra1@gmail.com</p></div>
         </div>
-
-
-
         <div class="output">
             <label class="-label" for="profilePicture">
                 <span>Wijzig Foto</span>
@@ -66,7 +75,7 @@
                     <li class="lijst">
                         <label>
                             <select class="select1">
-                                <option selected disabled hidden value="">-- klik en kies hier --</option>
+                                <option selected disabled hidden value="selected">-- klik en kies hier --</option>
                             </select>
                         </label>
                     </li>
@@ -98,7 +107,6 @@
         </div>
     </section>
 
-
     <!-- RECHTER SECTION -->
     <section>
         <div class="art-input">
@@ -110,7 +118,7 @@
             <label for="leeftijd">Geboortedatum</label>
 
             <div class="div-age-prov">
-                <input type="date" id="leeftijd" class="age">
+                <input type="date" id="leeftijd" class="age" max="2004-01-01" min="1910-01-01">
                 <label>
                     <select class="input-provincie">
                         <option selected hidden disabled value="">Provincie</option>

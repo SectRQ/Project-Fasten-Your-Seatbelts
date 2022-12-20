@@ -24,37 +24,16 @@ function notifySuccess() {
     notify("success", "Uw vriendschapsverzoek is succesvol verzonden");
 }
 
-/*
 
-function validateForm() {
-    let x = document.forms["myForm"]["fname"].value;
-    if (x == "") {
-        alert("Name must be filled out");
-        return false;
-    }
-}
-*/
-
-/*
-function names() {
-
-    const name=document.getElementById('search-item');
-    const form = document.getElementById('form')
-
-    form.addEventListener('submit',(e)=>{
-        let message=[]
-        if(name.value==''||name.value==null){
-            message.push("Naam is vereist als je op deze knop wilt drukken")
-        }
-    })
-
-}*/
-
+/**
+ * Dom aangemaakt
+ * */
 document.addEventListener("DOMContentLoaded", function () {
-    /*
-    names();
-    */
-    // initializeSearchbar();
+
+
+    /**
+     * Zorgen dat je op namen kan zoeken
+     * */
     document.querySelector("#search-item").addEventListener("click", () => {
         //reset kaarten
         document.querySelector('#btn-search').addEventListener('click', initializeSearchbar)
@@ -101,11 +80,10 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
+    /**
+     * Zorgen dat je data voor de kaarten uit database haalt
+     * */
     function handleData(data) {
-
-        /**
-         * for loop gecreerd om te laten zien alsof ik meer kaarten heb
-         * */
 
         FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
             .then(function (xhtml) {
@@ -113,7 +91,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 const template = xhtml[0];
 
-                //template informatie gecreerd
+                /**
+                 *  template informatie gecreerd
+                 */
                 template.querySelector(".a").value = data["profile_picture"];
 
                 template.querySelector("#img").src = data["profile_picture"];
@@ -139,7 +119,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
                 /**
-                 * Vriendschapsverzoeksturen
+                 * Zorgen dat vriendschapsinformatie in database komt
                  * */
                 const sessionId = FYSCloud.Session.get('userId');
                 console.log(sessionId);
@@ -156,6 +136,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 });
 
                 let userId = FYSCloud.Session.get("userId")
+              /*  let ownCard = template.querySelector('.card');
+                 removeOwnProfile = FYSCloud.Session.remove(ownCard);
+
+                if (userId.contain('travelers.html')) {
+                    removeOwnProfile;
+                } else {
+                }*/
 
                 if (userId) {
                     btnProfile.addEventListener("click", function () {
@@ -164,19 +151,17 @@ document.addEventListener("DOMContentLoaded", function () {
                             id: data.id
                         });
                     });
-                } else {
-                    btnProfile.addEventListener("click", function () {
-                        alert("U moet eerst een account aanmaken!")
-                    })
+                } if(!userId) {
+
+                       btnFriend.style.display="none"
+                    btnProfile.style.display="none"
                 }
+
+
+
+
             })
-
-        /*
-               let count= "SELECT COUNT(id) AS NumberOfProducts FROM user"";
-        */
-
-
-    }
+         }
 
     /**
      * checkboxen uit database halen
@@ -198,6 +183,9 @@ document.addEventListener("DOMContentLoaded", function () {
             .catch((err) => {
                 console.error(err);
             })
+        /**
+         * Gezorgd dat de radio boxen werken
+         * */
 
         const btn = document.querySelector('.btn-submit');
         btn.addEventListener('click', (event) => {
@@ -208,7 +196,6 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
             let xs = document.getElementsByClassName('card');
-
 
             for (i = 0; i < xs.length; i++) {
                 let interest = xs[i].getElementsByClassName('Introduction')[0];
