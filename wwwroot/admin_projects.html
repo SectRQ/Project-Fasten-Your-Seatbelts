@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="assets/css/default.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/admin_projects.css">
+
+  <!-- Javascript -->
+  <script src="https://cdn.fys.cloud/fyscloud/0.0.4/fyscloud.min.js"></script>
+  <script src="assets/js/config.dev.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages/admin_projects.js"></script>
+</head>
+<body>
+<main class="content">
+      <section class="stats statistic shadow-sm">
+          <header class="project-header">
+              <h5>Projecten</h5>
+              <button id="myBtn"><img class="plus-icon" src="assets/img/plus.png" alt="Plus icoon"></button>
+          </header>
+          <article>
+              <ul class="project-list"></ul>
+          </article>
+      </section>
+      <div id="myModal" class="modal">
+          <div class="modal-content">
+              <span class="close">&times;</span>
+              <form action="" method="post" class="project-form">
+                  <label for="title">Titel</label>
+                  <input type="text" name="title" id="title" required>
+
+                  <label for="description">Omschrijving</label>
+                  <textarea name="description" id="description" cols="15" rows="5" required></textarea>
+
+                  <button type="submit" class="submitBtn">Aanmaken</button>
+              </form>
+          </div>
+      </div>
+</main>
+</body>
+</html>

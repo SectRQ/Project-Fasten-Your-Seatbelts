@@ -30,7 +30,7 @@ section {
 
 /* stukje info onder profiel foto */
 .info {
-    position: relative; left: 365px; bottom: 45px;
+    position: relative; left: 365px; bottom: 115px;
     font-size: 15px;
     text-align: left;
 }
@@ -48,8 +48,7 @@ section {
     flex-direction: row;
 }
 .two-blur{
-    color: transparent;
-    text-shadow: 0 0 5px rgba(0,0,0,2);
+    filter: blur(0.25em);
 }
 h4{
     margin-bottom: 10px;
@@ -79,7 +78,7 @@ h4{
     box-shadow: 0 0 5px;
     border-radius: 5px;
     padding: 15px;
-    margin-top: 60px;
+    margin-top: 30px;
     margin-left: -180px;
     background-color: #5FA8D3;
     width: 300px;
@@ -139,6 +138,7 @@ input {                         /* css voor binnenkant van inputs */
     width: 110px;
     border: 1px solid black;
     border-radius: 5px;
+    cursor: pointer;
 }
 
 .info-drop{
@@ -170,7 +170,7 @@ input {                         /* css voor binnenkant van inputs */
     border: 1px solid black;
     color: black;
     padding: 7px;
-    background-color: darkgray;
+    background-color: lightgray;
     margin-right: 0;
 }
 .button-block div:hover{
@@ -179,7 +179,7 @@ input {                         /* css voor binnenkant van inputs */
 }
 
 .bio {                            /* de biografie */
-    position: relative; right: 10px; bottom: 160px;
+    position: relative; right: 10px; bottom: 190px;
     background-color: #5FA8D3;
     z-index: 1;
     box-shadow: 0 0 5px;
@@ -230,11 +230,10 @@ select {
     font-size: larger;
 }
 .lijst {
-    list-style-type: none;
     margin: 15px;
     text-align: center;
     padding: 5px;
-    box-shadow: 0 0 5px;
+    box-shadow: 0 0 6px;
     background-color: white;
 }
 hr {
@@ -259,15 +258,24 @@ hr {
 }
 
 .verzoeken {                       /* vriendschap verzoeken */
-    position: relative; left: 1365px;
+    position: relative;
+    left: 85%;
     background-color: #5FA8D3;
-    width: 220px;
+    width: 240px;
     padding: 10px;
     font-size: 17px;
     font-weight: bold;
     box-shadow: 0 0 5px;
     z-index: 1;
     cursor: pointer;
+}
+#mySecondBtn{
+    position: relative; right: 100%;
+    width: 160px;
+    margin-left: 110px;
+    margin-bottom: 15px;
+    margin-top: 15px;
+
 }
 .fa-user-group{
     font-size: 40px;
@@ -282,7 +290,7 @@ hr {
     cursor: pointer;
 }
 .bio-icon {
-    position: relative; left: -10px; bottom: 145px;
+    position: relative; left: -10px; bottom: 175px;
     z-index: 2;
     width: 60px;
     height: 66px;
@@ -342,7 +350,7 @@ hr {
     z-index: 0;
 }
 .output {
-    position: relative; right: 200px; bottom: 270px;
+    position: relative; right: 200px; bottom: 340px;
     color: transparent;
     transition: all 0.3s ease;
     display: flex;
@@ -399,16 +407,13 @@ hr {
 .modal {
     display: none; /* Hidden by default */
     position: fixed; /* Stay in place */
-    z-index: 2; /* Sit on top */
-    left: 0;
-    top: 0;
+    z-index: 2;
     width: 100%; /* Full width */
     height: 100%; /* Full height */
-    overflow: hidden; /* Enable scroll if needed */
     background-color: rgba(0,0,0,0.6); /* Black w/ opacity */
 }
 
-/* Modal Content/Box */
+/* Modal Content Box */
 .modal-content {
     background-color: #fefefe;
     text-align: center;
@@ -417,19 +422,20 @@ hr {
     border: 1px solid #888;
     width: 40%; /* Could be more or less, depending on screen size */
     height: 50%;
+    overflow: auto;
     border-radius: 10px;
 }
-/*.modal-content ul{*/
-/*    margin-top: 70px;*/
-/*    margin-bottom: 80px;*/
-/*}*/
-/*.modal-content li{*/
-/*    display: inline;*/
-/*    font-size: 20px;*/
-/*    margin: 40px;*/
-/*}*/
+.modal-content h4{
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
+.modal-content hr{
+    margin-bottom: 50px;
+    margin-right: 0;
+    margin-left: 0;
+}
 
-/* The Close Button */
+/* De Close knopje rechtsboven */
 .close {
     position: relative; bottom: 10px;
     color: black;
@@ -444,6 +450,21 @@ hr {
     text-decoration: none;
     cursor: pointer;
 }
+.closeSecond {
+    position: relative; bottom: 10px;
+    color: black;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.closeSecond:hover,
+.closeSecond:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
 
 @media (max-width: 360px){
     main {

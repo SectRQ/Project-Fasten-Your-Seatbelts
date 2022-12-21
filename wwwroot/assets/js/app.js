@@ -9,6 +9,10 @@ document.addEventListener("DOMContentLoaded", async function () {
                 checkLoggedIn(firstElement);
 
                 document.body.insertBefore(firstElement, document.body.firstChild);
+
+                document.querySelector(".logout").addEventListener("click", function () {
+                    removeUser();
+                })
             })
 
         FYSCloud.Utils.fetchAndParseHtml("_admin_footer.html")
@@ -49,6 +53,25 @@ document.addEventListener("DOMContentLoaded", async function () {
                     checkLoggedIn(firstElement);
 
                     document.body.insertBefore(firstElement, document.body.firstChild);
+
+                    let profile = document.querySelector(".profile-name").innerHTML = FYSCloud.Session.get("userName");
+
+                    if (FYSCloud.Session.get("admin")) {
+                        let dropdown = document.querySelector(".dropdown-content-v2");
+                        let drop = document.createElement("a");
+                        drop.setAttribute("data-translate", "header.admin_page");
+                        drop.setAttribute("href", "admin.html");
+                        dropdown.appendChild(drop);
+                        let navbarlinks = document.querySelector(".navbar-links");
+                        let li = document.createElement("li");
+                        li.className = "navbar-link";
+                        let a = document.createElement("a");
+                        a.setAttribute("data-translate", "header.admin_page");
+                        a.className = "link contact";
+                        a.setAttribute("href", "admin.html");
+                        li.appendChild(a);
+                        navbarlinks.appendChild(li);
+                    }
                 })
 
             await authHeader;
@@ -68,10 +91,17 @@ document.addEventListener("DOMContentLoaded", async function () {
     let logoutBtn = document.querySelector(".logout-btn");
 
     if (logoutBtn) {
-        logoutBtn.addEventListener("click", function(e) {
-            FYSCloud.Session.remove("userId");
-            FYSCloud.URL.redirect("login.html");
+        logoutBtn.addEventListener("click", function (e) {
+            removeUser();
         })
+    }
+
+    function removeUser() {
+        FYSCloud.Session.remove("userId");
+        FYSCloud.Session.remove("userName");
+        FYSCloud.Session.remove("userMail");
+        FYSCloud.Session.remove("admin");
+        FYSCloud.URL.redirect("login.html");
     }
 
     let language = FYSCloud.Session.get("language");
@@ -98,7 +128,10 @@ document.addEventListener("DOMContentLoaded", async function () {
                 nl: "Over ons", en: "About us",
             }, contact_link: {
                 nl: "Contact", en: "Contact",
+            }, admin_page: {
+                nl: "Admin paneel", en: "Admin panel"
             }
+
         }, footer: {
             footer_text: {
                 nl: "Aangedreven door corwithme", en: "Powered by corwithme"
@@ -156,8 +189,9 @@ document.addEventListener("DOMContentLoaded", async function () {
             },
         }, travelers: {
             search_btn: {
-                nl: "Zoeken", en: "Search"
-            },
+                nl: "Zoeken",
+                en: "Search"
+            }
         }, about_us: {
             header: {
                 nl: "Over ons", en: "About us"
@@ -283,11 +317,18 @@ document.addEventListener("DOMContentLoaded", async function () {
     FYSCloud.Localization.setTranslations(translations);
     FYSCloud.Localization.switchLanguage(initialLanguage);
 
+    let country = document.querySelector(".country");
+    language === "nl" ? country.setAttribute("src", "assets/img/netherlands.png") :
+        country.setAttribute("src", "assets/img/english.png");
+
     document.querySelector("#localizationLanguageSwitch").value = initialLanguage;
 
     document.querySelector("#localizationLanguageSwitch").addEventListener("change", function () {
         FYSCloud.Localization.switchLanguage(this.value);
         FYSCloud.Session.set("language", this.value);
+        let country = document.querySelector(".country");
+        this.value === "nl" ? country.setAttribute("src", "assets/img/netherlands.png")
+            : country.setAttribute("src", "assets/img/english.png");
     });
 
     document.querySelector("#localizationDynamicClick").addEventListener("click", function () {
