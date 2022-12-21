@@ -30,7 +30,6 @@ function notifySuccess() {
  * */
 document.addEventListener("DOMContentLoaded", function () {
 
-
     /**
      * Zorgen dat je op namen kan zoeken
      * */
@@ -55,6 +54,12 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
+
+    /*
+       let count= FYSCloud.API.queryDatabase( "SELECT COUNT(id) FROM user");
+    */
+
+
     /**kaart uit database halen*/
     FYSCloud.API.queryDatabase(
         "SELECT * FROM user"
@@ -73,16 +78,20 @@ document.addEventListener("DOMContentLoaded", function () {
         data.forEach(element => {
             console.log(element);
             getInterestCheckboxData(element);
-            /* getCheckBoxData(element);*/
         });
     }).catch(function (reason) {
         console.log(reason);
     });
 
 
+    let userId = FYSCloud.Session.get("userId");
+    let btnNames = document.querySelector('.btn-search');
+
+
     /**
      * Zorgen dat je data voor de kaarten uit database haalt
      * */
+
     function handleData(data) {
 
         FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
@@ -113,7 +122,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
                 document.querySelector(".grid-container").appendChild(template);
-
+                /*
+                                let card1=template.querySelector('.card');
+                               let i=FYSCloud.Utils.parseHtml(card1);
+                               console.log(i);*/
 
                 let btnProfile = template.querySelector('.btn-profile');
 
@@ -121,28 +133,15 @@ document.addEventListener("DOMContentLoaded", function () {
                 /**
                  * Zorgen dat vriendschapsinformatie in database komt
                  * */
-                const sessionId = FYSCloud.Session.get('userId');
-                console.log(sessionId);
-
 
                 const btnFriend = template.querySelector("#btn-profile-vriend")
                 btnFriend.addEventListener("click", function () {
                     FYSCloud.API.queryDatabase("INSERT INTO friend_request (from_request_id, to_request_id, accepted) VALUES (?,?,?)", [userId, data.id, 0])
                         .then(function (data1) {
-                            console.log(data1)
                         }).catch(function (reason1) {
-                        console.log(reason1)
                     })
                 });
 
-                let userId = FYSCloud.Session.get("userId")
-              /*  let ownCard = template.querySelector('.card');
-                 removeOwnProfile = FYSCloud.Session.remove(ownCard);
-
-                if (userId.contain('travelers.html')) {
-                    removeOwnProfile;
-                } else {
-                }*/
 
                 if (userId) {
                     btnProfile.addEventListener("click", function () {
@@ -151,17 +150,35 @@ document.addEventListener("DOMContentLoaded", function () {
                             id: data.id
                         });
                     });
-                } if(!userId) {
-
-                       btnFriend.style.display="none"
-                    btnProfile.style.display="none"
                 }
+                let card = userId.querySelector('.card');
+                if (userId) {
+                    FYSCloud.Session.remove(card);
+                }
+                if (!userId) {
 
-
-
-
+                    btnFriend.style.display = "none"
+                }
+                if (!userId) {
+                    btnProfile.addEventListener("click", function () {
+                        alert("Je bent niet ingelogd")
+                    })
+                }
             })
-         }
+    }
+
+    if (!userId) {
+        let btnCheckbox = document.querySelector('.btn-submit');
+        btnCheckbox.addEventListener('click', function () {
+            alert("U bent nog niet aangemeld/ingelogd")
+        })
+    }
+    if (!userId) {
+        let btnSearchNames = document.querySelector('.btn-search');
+        btnSearchNames.addEventListener('click', function () {
+            alert("U bent nog niet aangemeld/ingelogd")
+        })
+    }
 
     /**
      * checkboxen uit database halen
@@ -209,7 +226,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-
     /**
      * zoek namen functie word aangemaakt
      * */
@@ -230,4 +246,6 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
     }
+
+
 })

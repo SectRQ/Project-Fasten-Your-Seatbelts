@@ -39,8 +39,6 @@
 }
 
 .btn-search:hover {
-
-
     text-shadow: 0px 0px 6px rgba(255, 255, 255, 1);
     -webkit-box-shadow: 0px 5px 4px -10px rgba(0, 0, 0, 0.57);
     -moz-box-shadow: 0px 5px 4px -10px rgba(0, 0, 0, 0.57);
@@ -71,6 +69,10 @@
     user-select: none;
 }
 
+.unchekcedcheckbox{
+    margin-left: 100px;
+    height: 17px;
+}
 
 /*Submit button*/
 .btn-submit {
@@ -161,6 +163,7 @@
     opacity: 1;
     right: 0;
 }
+/*
 
 .btn-profile1 {
 
@@ -200,6 +203,7 @@
     opacity: 1;
     right: 0;
 }
+*/
 
 
 .card-container img {
