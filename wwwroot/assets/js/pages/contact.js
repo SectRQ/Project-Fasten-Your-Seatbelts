@@ -1,9 +1,35 @@
 
 document.addEventListener("DOMContentLoaded", function () {
+    verzendMessage();
     document.querySelector("#name").value = FYSCloud.Session.get("userName");
     document.querySelector("#email").value = FYSCloud.Session.get("userMail");
-    verzendMessage();
-});
+
+
+
+    FYSCloud.API.queryDatabase("SELECT * FROM faq")
+        .then(function (data){
+            data.forEach(datas=>{
+                getQsDB(datas)
+            });
+       }).catch(function (reason){
+       })
+
+function getQsDB (data){
+    FYSCloud.Utils.fetchAndParseHtml("assets/templates/vraagTemplate.html")
+        .then(function (html) {
+            const faq = html[0];
+           faq.querySelector('.titelFaq').innerHTML = data["vraag"];
+            faq.querySelector('.vraagFaq').innerHTML = data["beantwoord"];
+
+            console.log(data);
+
+            document.querySelector(".vragenContainer").appendChild(faq);
+
+        }).catch(function (reason) {
+        console.log(reason);
+    });
+}
+
 
 
 function verzendMessage(evt) {
@@ -42,35 +68,23 @@ function verzendMessage(evt) {
         });
     });
 
-    FYSCloud.API.queryDatabase(
-        "SELECT name, email FROM user WHERE id = ?",
-        [userId]
-    ).then(function(data) {
-        const contact = data[0];
-        contact.innerHTML
-        console.log(data);
-    }).catch(function(reason) {
-        console.log(reason);
-    });
+    // FYSCloud.API.queryDatabase(
+    //     "SELECT name, email FROM user WHERE id = ?",
+    //     [userId]
+    // ).then(function(data) {
+    //     const contact = data[0];
+    //     contact.innerHTML
+    //     console.log(data);
+    // }).catch(function(reason) {
+    //     console.log(reason);
+    // });
 
 
 
 }
-
-FYSCloud.API
-    .queryDatabase("SELECT * FROM faq")
-    .then(function (data) {
-        const faq = data[0];
-        question1.innerHTML = faq["1"];
-        question2.innerHTML = faq["2"]
-        question3.innerHTML = faq["3"]
-        question4.innerHTML = faq["4"]
-        question5.innerHTML = faq["5"]
-        question6.innerHTML = faq["6"]
-        console.log(data);
-    }).catch(function (reason) {
-    console.log(reason);
 });
+
+
 
 
 
