@@ -189,7 +189,7 @@ function sendEmail(naam, email) {
 <h3>
 <a href="https://www.corendon.nl/?gclid=CjwKCAiAv9ucBhBXEiwA6N8nYCRBNmvoKOw0AZTPxdhPqWoio8HqwEfhInFR9omr3elQUT2j709fVxoCpnIQAvD_BwE&gclsrc=aw.ds">
 LINK</a> voor de actuele vluchtaanbiedingen van Corendon. Hier kunt u uw zelf verivieren:
-<a href="https://dev-is106-4.fys.cloud/verify.html">
+<a href="https://is106-4.fys.cloud/verify.html">
 LINK</a></h3>
 <h>en bevestig uw account!</h> Namens, CorWithMe`,
     }).then(function (data) {
@@ -199,6 +199,10 @@ LINK</a></h3>
     });
 }
 
+/**
+ * Je gaat naar homepage na het inloggen
+ * @see homePage
+ */
 function goToOtherPage() {
     FYSCloud.URL.redirect("index.html");
 }
