@@ -258,7 +258,8 @@ hr {
 }
 
 .verzoeken {                       /* vriendschap verzoeken */
-    position: relative; left: 1365px;
+    position: relative;
+    left: 85%;
     background-color: #5FA8D3;
     width: 240px;
     padding: 10px;
@@ -269,8 +270,9 @@ hr {
     cursor: pointer;
 }
 #mySecondBtn{
-    position: relative; left: 1455px;
+    position: relative; right: 100%;
     width: 160px;
+    margin-left: 110px;
     margin-bottom: 15px;
     margin-top: 15px;
 
