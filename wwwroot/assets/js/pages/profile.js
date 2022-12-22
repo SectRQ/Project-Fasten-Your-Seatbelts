@@ -33,6 +33,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // gegevens vantevoren in input van user
     FYSCloud.API.queryDatabase("SELECT name, last_name, birth, email, state FROM user WHERE id=?", [userId])
         .then(function (data) {
+            console.log(data);
             const user = data[0]
             nameChange.value = user["name"]
             lastNameChange.value = user["last_name"]
