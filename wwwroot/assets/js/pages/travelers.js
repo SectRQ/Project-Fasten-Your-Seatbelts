@@ -194,8 +194,12 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
                 if (!userId) {
                     btnProfile.addEventListener("click", function () {
-                        alert("Je bent niet ingelogd")
+                        alert("u bent niet ingelogd")
                     })
+                }
+
+                if(userId === data.id){
+                   template.style.display="none"
                 }
             })
     }
