@@ -55,22 +55,12 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-
-    /*
-       let count= FYSCloud.API.queryDatabase( "SELECT COUNT(id) FROM user");
-    */
-
-
     /**kaart uit database halen*/
     FYSCloud.API.queryDatabase(
         "SELECT * FROM user"
     ).then(function (data) {
         data.forEach(element => {
             handleData(element);
-            /* if(userId){
-                 let card=template.querySelector('.card')
-                 card.style.display="none"
-             }*/
         });
     }).catch(function (reason) {
         console.log(reason);
@@ -120,8 +110,6 @@ document.addEventListener("DOMContentLoaded", function () {
             })
     }
     let userId = FYSCloud.Session.get("userId");
-    let btnNames = document.querySelector('.btn-search');
-
 
     /**
      * Zorgen dat je data voor de kaarten uit database haalt
@@ -156,18 +144,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
                 document.querySelector(".grid-container").appendChild(template);
-                /*
-                                let card1=template.querySelector('.card');
-                               let i=FYSCloud.Utils.parseHtml(card1);
-                               console.log(i);*/
 
                 let btnProfile = template.querySelector('.btn-profile');
 
-
-               /* if(userId){
-                    let card=template.querySelector('.card')
-                    card.style.display="none"
-                }*/
                 /**
                  * Zorgen dat vriendschapsinformatie in database komt
                  * */
@@ -284,6 +263,4 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
     }
-
-
 })
