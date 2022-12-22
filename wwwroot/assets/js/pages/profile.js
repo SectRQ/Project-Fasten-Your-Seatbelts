@@ -5,19 +5,19 @@ document.addEventListener("DOMContentLoaded", function () {
     const email = document.querySelector("#profiel-mail");
     const imageInput = document.querySelector("#profilePicture");
     const uploadedImage = document.querySelector("#profilePreview");
-    let selectThree = document.querySelector(".select3")
-    let selectTwo = document.querySelector(".select2")
-    let selectOne = document.querySelector(".select1")
+    let selectThree = document.querySelector(".select3");
+    let selectTwo = document.querySelector(".select2");
+    let selectOne = document.querySelector(".select1");
 
-    const userId = FYSCloud.Session.get("userId")
+    const userId = FYSCloud.Session.get("userId");
     console.log(userId)
 
 
-    let nameChange = document.querySelector("#naam")
-    let lastNameChange = document.querySelector("#achternaam")
-    let ageChange = document.querySelector("#leeftijd")
-    let emailChange = document.querySelector("#mail")
-    let provincieInput = document.querySelector(".input-provincie")
+    let nameChange = document.querySelector("#naam");
+    let lastNameChange = document.querySelector("#achternaam");
+    let ageChange = document.querySelector("#leeftijd");
+    let emailChange = document.querySelector("#mail");
+    let provincieInput = document.querySelector(".input-provincie");
 
     // Gegevens update
     document.querySelector("#button-change").addEventListener("click", function () {
@@ -37,7 +37,11 @@ document.addEventListener("DOMContentLoaded", function () {
             nameChange.value = user["name"]
             lastNameChange.value = user["last_name"]
             ageChange.value = user["birth"]
-            provincieInput.options[provincieInput.selectedIndex].text = user["state"]
+            for (let i = 0; i < provincieInput.options.length; i++) {
+                if (user["state"] === provincieInput.options[i].text) {
+                    provincieInput.options[i].setAttribute("selected", true);
+                }
+            }
             emailChange.value = user["email"]
         }).catch(function (reason) {
         console.log(reason)
@@ -310,8 +314,9 @@ document.addEventListener("DOMContentLoaded", function () {
     FYSCloud.API
         .queryDatabase("SELECT birth, name, profile_picture, last_name, state, email, bio, interest_one, interest_two, interest_three, TIMESTAMPDIFF(YEAR, birth, CURRENT_DATE()) AS age FROM user WHERE id =?", [userId])
         .then(function (data) {
-
             const user = data[0];
+            let dateString = user["birth"].split('T')
+            ageChange.value = dateString[0]
             name.innerHTML = user["name"] + " " + user["last_name"] + ", " + user["age"];
             provincie.innerHTML = user["state"]
             email.innerHTML = user["email"]

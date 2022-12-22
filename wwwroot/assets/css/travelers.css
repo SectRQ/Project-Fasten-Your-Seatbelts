@@ -367,13 +367,21 @@ iconen onder elkaar zetten
 }
 */
 
+.count{
+    float: right;
+    padding-top: 50.2px;
+    letter-spacing: 2px;
+    font-family: "Calibri Light";
+}
 /*Als je vriendschapsverzoek stuurt komt er een melding*/
 #notification-area {
     position: fixed;
     top: 0px;
     right: 10px;
     width: 250px;
-    height: 100vh;
+    height: 10vh;
+    /*    height: 100vh;
+*/
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
