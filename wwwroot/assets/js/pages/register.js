@@ -18,8 +18,8 @@ function createUser(user) {
         [user.email, user.wachtwoord, user.naam, user.achternaam, user.provincie, user.birthday, user.specialCode]
     ).then(function (data) {
         FYSCloud.Session.set("userId", data.insertId);
-        FYSCloud.Session.set("userMail", data.email);
-        FYSCloud.Session.set("userName", data.name + " " + data.last_name);
+        FYSCloud.Session.set("userMail", user.email);
+        FYSCloud.Session.set("userName", user.naam + " " + user.achternaam);
         // FYSCloud.API.queryDatabase(
         //     "INSERT INTO verification (code, user_id) VALUES (? ?)",
         // [user.specialCode, data.insertId]
