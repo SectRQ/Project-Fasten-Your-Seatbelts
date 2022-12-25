@@ -73,16 +73,48 @@ document.addEventListener("DOMContentLoaded", function () {
         data.forEach(element => {
             console.log(element);
             getInterestCheckboxData(element);
-            /* getCheckBoxData(element);*/
         });
     }).catch(function (reason) {
         console.log(reason);
     });
 
 
+    FYSCloud.API.queryDatabase(
+        "SELECT COUNT(id) FROM user"
+    ).then(function (data) {
+        data.forEach(element => {
+            handleCount(element);
+        });
+    }).catch(function (reason) {
+        console.log(reason);
+    });
+
+
+
+    function handleCount(data) {
+        FYSCloud.Utils.fetchAndParseHtml("assets/templates/countTemplate.html")
+            .then(function (xhtml) {
+
+
+                const template = xhtml[0];
+
+                /**
+                 *  template informatie gecreerd
+                 */
+
+                template.querySelector(".countNummers").innerHTML = "Totaal aantal Corwithme gebruikers: "+data["COUNT(id)"];
+
+                document.querySelector(".count-container").appendChild(template);
+
+
+            })
+    }
+    let userId = FYSCloud.Session.get("userId");
+
     /**
      * Zorgen dat je data voor de kaarten uit database haalt
      * */
+
     function handleData(data) {
 
         FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
@@ -94,7 +126,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 /**
                  *  template informatie gecreerd
                  */
-                template.querySelector(".a").value = data["profile_picture"];
 
                 template.querySelector("#img").src = data["profile_picture"];
                 template.querySelector(".name").innerHTML = data["name"] + " " + data["last_name"];
@@ -114,35 +145,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 document.querySelector(".grid-container").appendChild(template);
 
-
                 let btnProfile = template.querySelector('.btn-profile');
-
 
                 /**
                  * Zorgen dat vriendschapsinformatie in database komt
                  * */
-                const sessionId = FYSCloud.Session.get('userId');
-                console.log(sessionId);
-
 
                 const btnFriend = template.querySelector("#btn-profile-vriend")
                 btnFriend.addEventListener("click", function () {
                     FYSCloud.API.queryDatabase("INSERT INTO friend_request (from_request_id, to_request_id, accepted) VALUES (?,?,?)", [userId, data.id, 0])
                         .then(function (data1) {
-                            console.log(data1)
                         }).catch(function (reason1) {
-                        console.log(reason1)
                     })
                 });
 
-                let userId = FYSCloud.Session.get("userId")
-              /*  let ownCard = template.querySelector('.card');
-                 removeOwnProfile = FYSCloud.Session.remove(ownCard);
-
-                if (userId.contain('travelers.html')) {
-                    removeOwnProfile;
-                } else {
-                }*/
 
                 if (userId) {
                     btnProfile.addEventListener("click", function () {
@@ -151,17 +167,35 @@ document.addEventListener("DOMContentLoaded", function () {
                             id: data.id
                         });
                     });
-                } if(!userId) {
-
-                       btnFriend.style.display="none"
-                    btnProfile.style.display="none"
+                }
+                if (!userId) {
+                    btnFriend.style.display = "none"
+                }
+                if (!userId) {
+                    btnProfile.addEventListener("click", function () {
+                        alert("u bent niet ingelogd")
+                    })
                 }
 
-
-
-
+                if(userId === data.id){
+                   template.style.display="none"
+                }
             })
-         }
+    }
+
+    if (!userId) {
+        let btnCheckbox = document.querySelector('.btn-submit');
+        btnCheckbox.addEventListener('click', function () {
+            alert("U bent nog niet aangemeld/ingelogd")
+        })
+    }
+    if (!userId) {
+        let btnSearchNames = document.querySelector('.btn-search');
+        btnSearchNames.addEventListener('click', function () {
+            alert("U bent nog niet aangemeld/ingelogd")
+        })
+    }
+
 
     /**
      * checkboxen uit database halen
@@ -208,7 +242,6 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
     }
-
 
     /**
      * zoek namen functie word aangemaakt

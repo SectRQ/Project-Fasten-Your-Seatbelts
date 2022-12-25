@@ -86,7 +86,7 @@ function loginProcedure() {
                     ],
                     subject: "RE: Nieuwe login!",
                     html: `<h3>Beste gebruiker,<br>Er is een nieuw login op uw account!, was u dit niet? Verander meteen
- uw account via deze link <a href="https://is106-4.fys.cloud/CorWithMe/FYS/wwwroot/login.html">
+ uw account via deze link <a href="https://is106-4.fys.cloud/login.html">
 LINK</a> en dan 'Wachtwoord vergeten.'<br>Namens, CorWithMe</h3>`,
                 }).then(function (data) {
                     console.log('data');
@@ -201,7 +201,7 @@ function sendEmail(specialCode) {
         subject: "RE: Verander uw wachtwoord",
         html: `<h3>Beste gebruiker,<br>U heeft een verzoek gedaan om uw wachtwoord te veranderen.
  Dit kan gemakkelijk door op de link te klikken
- <a href="https://is106-4.fys.cloud/CorWithMe/wwwroot/wachtwoord_veranderen.html">
+ <a href="https://is106-4.fys.cloud/wachtwoord_veranderen.html">
 LINK</a>. En dan uw email, speciale code en uw nieuw wachtwoord invullen. Jouw speciale code is:` + specialCode +
 `<br>Namens, CorWithMe</h3>`,
     }).then(function (data) {

@@ -5,19 +5,19 @@ document.addEventListener("DOMContentLoaded", function () {
     const email = document.querySelector("#profiel-mail");
     const imageInput = document.querySelector("#profilePicture");
     const uploadedImage = document.querySelector("#profilePreview");
-    let selectThree = document.querySelector(".select3")
-    let selectTwo = document.querySelector(".select2")
-    let selectOne = document.querySelector(".select1")
+    let selectThree = document.querySelector(".select3");
+    let selectTwo = document.querySelector(".select2");
+    let selectOne = document.querySelector(".select1");
 
-    const userId = FYSCloud.Session.get("userId")
+    const userId = FYSCloud.Session.get("userId");
     console.log(userId)
 
 
-    let nameChange = document.querySelector("#naam")
-    let lastNameChange = document.querySelector("#achternaam")
-    let ageChange = document.querySelector("#leeftijd")
-    let emailChange = document.querySelector("#mail")
-    let provincieInput = document.querySelector(".input-provincie")
+    let nameChange = document.querySelector("#naam");
+    let lastNameChange = document.querySelector("#achternaam");
+    let ageChange = document.querySelector("#leeftijd");
+    let emailChange = document.querySelector("#mail");
+    let provincieInput = document.querySelector(".input-provincie");
 
     // Gegevens update
     document.querySelector("#button-change").addEventListener("click", function () {
@@ -30,19 +30,22 @@ document.addEventListener("DOMContentLoaded", function () {
             console.log(reason)
         })
     })
-    // gegevens van te voren in input van user
+    // gegevens vantevoren in input van user
     FYSCloud.API.queryDatabase("SELECT name, last_name, birth, email, state FROM user WHERE id=?", [userId])
-        .then(function (data){
+        .then(function (data) {
+            console.log(data);
             const user = data[0]
             nameChange.value = user["name"]
             lastNameChange.value = user["last_name"]
             ageChange.value = user["birth"]
-            provincieInput.options[provincieInput.selectedIndex].text = user["state"]
+            for (let i = 0; i < provincieInput.options.length; i++) {
+                if (user["state"] === provincieInput.options[i].text) {
+                    provincieInput.options[i].setAttribute("selected", true);
+                }
+            }
             emailChange.value = user["email"]
-            console.log(data)
-            console.log(ageChange.value)
-        }).catch(function (reason){
-            console.log(reason)
+        }).catch(function (reason) {
+        console.log(reason)
     })
     // Biografie update
     const biografie = document.querySelector(".bio-text");
@@ -160,7 +163,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             optionEightCreate.text = interesse8["name"]
             optionEightCreate.value = interesse8["name"]
-
             for (let i = 0; i < selectOne.options.length; i++) {
                 let opties = selectOne.options[i].cloneNode(true);
                 selectTwo.appendChild(opties)
@@ -169,21 +171,21 @@ document.addEventListener("DOMContentLoaded", function () {
                 let opties = selectOne.options[i].cloneNode(true);
                 selectThree.appendChild(opties)
             }
-        })
+        });
+
     const selectButton = document.querySelector(".btn-interesses");
     selectButton.addEventListener("click", function (e) {
-        e.preventDefault()
         if (!selectOne.value || !selectTwo.value || !selectThree.value) {
-            alert("Kies alle 3 de interesses! Voor verandering selecter huidige interesse opnieuw.")
+            return alert("Kies alle 3 de interesses! Voor verandering selecter huidige interesse opnieuw.")
 
-        } else {
-            FYSCloud.API.queryDatabase("UPDATE user SET interest_one=?, interest_two=?, interest_three=? WHERE id=?"
-                , [selectOne.value, selectTwo.value, selectThree.value, userId])
-                .then(function (interest) {
-                    console.log(interest)
-                })
-            alert("interesses succesvol opgeslagen!")
         }
+        FYSCloud.API.queryDatabase("UPDATE user SET interest_one=?, interest_two=?, interest_three=? WHERE id=?"
+            , [selectOne.value, selectTwo.value, selectThree.value, userId])
+            .then(function (interest) {
+                console.log(interest)
+            })
+        alert("interesses succesvol opgeslagen!")
+
     })
 
     let modal = document.querySelector("#myModal");
@@ -313,8 +315,9 @@ document.addEventListener("DOMContentLoaded", function () {
     FYSCloud.API
         .queryDatabase("SELECT birth, name, profile_picture, last_name, state, email, bio, interest_one, interest_two, interest_three, TIMESTAMPDIFF(YEAR, birth, CURRENT_DATE()) AS age FROM user WHERE id =?", [userId])
         .then(function (data) {
-
             const user = data[0];
+            let dateString = user["birth"].split('T')
+            ageChange.value = dateString[0]
             name.innerHTML = user["name"] + " " + user["last_name"] + ", " + user["age"];
             provincie.innerHTML = user["state"]
             email.innerHTML = user["email"]
@@ -327,6 +330,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }).catch(function (reason) {
         console.log(reason);
     });
+
     function updateProfielPreview(url) {
         const previewElement = uploadedImage;
         if (url) {
@@ -335,6 +339,7 @@ document.addEventListener("DOMContentLoaded", function () {
             previewElement.style.display = "none";
         }
     }
+
     function removeFromList(event) {
         if (event.target.parentElement.parentElement.classList.contains("card")) {
             event.target.parentElement.parentElement.remove();

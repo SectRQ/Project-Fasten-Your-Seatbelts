@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="assets/css/profile.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
     <script src="https://cdn.fys.cloud/fyscloud/0.0.4/fyscloud.min.js"></script>
-    <script src="assets/js/config.dev.js"></script>
+    <script src="assets/js/config.live.js"></script>
     <script src="assets/js/app.js"></script>
     <script src="assets/js/pages/profile.js"></script>
 </head>
@@ -75,7 +75,7 @@
                     <li class="lijst">
                         <label>
                             <select class="select1">
-                                <option selected disabled hidden value="selected">-- klik en kies hier --</option>
+                                <option selected disabled hidden value="">-- klik en kies hier --</option>
                             </select>
                         </label>
                     </li>
@@ -120,8 +120,8 @@
             <div class="div-age-prov">
                 <input type="date" id="leeftijd" class="age" max="2004-01-01" min="1910-01-01">
                 <label>
-                    <select class="input-provincie">
-                        <option selected hidden disabled value="">Provincie</option>
+                    <select class="input-provincie" required>
+                        <option value="">Provincie</option>
                         <option value="Drenthe">Drenthe</option>
                         <option value="Flevoland">Flevoland</option>
                         <option value="Friesland">Friesland</option>

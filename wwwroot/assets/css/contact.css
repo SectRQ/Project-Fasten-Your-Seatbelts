@@ -1,15 +1,13 @@
-.grid-container {
+.vragenContainer {
+    display: grid;
     grid-template-columns: auto auto auto;
     grid-gap: 10px;
-
 }
 
 .question {
     border-radius: 8px;
     padding: 16px;
     border: 1px solid #0071C2;
-
-
 }
 
 .verzendMessage {
@@ -46,6 +44,7 @@
     background: #0071C2;
     color: #fff;
     padding: 12px;
+
 }
 
 .verzendMessage {
@@ -58,7 +57,6 @@
     flex-basis: 50%;
     margin-right: 10px;
 }
-
 
 .contact-container {
     flex-basis: 50%;

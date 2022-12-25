@@ -33,7 +33,7 @@ function handleData(data, type) {
             .then(function (xhtml) {
                 const template = xhtml[0];
                 template.setAttribute("href", "#");
-                template.querySelector(".interest-img").src = `assets/img/${data["image"]}`;
+                template.querySelector(".interest-img").src = `https://is106-4.fys.cloud/uploads/${data["image"]}`;
                 template.querySelector(".interest-img").alt = data["name"];
                 template.querySelector(".interest-text").innerHTML = data["name"];
                 document.querySelector(".interests-container").appendChild(template);
@@ -45,7 +45,7 @@ function handleData(data, type) {
             .then(function (xhtml) {
                 const template = xhtml[0];
                 template.setAttribute("href", "#");
-                template.querySelector(".traveler-img").src = `assets/img/${data["profile_picture"]}`;
+                template.querySelector(".traveler-img").src = data["profile_picture"];
                 template.querySelector(".traveler-name").innerHTML = `${data["name"]} ${data["last_name"]}`;
                 template.querySelector(".traveler-province").innerHTML = data["state"];
                 document.querySelector(".travelers-container").appendChild(template);
