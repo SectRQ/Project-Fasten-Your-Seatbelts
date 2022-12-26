@@ -11,8 +11,7 @@ document.addEventListener("DOMContentLoaded", function () {
     close();
     displayEmailLoggedinUser();
 
-    showQuestion();
-
+    getAllForums();
     // document.querySelector(".voegAanForum").addEventListener('click', insertQuestion);
 
     let ingelogdUserName = FYSCloud.Session.get("userName");
@@ -75,14 +74,27 @@ function insertQuestion() {
             console.log(data);
             showQuestion();
         })
-        .catch(function (reason) {
-            console.log(reason)
-        })
+            .catch(function (reason) {
+                console.log(reason)
+            })
     })
 }
 
+function getAllForums() {
+    FYSCloud.API.queryDatabase( // WHERE f.email = ? //d
+        "SELECT f.subject, f.full_name, f.question, f.created_at, u.name, u.profile_picture FROM forum f INNER JOIN user u ON f.email = u.email", //d
+        // [inputMail] //d
+    ).then(function (userData) {
+        console.table(userData);
+        allQuestions = userData;
+        showQuestion(userData);
 
-function showQuestion() {
+    }).catch(function (reason) {
+        console.log(reason);
+    })
+}
+
+function showQuestion(allForums) {
     // let inputMail =  FYSCloud.Session.get("userMail");//d
 
     // Variable maken die de email van de gebruiker
@@ -90,15 +102,15 @@ function showQuestion() {
     // SELECT f.subject, f.full_name, u.name FROM forum f INNER JOIN user u ON f.email = u.email WHERE f.email = 'hakanbektas934@gmail.com'
 
     //SELECT * FROM forum WHERE email = ? AND question = ?
-    FYSCloud.API.queryDatabase( // WHERE f.email = ? //d
-        "SELECT f.subject, f.full_name, f.question, f.created_at, u.name, u.profile_picture FROM forum f INNER JOIN user u ON f.email = u.email", //d
-        // [inputMail] //d
-    ).then(function (userData) {
-        console.table(userData);
-        allQuestions = userData;
+    // FYSCloud.API.queryDatabase( // WHERE f.email = ? //d
+    //     "SELECT f.subject, f.full_name, f.question, f.created_at, u.name, u.profile_picture FROM forum f INNER JOIN user u ON f.email = u.email", //d
+    //     // [inputMail] //d
+    // ).then(function (userData) {
+    //     console.table(userData);
+    //     allQuestions = userData;
 
-        for (let i = 0; i < userData.length; i++) {
-            const selectedUserData = userData[i];
+    for (let i = 0; i < allForums.length; i++) {
+        const selectedUserData = allForums[i];
         //     if (data0[i].question.length == 1 ) {
         //         alert("U heeft deze exacte vraag al gesteld");
         //         return;
@@ -106,22 +118,19 @@ function showQuestion() {
         //         alert("Succesvol vraag geplaatst.")
         //     }
         //
-            FYSCloud.Utils.fetchAndParseHtml("assets/templates/forumAskedTemplate.html")
-                .then(function (forumCard) {
-                    const forum = forumCard[0];
-                    forum.querySelector(".subjectForum").innerHTML = selectedUserData["subject"];
-                    forum.querySelector(".questionForum").innerHTML = selectedUserData["question"];
-                    forum.querySelector(".dateForum").innerHTML = selectedUserData["created_at"];
-                    forum.querySelector(".authorForum").innerHTML = selectedUserData["full_name"];
-                    forum.querySelector(".imageForum").src = selectedUserData["profile_picture"];
-                    document.querySelector(".subforum-row").appendChild(forum);
-                }).catch(function (err) {
-                console.log(err);
-            })
-        }
-    }) .catch(function (err){
-        console.log(err)
-    })
+        FYSCloud.Utils.fetchAndParseHtml("assets/templates/forumAskedTemplate.html")
+            .then(function (forumCard) {
+                const forum = forumCard[0];
+                forum.querySelector(".subjectForum").innerHTML = selectedUserData["subject"];
+                forum.querySelector(".questionForum").innerHTML = selectedUserData["question"];
+                forum.querySelector(".dateForum").innerHTML = selectedUserData["created_at"];
+                forum.querySelector(".authorForum").innerHTML = selectedUserData["full_name"];
+                forum.querySelector(".imageForum").src = selectedUserData["profile_picture"];
+                document.querySelector(".subforum-row").appendChild(forum);
+            }).catch(function (err) {
+            console.log(err);
+        })
+    }
 }
 
 
