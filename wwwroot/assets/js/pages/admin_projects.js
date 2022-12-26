@@ -35,16 +35,18 @@ document.addEventListener("DOMContentLoaded", function () {
     projects.then(
         function (data) {
             data.forEach(message => {
-                handle(message["title"], message["description"], message["project_id"])
+                handle(message["title"], message["description"], message["project_id"], message["created_at"])
             });
         }
     )
 
-    function handle(title, description, id) {
+    function handle(title, description, id, createdAt) {
+        let formattedDate = new Date(createdAt).toLocaleString("nl-NL", { timeZone: 'UTC' });
         let item = document.createElement("li");
         let paragraph = document.createElement("p");
         let article = document.createElement("article");
         let x = document.createElement("img")
+
         x.id = id;
         x.className = "delete-btn";
         x.src = "assets/img/close.png";
@@ -54,7 +56,7 @@ document.addEventListener("DOMContentLoaded", function () {
             x.parentElement.parentElement.remove();
         })
 
-        paragraph.innerHTML = title;
+        paragraph.innerHTML = title + " - " + formattedDate;
         article.className = "project-description";
         article.innerHTML = description;
         article.append(x);

@@ -15,9 +15,14 @@ document.addEventListener("DOMContentLoaded", function () {
                 let msg = document.createElement("td");
                 msg.innerHTML = message["message"];
 
+                let createdAt = document.createElement("td");
+                let yourDate = new Date(message["created_at"]);
+                createdAt.innerHTML = yourDate.toLocaleString('nl-NL', { timeZone: 'UTC' });
+
                 row.appendChild(sender);
                 row.appendChild(email);
                 row.appendChild(msg);
+                row.appendChild(createdAt);
 
                 document.querySelector("#customers").appendChild(row);
             });
