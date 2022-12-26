@@ -5,6 +5,7 @@
 
 let allQuestions = [];
 
+
 document.addEventListener("DOMContentLoaded", function () {
     insertQuestion();
     open();
@@ -12,6 +13,7 @@ document.addEventListener("DOMContentLoaded", function () {
     displayEmailLoggedinUser();
 
     getAllForums();
+    clickAndSearchQuestion();
     // document.querySelector(".voegAanForum").addEventListener('click', insertQuestion);
 
     let ingelogdUserName = FYSCloud.Session.get("userName");
@@ -57,11 +59,13 @@ function insertQuestion() {
             return alert("Vul alle velden in!");
         }
 
+        // Cheken of de vraag voorkomt in de database
         const questionFound = allQuestions.find(obj => obj.question === question);
         console.log(questionFound)
 
+        // als de vraag bestaat in database krijg je alert.
         if (questionFound) {
-            return alert("Yo die vraag bestaat al!");
+            return alert("Deze vraag bestaat al!");
         }
 
         // alert als alles gelukt is
@@ -86,7 +90,7 @@ function insertQuestion() {
 
 function getAllForums() {
     FYSCloud.API.queryDatabase( // WHERE f.email = ? //d
-        "SELECT f.subject, f.full_name, f.question, f.created_at, u.name, u.profile_picture FROM forum f INNER JOIN user u ON f.email = u.email", //d
+        "SELECT f.subject, f.full_name, f.question, f.created_at, u.name, u.profile_picture FROM forum f INNER JOIN user u ON f.email = u.email ORDER BY created_at DESC", //d
         // [inputMail] //d
     ).then(function (userData) {
         console.table(userData);
@@ -136,5 +140,46 @@ function showQuestion(allForums) {
         })
     }
 }
+
+
+function clickAndSearchQuestion() {
+    let search = document.querySelector(".search");
+
+    search.addEventListener("click", function () {
+        let searchValue = document.querySelector(".searchBarForum").value;
+        console.log("Test")
+    FYSCloud.API.queryDatabase(
+        "SELECT question, subject FROM forum WHERE question like ? OR subject like ?", [`${searchValue}%`, [`${searchValue}%`]]
+    ).then(function (qAndS) {
+        console.log(qAndS)
+        for (let i = 0; i < qAndS.length; i++) {
+            searchQuestion();
+        }
+        // qAndS.forEach(element => {
+        //     qAndS(element);
+        // });
+    }).catch(function (err) {
+        console.log(err);
+    })
+    })
+}
+
+function searchQuestion() {
+    let searchValue = document.querySelector(".searchBarForum").value;
+
+    searchValue = searchValue.toLowerCase();
+
+
+    let forumCard = document.getElementsByClassName("alles");
+
+    for (let i = 0; i < forumCard.length; i++) {
+        if (!forumCard[i].innerHTML.toLowerCase().includes(searchValue)) {
+            forumCard[i].style.display = "none";
+        } else {
+            forumCard[i].style.display = "grid";
+        }
+    }
+}
+
 
 
