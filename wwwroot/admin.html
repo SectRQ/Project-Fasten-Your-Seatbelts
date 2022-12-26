@@ -15,6 +15,47 @@
     <script src="assets/js/pages/admin.js"></script>
     <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
     <script type="text/javascript">
+        // google.charts.load('current', {packages: ['corechart', 'line']});
+        // google.charts.setOnLoadCallback(drawBasic);
+        //
+        // function drawBasic() {
+        //     let bezoekers = FYSCloud.API.queryDatabase(
+        //         "SELECT count(*) AS bezoekers, created_at FROM user WHERE YEAR(created_at) = YEAR(CURRENT_DATE - INTERVAL 1 MONTH) " +
+        //         "AND MONTH(created_at) = MONTH(CURRENT_DATE - INTERVAL 1 MONTH) GROUP BY DATE(created_at)"
+        //     );
+        //
+        //     bezoekers.then(function (data) {
+        //         let datatable = new google.visualization.DataTable();
+        //         let visitorsArr = [];
+        //
+        //         datatable.addColumn('date', 'Datum');
+        //         datatable.addColumn('number', 'Gebruikers');
+        //
+        //         data.forEach(user => {
+        //             visitorsArr.push([new Date(user["created_at"]), user["bezoekers"]]);
+        //         });
+        //
+        //         console.log(visitorsArr);
+        //
+        //         datatable.addRows(visitorsArr);
+        //
+        //         let options = {
+        //             title: 'Nieuwe gebruikers afgelopen maand',
+        //             hAxis: {
+        //                 title: 'Datum',
+        //                 format: 'YYYY-MM-dd',
+        //             },
+        //             vAxis: {
+        //                 title: 'Aantal gebruikers'
+        //             }
+        //         };
+        //
+        //         let chart = new google.visualization.LineChart(document.getElementById('chart_div'));
+        //
+        //         chart.draw(datatable, options);
+        //     })
+        // }
+
         google.charts.load('current', {'packages': ['corechart', 'line']});
         google.charts.setOnLoadCallback(drawChart);
 
