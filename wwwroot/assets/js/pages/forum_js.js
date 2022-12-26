@@ -29,7 +29,6 @@ function close() {
     leaveOverlay.addEventListener("click", function () {
         document.getElementById("overlayForum").style.display = "none";
     })
-
 }
 
 function displayEmailLoggedinUser() {
@@ -37,78 +36,86 @@ function displayEmailLoggedinUser() {
 }
 
 function insertQuestion() {
-    const sendQuestion = document.querySelector(".voegAanForum");
+    const sendQuestion = document.querySelector(".voegAanForum")
 
     sendQuestion.addEventListener("click", function () {
-        let inputMail = document.getElementById("mailForum").value;
         let ingelogdUserName = FYSCloud.Session.get("userName");
+        let inputMail = document.getElementById("mailForum").value;
         let subject = document.getElementById("onderwerpForum").value;
         let question = document.getElementById("vraagForum").value;
 
-        if (!inputMail || !subject || !question) {
-            alert("Vul alle velden in!");
-            return;
+        if (!(inputMail && subject && question)) {
+            return alert("Vul alle velden in!");
         }
+
+        const questionFound = allQuestions.find(obj => obj.question === question);
+        console.log(questionFound)
+
+        if (questionFound) {
+            return alert("Yo die vraag bestaat al!");
+        }
+
+        // alert als alles gelukt is
+        alert("Succesvol geplaatst")
+
         console.log(inputMail)
         console.log(subject)
         console.log(question)
-        // SELECT u.email, u.profile_picture  FROM user u INNER JOIN forum f WHERE f.email = "hakanbektas934@gmail.com" AND question = "kaas" AND subject = "Wat zijn jouw top 3 favoriete landen?";
+        // SELECT u.email, u.profile_picture FROM user u INNER JOIN forum f WHERE f.email = "hakanbektas934@gmail.com" AND question = "kaas" AND subject = "Wat zijn jouw top 3 favoriete landen?";
         FYSCloud.API.queryDatabase(
             "INSERT INTO forum (email, full_name, subject, question) VALUES (?, ?, ?, ?)",
             [inputMail, ingelogdUserName, subject, question]
         ).then(function (data) {
             console.log(data);
-
-            FYSCloud.API.queryDatabase(
-                "SELECT * FROM forum WHERE email = ? AND question = ?",
-                [inputMail, question]
-            ).then(function (data0) {
-                for (let i = 0; i < data0.length; i++) {
-                    const userForum = data0[i];
-                    console.log(data0[i].question.length)
-                    if (data0[i].question.length == 1 ) {
-                        alert("U heeft deze exacte vraag al gesteld");
-                        return;
-                    } else {
-                        alert("Succesvol vraag geplaatst.")
-                    }
-
-                    FYSCloud.Utils.fetchAndParseHtml("assets/templates/forumAskedTemplate.html")
-                        .then(function (data1) {
-                            const forum = data1[0];
-                            forum.querySelector(".subjectForum").innerHTML = userForum["subject"];
-                            forum.querySelector(".questionForum").innerHTML = userForum["question"];
-                            forum.querySelector(".dateForum").innerHTML = userForum["created_at"];
-                            forum.querySelector(".authorForum").innerHTML = userForum["full_name"];
-                            document.querySelector(".subforum-row").appendChild(forum);
-                        }).catch(function (err) {
-                        console.log(err);
-                    })
-                }
-            })
+            showQuestion();
         })
-            .catch(function (reason) {
-                console.log(reason);
-            })
+        .catch(function (reason) {
+            console.log(reason)
+        })
     })
-
 }
 
 
-//
-// function on() {
-//     let voegVraag = document.getElementById("voegVraag");
-//     voegVraag.addEventListener('click', function () {
-//         document.getElementById("overlayForum").style.display = "block";
-//     })
-// }
-//
-// /**
-//  * Je ziet de overlay weggaan als je erop klikt
-//  * @see overlay weggaan
-//  */
-// function off() {
-//     let xButton = document.getElementById('leaveButton');
-//     xButton.addEventListener('click', function () {
-//         (document.getElementById("overlayForum").style.display = "none");
-//     })
+function showQuestion() {
+    // let inputMail =  FYSCloud.Session.get("userMail");//d
+
+    // Variable maken die de email van de gebruiker
+
+    // SELECT f.subject, f.full_name, u.name FROM forum f INNER JOIN user u ON f.email = u.email WHERE f.email = 'hakanbektas934@gmail.com'
+
+    //SELECT * FROM forum WHERE email = ? AND question = ?
+    FYSCloud.API.queryDatabase( // WHERE f.email = ? //d
+        "SELECT f.subject, f.full_name, f.question, f.created_at, u.name, u.profile_picture FROM forum f INNER JOIN user u ON f.email = u.email", //d
+        // [inputMail] //d
+    ).then(function (userData) {
+        console.table(userData);
+        allQuestions = userData;
+
+        for (let i = 0; i < userData.length; i++) {
+            const selectedUserData = userData[i];
+        //     if (data0[i].question.length == 1 ) {
+        //         alert("U heeft deze exacte vraag al gesteld");
+        //         return;
+        //     } else {
+        //         alert("Succesvol vraag geplaatst.")
+        //     }
+        //
+            FYSCloud.Utils.fetchAndParseHtml("assets/templates/forumAskedTemplate.html")
+                .then(function (forumCard) {
+                    const forum = forumCard[0];
+                    forum.querySelector(".subjectForum").innerHTML = selectedUserData["subject"];
+                    forum.querySelector(".questionForum").innerHTML = selectedUserData["question"];
+                    forum.querySelector(".dateForum").innerHTML = selectedUserData["created_at"];
+                    forum.querySelector(".authorForum").innerHTML = selectedUserData["full_name"];
+                    forum.querySelector(".imageForum").src = selectedUserData["profile_picture"];
+                    document.querySelector(".subforum-row").appendChild(forum);
+                }).catch(function (err) {
+                console.log(err);
+            })
+        }
+    }) .catch(function (err){
+        console.log(err)
+    })
+}
+
+
