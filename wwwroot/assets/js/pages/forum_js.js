@@ -2,12 +2,18 @@
  * de js van forum page
  * @author Hakan
  */
+
+let allQuestions = [];
+
 document.addEventListener("DOMContentLoaded", function () {
     insertQuestion();
     open();
     close();
     displayEmailLoggedinUser();
 
+    showQuestion();
+
+    // document.querySelector(".voegAanForum").addEventListener('click', insertQuestion);
 
     let ingelogdUserName = FYSCloud.Session.get("userName");
     console.log(ingelogdUserName);
