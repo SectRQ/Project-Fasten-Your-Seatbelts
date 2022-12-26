@@ -25,6 +25,10 @@ document.addEventListener("DOMContentLoaded", function () {
 function open() {
     let openOverlayButton = document.getElementById("voegVraag");
     openOverlayButton.addEventListener("click", function () {
+        if (!FYSCloud.Session.get("userMail")) {
+            alert("U moet inloggen om een vraag te kunnen stellen");
+            return;
+        }
         document.getElementById("overlayForum").style.display = "block";
     })
 }

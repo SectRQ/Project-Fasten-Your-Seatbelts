@@ -216,7 +216,4 @@ function ingelogdWeg() {
     if (FYSCloud.Session.get("userId")) {
         location.href = "404.html";
     }
-    else {
-
-    }
 }
