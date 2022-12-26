@@ -1,8 +1,30 @@
 document.addEventListener("DOMContentLoaded", function () {
 
+    const btnSubmit=document.querySelector('.btnSubmit');
+
+    btnSubmit.addEventListener('click',function (){
+
+  let reviewtext=document.querySelector('.textreview').value;
+  let email=document.querySelector('.emailReview').value;
+        let user = FYSCloud.Session.get("userName");
+        let userid = FYSCloud.Session.get("userId");
+
+
+        FYSCloud.API.queryDatabase(
+        "INSERT INTO revieww (email, reviewtext, nameOfUser) VALUES (?,?,?)",[email, reviewtext,user]
+    ).then(function (data) {
+        data.forEach(element => {
+            createcards(element);
+        });
+    }).catch(function (reason) {
+        console.log(reason);
+    });
+    })
+
+
 
     FYSCloud.API.queryDatabase(
-        "SELECT * FROM review"
+        "SELECT a.email,a.reviewtext,a.nameOfUser,s.name,s.profile_picture FROM revieww a INNER JOIN user s ON a.email=s.email",
     ).then(function (data) {
         data.forEach(element => {
             createcards(element);
@@ -11,27 +33,16 @@ document.addEventListener("DOMContentLoaded", function () {
         console.log(reason);
     });
 
-    FYSCloud.API.queryDatabase(
-        "INSERT INTO friend_request (reviewText) VALUES (?)",
-        [textOfReview]
+
+   /* FYSCloud.API.queryDatabase(
+        "SELECT * FROM revieww"
     ).then(function (data) {
         data.forEach(element => {
-            createReview(element);
+            createcards(element);
         });
     }).catch(function (reason) {
         console.log(reason);
-    });
-
-    const sessionId = FYSCloud.Session.get('userId');
-    console.log(sessionId);
-
-    function createReview(data) {
-        let btnReview = document.querySelector('.btnReview');
-        const textOfReview = document.querySelector(".textreview").value;
-        btnReview.addEventListener("click", function () {
-            textOfReview.user;
-        })
-    }
+    });*/
 
     function createcards(data) {
         FYSCloud.Utils.fetchAndParseHtml("assets/templates/reviewTemplate.html")
@@ -42,16 +53,20 @@ document.addEventListener("DOMContentLoaded", function () {
                 /**
                  *  template informatie gecreerd
                  */
-                stemplate.querySelector(".Name").innerHTML = data["name"];
+                stemplate.querySelector(".Name").innerHTML = data["nameOfUser"];
                 stemplate.querySelector(".email").innerHTML = data["email"];
-                stemplate.querySelector("#imgReview").src = data["profilePicture"];
-                stemplate.querySelector(".comment").innerHTML = data["reviewText"];
+                stemplate.querySelector("#imgReview").src = data["profile_picture"];
+                stemplate.querySelector(".comment").innerHTML = data["reviewtext"];
 
                 document.querySelector(".testimonial-box-container").appendChild(stemplate);
 
             })
 
     }
+
+
+
+
 })
 
 
