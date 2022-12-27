@@ -359,3 +359,23 @@ sub, sup {
 .dropdown-v2:hover .dropdown-content-v2 {
     display: block;
 }
+
+.deleteAccount:hover {
+    background-color: white;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    cursor: pointer;
+    background-color: white;
+}
+
+.corendonLink:hover {
+    cursor: pointer;
+    background-color: white;
+}
+
+.profileSee:hover {
+    cursor: pointer;
+    background-color: white;
+}
