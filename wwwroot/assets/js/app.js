@@ -381,7 +381,7 @@ function deleteAccount() {
 function deleteFriends() {
     let loggedinAccount = FYSCloud.Session.get("userId");
     FYSCloud.API.queryDatabase(
-    "DELETE FROM friends WHERE user_id_me = ?", [loggedinAccount]
+    "DELETE FROM friends WHERE user_id_me = ? OR user_id_friend = ?", [loggedinAccount, loggedinAccount]
     ).then(function (deleteFriend) {
         console.log(deleteFriend);
     }).catch(reason =>
@@ -391,7 +391,7 @@ function deleteFriends() {
 function deleteFriendSends() {
     let loggedinAccount = FYSCloud.Session.get("userId");
     FYSCloud.API.queryDatabase(
-        "DELETE FROM friend_request WHERE from_request_id = ?", [loggedinAccount]
+        "DELETE FROM friend_request WHERE from_request_id = ? OR to_request_id = ?", [loggedinAccount, loggedinAccount]
     ).then(function (deleteFriendSend){
         console.log(deleteFriendSend)
     }).catch(function (err) {

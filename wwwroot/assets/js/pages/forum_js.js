@@ -137,6 +137,10 @@ function showQuestion(allForums) {
                 forum.querySelector(".authorForum").innerHTML = selectedUserData["full_name"];
                 forum.querySelector(".imageForum").src = selectedUserData["profile_picture"];
                 document.querySelector(".subforum-row").appendChild(forum);
+
+                forum.querySelector(".imageForum").src.addEventListener("click", function (){
+                    alert(confirm("Wil jij het?"))
+                })
             }).catch(function (err) {
             console.log(err);
         })
