@@ -92,7 +92,9 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     let deleteButoon = document.querySelector(".deleteAccount");
     if (deleteButoon) {
-        deleteButoon.addEventListener("click", deleteAccount);
+        deleteButoon.addEventListener("click",deleteFriends);
+        deleteButoon.addEventListener("click",deleteFriendSends)
+        deleteButoon.addEventListener("click",deleteAccount);
     }
 
     let logoutBtn = document.querySelector(".logout-btn");
@@ -374,6 +376,27 @@ function deleteAccount() {
                 console.log(err);
             })
         }
+}
+
+function deleteFriends() {
+    let loggedinAccount = FYSCloud.Session.get("userId");
+    FYSCloud.API.queryDatabase(
+    "DELETE FROM friends WHERE user_id_me = ?", [loggedinAccount]
+    ).then(function (deleteFriend) {
+        console.log(deleteFriend);
+    }).catch(reason =>
+    console.log(reason));
+}
+
+function deleteFriendSends() {
+    let loggedinAccount = FYSCloud.Session.get("userId");
+    FYSCloud.API.queryDatabase(
+        "DELETE FROM friend_request WHERE from_request_id = ?", [loggedinAccount]
+    ).then(function (deleteFriendSend){
+        console.log(deleteFriendSend)
+    }).catch(function (err) {
+        console.log(err);
+    })
 }
 
 // Toon wanneer ingelogd
