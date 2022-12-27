@@ -7,7 +7,10 @@
 }
 
 .testimonial-box-container {
+    grid-template-columns: auto auto;
+    /*
     display: flex;
+    */
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
@@ -127,6 +130,7 @@
     width: 100%;
     height: 40%;
     padding-bottom: 25px;
+
 }
 /* When the textarea gets focus, do something */
 .form-container textarea:focus {
@@ -163,6 +167,27 @@
     opacity: 1;
 }
 
+/*set the default color of the stars*/
+.star-rating{
+    color: #bebebe;
+    font-size:2em;
+}
+/*create the star*/
+.my-star::before{
+    content:"\002605";
+}
+/*remove the default style (italic) of the star*/
+.my-star{
+    font-style: unset !important;
+}
+/*set active star color*/
+.is-active{
+    color:#fb8900;
+}
+/*set color on hover*/
+.my-star:not(.is-active):hover{
+    color: #fb8900;
+}
 
 @media (max-width: 1060px) {
     .testimonialBox {

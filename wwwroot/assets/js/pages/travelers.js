@@ -78,7 +78,7 @@ document.addEventListener("DOMContentLoaded", function () {
         console.log(reason);
     });
 
-
+    /**count*/
     FYSCloud.API.queryDatabase(
         "SELECT COUNT(id) FROM user"
     ).then(function (data) {
@@ -88,7 +88,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }).catch(function (reason) {
         console.log(reason);
     });
-
 
 
     function handleCount(data) {
@@ -102,13 +101,14 @@ document.addEventListener("DOMContentLoaded", function () {
                  *  template informatie gecreerd
                  */
 
-                template.querySelector(".countNummers").innerHTML = "Totaal aantal Corwithme gebruikers: "+data["COUNT(id)"];
+                template.querySelector(".countNummers").innerHTML = "Totaal aantal Corwithme gebruikers: " + data["COUNT(id)"];
 
                 document.querySelector(".count-container").appendChild(template);
 
 
             })
     }
+
     let userId = FYSCloud.Session.get("userId");
 
     /**
@@ -177,8 +177,8 @@ document.addEventListener("DOMContentLoaded", function () {
                     })
                 }
 
-                if(userId === data.id){
-                   template.style.display="none"
+                if (userId === data.id) {
+                    template.style.display = "none"
                 }
             })
     }
