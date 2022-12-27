@@ -126,12 +126,14 @@ function showQuestion(allForums) {
         //         alert("Succesvol vraag geplaatst.")
         //     }
         //
+
+        let date = selectedUserData["created_at"].split('T');
         FYSCloud.Utils.fetchAndParseHtml("assets/templates/forumAskedTemplate.html")
             .then(function (forumCard) {
                 const forum = forumCard[0];
                 forum.querySelector(".subjectForum").innerHTML = selectedUserData["subject"];
                 forum.querySelector(".questionForum").innerHTML = selectedUserData["question"];
-                forum.querySelector(".dateForum").innerHTML = selectedUserData["created_at"];
+                forum.querySelector(".dateForum").innerHTML = date[0];
                 forum.querySelector(".authorForum").innerHTML = selectedUserData["full_name"];
                 forum.querySelector(".imageForum").src = selectedUserData["profile_picture"];
                 document.querySelector(".subforum-row").appendChild(forum);
