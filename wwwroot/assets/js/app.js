@@ -359,7 +359,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 });
 
 function deleteAccount() {
-        alert("test")
+        alert("U heeft uw account officieel verwijdert. U kunt altijd terugkomen en opnieuw registreren.")
         let loggedinAccount = FYSCloud.Session.get("userId");
         if (loggedinAccount) {
             FYSCloud.API.queryDatabase(
