@@ -4,20 +4,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
     btnSubmit.addEventListener('click',function (){
 
-  let reviewtext=document.querySelector('.textreview').value;
-  let email=document.querySelector('.emailReview').value;
+        let reviewtext=document.querySelector('.textreview').value;
+        let email=document.querySelector('.emailReview').value;
         let user = FYSCloud.Session.get("userName");
-let outputStars=document.querySelector('.starOutput').value;
+        let outputStars=document.querySelector('.starOutput').value;
 
         FYSCloud.API.queryDatabase(
-        "INSERT INTO revieww (email, reviewtext, nameOfUser,stars) VALUES (?,?,?,?)",[email, reviewtext,user,outputStars]
-    ).then(function (data) {
-        data.forEach(element => {
-            createcards(element);
+            "INSERT INTO revieww (email, reviewtext, nameOfUser,stars) VALUES (?,?,?,?)",[email, reviewtext,user,outputStars]
+        ).then(function (data) {
+            data.forEach(element => {
+                createcards(element);
+            });
+        }).catch(function (reason) {
+            console.log(reason);
         });
-    }).catch(function (reason) {
-        console.log(reason);
-    });
     })
 
 
@@ -45,7 +45,7 @@ let outputStars=document.querySelector('.starOutput').value;
                 let cs = parseInt(this.getAttribute("data-star"));
                 //output current clicked star value
                 document.querySelector('#output').value = cs;
-                /*our first loop to set the class on preceding star elements*/
+                /our first loop to set the class on preceding star elements/
                 let pre = cs; //set the current star value
                 //loop through and set the active class on preceding stars
                 while(1 <= pre){
@@ -57,7 +57,7 @@ let outputStars=document.querySelector('.starOutput').value;
                     --pre;
                 }//end of first loop
 
-                /*our second loop to unset the class on succeeding star elements*/
+                /our second loop to unset the class on succeeding star elements/
                 //loop through and unset the active class, skipping the current star
                 let succ = cs+1;
                 while(5 >= succ){
@@ -75,16 +75,18 @@ let outputStars=document.querySelector('.starOutput').value;
     })();//end of function
 
 
+    // starsWrapper
 
-   /* FYSCloud.API.queryDatabase(
-        "SELECT * FROM revieww"
-    ).then(function (data) {
-        data.forEach(element => {
-            createcards(element);
-        });
-    }).catch(function (reason) {
-        console.log(reason);
-    });*/
+
+    /* FYSCloud.API.queryDatabase(
+         "SELECT * FROM revieww"
+     ).then(function (data) {
+         data.forEach(element => {
+             createcards(element);
+         });
+     }).catch(function (reason) {
+         console.log(reason);
+     });*/
 
     function createcards(data) {
         FYSCloud.Utils.fetchAndParseHtml("assets/templates/reviewTemplate.html")
@@ -96,9 +98,9 @@ let outputStars=document.querySelector('.starOutput').value;
                  *  template informatie gecreerd
                  */
                 stemplate.querySelector(".Name").innerHTML = data["nameOfUser"];
-/*
-                stemplate.querySelector(".email").innerHTML = data["email"];
-*/
+                /*
+                                stemplate.querySelector(".email").innerHTML = data["email"];
+                */
                 stemplate.querySelector("#imgReview").src = data["profile_picture"];
                 stemplate.querySelector(".comment").innerHTML = data["reviewtext"];
                 stemplate.querySelector(".timeDate").innerHTML = data["created"];
@@ -136,4 +138,3 @@ function openForm() {
 function closeForm() {
     document.getElementById("myForm").style.display = "none";
 }
-
