@@ -4,6 +4,7 @@
  */
 
 let allQuestions = [];
+const ingelogdUserId = FYSCloud.Session.get("userId");
 
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -139,11 +140,19 @@ function showQuestion(allForums) {
 
 
                 forum.querySelector(".amountReactions").addEventListener("click", function (){
-                    FYSCloud.URL.redirect("profiel_match.html",
-                    {
-                        id:selectedUserData.id
-                    })
+                   if (selectedUserData.id ==  ingelogdUserId) {
+                        FYSCloud.URL.redirect("profile.html",
+                           {
+                               id:selectedUserData.id
+                           })
+                   }else {
+                       FYSCloud.URL.redirect("profiel_match.html",
+                           {
+                               id: selectedUserData.id
+                           })
+                   }
                 })
+
 
                 document.querySelector(".subforum-row").appendChild(forum);
 
