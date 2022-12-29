@@ -43,6 +43,7 @@ function selectData() {
                 return alert("U bent al geverifieerd.")
             }
             alert("U bent officieel geverifieerd.")
+            FYSCloud.URL.redirect("login.html");
 
             // const verified = verification["verified"]
             // if (verified == 1) {
