@@ -80,7 +80,6 @@ function insertQuestion() {
             [inputMail, ingelogdUserName, subject, question]
         ).then(function (data) {
             console.log(data);
-            showQuestion();
         })
             .catch(function (reason) {
                 console.log(reason)
@@ -90,7 +89,7 @@ function insertQuestion() {
 
 function getAllForums() {
     FYSCloud.API.queryDatabase( // WHERE f.email = ? //d
-        "SELECT f.subject, f.full_name, f.question, f.created_at, u.name, u.profile_picture FROM forum f INNER JOIN user u ON f.email = u.email ORDER BY created_at DESC LIMIT 4", //d
+        "SELECT f.subject, f.full_name, f.question, f.created_at, u.name, u.profile_picture,u.id FROM forum f INNER JOIN user u ON f.email = u.email ORDER BY created_at DESC LIMIT 4", //d
         // [inputMail] //d
     ).then(function (userData) {
         console.table(userData);
@@ -127,6 +126,7 @@ function showQuestion(allForums) {
         //     }
         //
 
+
         let date = selectedUserData["created_at"].split('T');
         FYSCloud.Utils.fetchAndParseHtml("assets/templates/forumAskedTemplate.html")
             .then(function (forumCard) {
@@ -136,11 +136,18 @@ function showQuestion(allForums) {
                 forum.querySelector(".dateForum").innerHTML = date[0];
                 forum.querySelector(".authorForum").innerHTML = selectedUserData["full_name"];
                 forum.querySelector(".imageForum").src = selectedUserData["profile_picture"];
+
+
+                forum.querySelector(".amountReactions").addEventListener("click", function (){
+                    FYSCloud.URL.redirect("profiel_match.html",
+                    {
+                        id:selectedUserData.id
+                    })
+                })
+
                 document.querySelector(".subforum-row").appendChild(forum);
 
-                forum.querySelector(".imageForum").src.addEventListener("click", function (){
-                    alert(confirm("Wil jij het?"))
-                })
+
             }).catch(function (err) {
             console.log(err);
         })

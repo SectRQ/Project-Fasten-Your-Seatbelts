@@ -1,5 +1,5 @@
 .headerText {
-    background-color: dimgrey;
+    background-color: lightblue;
     color: #000;
     text-align: center;
     margin: 40px 20% 1px 20%;
@@ -12,16 +12,16 @@
     margin-top: 30px;
 }
 
-.container{
+.container {
     margin: 20px;
     padding: 20px;
 }
 
-.subforum-title{
-    background-color:lightblue;
+.subforum-title {
+    background-color: lightblue;
     padding: 5px;
     border-radius: 5px;
-    margin:4px;
+    margin: 4px;
 }
 
 /*.subforum-row{*/
@@ -32,24 +32,25 @@
 
 /*}*/
 
-.subforum-column{
+.subforum-column {
     padding: 5px;
-    margin:4px;
+    margin: 4px;
     border-radius: 5px;
-    background-color:#5FA8D3;
+    background-color: #5FA8D3;
     line-break: normal;
 }
 
-.center{
+.center {
     display: flex;
     align-items: center;
 }
 
-.subforum-icon i{
+.subforum-icon i {
     font-size: 45px;
 }
+
 .subforum-description {
-line-break: normal;
+    line-break: normal;
 }
 
 .searchBarForum {
@@ -83,7 +84,7 @@ line-break: normal;
     cursor: pointer;
 }
 
-.voegVraagText{
+.voegVraagText {
     font-size: 23px;
 }
 
@@ -104,10 +105,10 @@ line-break: normal;
     background-color: rgba(0, 0, 0, 0.5); /* Black background with opacity */
 }
 
-.contentForum{
+.contentForum {
     text-align: center;
     margin-top: 30px;
-    color:black;
+    color: black;
     background-color: #f2f2f2;
     position: absolute;
     top: 50%;
@@ -174,6 +175,24 @@ line-break: normal;
 }
 
 .subforum-row {
-    margin-top: 30px;
+    margin-bottom: 30px;
 
+}
+
+/**
+profiel inzien button
+ */
+.amountReactions {
+    text-align: center;
+    bottom: 50%;
+    left: 50%;
+}
+
+/**
+profiel inzien button
+ */
+.seeProfile {
+    background-color: aquamarine;
+    text-align: center;
+    padding: 13px;
 }
