@@ -6,6 +6,9 @@
 let allQuestions = [];
 const ingelogdUserId = FYSCloud.Session.get("userId");
 
+// FYSCloud.API.queryDatabase(
+//     "SELECT FROM forum name WHERE id ",
+//     [inputMail, ingelogdUserName, subject, question])
 
 document.addEventListener("DOMContentLoaded", function () {
     insertQuestion();
@@ -66,7 +69,7 @@ function insertQuestion() {
 
         // als de vraag bestaat in database krijg je alert.
         if (questionFound) {
-            return alert("Deze vraag bestaat al!");
+            return alert("Deze vraag bestaat al! Zoek hem op!");
         }
 
         // alert als alles gelukt is
@@ -90,7 +93,7 @@ function insertQuestion() {
 
 function getAllForums() {
     FYSCloud.API.queryDatabase( // WHERE f.email = ? //d
-        "SELECT f.subject, f.full_name, f.question, f.created_at, u.name, u.profile_picture,u.id FROM forum f INNER JOIN user u ON f.email = u.email ORDER BY created_at DESC LIMIT 4", //d
+        "SELECT f.subject, f.full_name, f.question, f.created_at, u.name,u.last_name, u.profile_picture,u.id FROM forum f INNER JOIN user u ON f.email = u.email ORDER BY created_at DESC LIMIT 4", //d
         // [inputMail] //d
     ).then(function (userData) {
         console.table(userData);
@@ -135,22 +138,23 @@ function showQuestion(allForums) {
                 forum.querySelector(".subjectForum").innerHTML = selectedUserData["subject"];
                 forum.querySelector(".questionForum").innerHTML = selectedUserData["question"];
                 forum.querySelector(".dateForum").innerHTML = date[0];
-                forum.querySelector(".authorForum").innerHTML = selectedUserData["full_name"];
+                forum.querySelector(".authorForum").innerHTML = selectedUserData["name"];
+                forum.querySelector(".authorLastName").innerHTML = selectedUserData["last_name"];
                 forum.querySelector(".imageForum").src = selectedUserData["profile_picture"];
 
 
-                forum.querySelector(".amountReactions").addEventListener("click", function (){
-                   if (selectedUserData.id ==  ingelogdUserId) {
+                forum.querySelector(".amountReactions").addEventListener("click", function () {
+                    if (selectedUserData.id == ingelogdUserId) {
                         FYSCloud.URL.redirect("profile.html",
-                           {
-                               id:selectedUserData.id
-                           })
-                   }else {
-                       FYSCloud.URL.redirect("profiel_match.html",
-                           {
-                               id: selectedUserData.id
-                           })
-                   }
+                            {
+                                id: selectedUserData.id
+                            })
+                    } else {
+                        FYSCloud.URL.redirect("profiel_match.html",
+                            {
+                                id: selectedUserData.id
+                            })
+                    }
                 })
 
 
@@ -170,19 +174,19 @@ function clickAndSearchQuestion() {
     search.addEventListener("click", function () {
         let searchValue = document.querySelector(".searchBarForum").value;
         console.log("Test")
-    FYSCloud.API.queryDatabase(
-        "SELECT question, subject FROM forum WHERE question like ? OR subject like ?", [`${searchValue}%`, [`${searchValue}%`]]
-    ).then(function (qAndS) {
-        console.log(qAndS)
-        for (let i = 0; i < qAndS.length; i++) {
-            searchQuestion();
-        }
-        // qAndS.forEach(element => {
-        //     qAndS(element);
-        // });
-    }).catch(function (err) {
-        console.log(err);
-    })
+        FYSCloud.API.queryDatabase(
+            "SELECT question, subject FROM forum WHERE question like ? OR subject like ?", [`${searchValue}%`, [`${searchValue}%`]]
+        ).then(function (qAndS) {
+            console.log(qAndS)
+            for (let i = 0; i < qAndS.length; i++) {
+                searchQuestion();
+            }
+            // qAndS.forEach(element => {
+            //     qAndS(element);
+            // });
+        }).catch(function (err) {
+            console.log(err);
+        })
     })
 }
 
