@@ -179,11 +179,7 @@
 
 }
 
-/**
-profiel inzien button
- */
-.amountReactions {
-}
+
 
 /**
 profiel inzien button
@@ -193,4 +189,5 @@ profiel inzien button
     text-align: center;
     padding: 13px;
     margin-left: 50%;
+    cursor: pointer;
 }

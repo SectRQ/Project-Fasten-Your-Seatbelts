@@ -149,7 +149,10 @@ function showQuestion(allForums) {
                             {
                                 id: selectedUserData.id
                             })
-                    } else {
+                    } else if (!ingelogdUserId){
+                        return alert("U moet inloggen om profielen in te zien.")
+                    }
+                    else {
                         FYSCloud.URL.redirect("profiel_match.html",
                             {
                                 id: selectedUserData.id
