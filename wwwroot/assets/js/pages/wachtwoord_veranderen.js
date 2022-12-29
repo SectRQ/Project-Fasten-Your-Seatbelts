@@ -52,7 +52,7 @@ function changePasswoord() {
                 return;
             }
             if (data.length === 0) {
-                alert("Voer uw mail in van uw account!")
+                alert("Voer uw mail in van uw account of vul de juiste speciale code in!")
                 return;
             }
             console.log(data);
@@ -67,6 +67,7 @@ function changePasswoord() {
                 .catch(function (reason) {
                     console.log(reason);
                 });
+            FYSCloud.URL.redirect("login.html");
         }).catch(function (reason) {
             console.log(reason);
         });

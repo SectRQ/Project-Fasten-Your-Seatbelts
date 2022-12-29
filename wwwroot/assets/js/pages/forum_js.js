@@ -93,7 +93,7 @@ function insertQuestion() {
 
 function getAllForums() {
     FYSCloud.API.queryDatabase( // WHERE f.email = ? //d
-        "SELECT f.subject, f.full_name, f.question, f.created_at, u.name,u.last_name, u.profile_picture,u.id FROM forum f INNER JOIN user u ON f.email = u.email ORDER BY created_at DESC LIMIT 4", //d
+        "SELECT f.subject, f.full_name, f.question, f.created_at, u.name,u.last_name, u.profile_picture,u.id FROM forum f INNER JOIN user u ON f.email = u.email ORDER BY created_at DESC LIMIT 5", //d
         // [inputMail] //d
     ).then(function (userData) {
         console.table(userData);
@@ -159,7 +159,6 @@ function showQuestion(allForums) {
                             })
                     }
                 })
-
 
                 document.querySelector(".subforum-row").appendChild(forum);
 
