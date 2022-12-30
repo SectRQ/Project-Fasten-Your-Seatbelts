@@ -22,6 +22,9 @@ section {
     display: flex;
     flex-direction: column;
 }
+.hr-visible{
+    margin-top: -50px;
+}
 .drie-interests{
     display: flex;
     flex-direction: row;
@@ -30,14 +33,15 @@ section {
 
 /* stukje info onder profiel foto */
 .info {
-    position: relative; left: 365px; bottom: 115px;
+    position: relative; left: 42.5%; bottom: 14%;
     font-size: 15px;
     text-align: left;
 }
 .info-match {
-    position: relative; left: 305px; bottom: 20px;
+    position: relative; left: 65%; bottom: 1%;
     font-size: 15px;
     text-align: left;
+    margin-top: 10px;
 }
 .one{
     display: flex;
@@ -63,22 +67,12 @@ h4{
 /*    height: 400px;*/
 /*    padding: 15px;*/
 /*}*/
-.bio-text {
-    text-align: center;
-    margin-top: 30px;
-    color: white;
-    background-color: #5FA8D3;
-    height: 150px;
-    font-size: 1.3em;
-    font-family: 'Open Sans', sans-serif;
-    resize: none;
-}
 
 .art-input {                        /* css voor de buitenkant van inputs */
     box-shadow: 0 0 5px;
     border-radius: 5px;
     padding: 15px;
-    margin-top: 30px;
+    margin-top: -11px;
     margin-left: -180px;
     background-color: #5FA8D3;
     width: 300px;
@@ -177,9 +171,18 @@ input {                         /* css voor binnenkant van inputs */
     opacity: .8;
     cursor: pointer;
 }
-
+.bio-text {
+    text-align: center;
+    margin-top: 30px;
+    color: white;
+    background-color: #5FA8D3;
+    height: 150px;
+    font-size: 1.3em;
+    font-family: 'Open Sans', sans-serif;
+    resize: none;
+}
 .bio {                            /* de biografie */
-    position: relative; right: 10px; bottom: 190px;
+    position: relative; right: 10px; bottom: 30%;
     background-color: #5FA8D3;
     z-index: 1;
     box-shadow: 0 0 5px;
@@ -199,7 +202,7 @@ input {                         /* css voor binnenkant van inputs */
     background-color: #5FA8D3;
     border-radius: 5px;
     box-shadow: 0 0 5px;
-    margin-top: 148px;
+    margin-top: 145px;
     padding: 5px;
     width: 400px;
     height: 210px;
@@ -230,11 +233,14 @@ select {
     font-size: larger;
 }
 .lijst {
-    margin: 15px;
+    margin-left: 20px;
+    margin-top: 15px;
     text-align: center;
     padding: 5px;
     box-shadow: 0 0 6px;
     background-color: white;
+    height: 40%;
+    width: 90%;
 }
 hr {
     margin-bottom: 60px;
@@ -261,7 +267,7 @@ hr {
     position: relative;
     left: 85%;
     background-color: #5FA8D3;
-    width: 240px;
+    width: 160px;
     padding: 10px;
     font-size: 17px;
     font-weight: bold;
@@ -276,9 +282,6 @@ hr {
     margin-top: 15px;
 
 }
-.fa-user-group{
-    font-size: 40px;
-}
 .edit-icon-3{
     position: relative; right: 157px; bottom: 338px;
     height: 20px;
@@ -289,7 +292,7 @@ hr {
     cursor: pointer;
 }
 .bio-icon {
-    position: relative; left: -10px; bottom: 175px;
+    position: relative; left: -10px; bottom: 28%;
     z-index: 2;
     width: 60px;
     height: 66px;
@@ -299,7 +302,6 @@ hr {
 
 }
 .button {                        /* bevestig knopje voor inputs */
-    margin-top: 15px;
     width: 120px;
     height: 30px;
     cursor: pointer;
@@ -312,7 +314,7 @@ hr {
     color: #000000;
     height: 40px;
     width: 120px;
-    margin-top: 35px;
+    margin-top: 50px;
     margin-left: 150px;
     border-radius: 10px;
     font-size: 17px;
@@ -339,7 +341,7 @@ hr {
     opacity: .7;
 }
 .profile-image{
-    position: relative; right: 55px; bottom: 240px;
+    position: relative; right: 6%; bottom: 100%;
     border: 2px solid black;
     object-fit: cover;
     width: 330px;
@@ -349,7 +351,7 @@ hr {
     z-index: 0;
 }
 .output {
-    position: relative; right: 200px; bottom: 340px;
+    position: relative; right: 25%; bottom: 44%;
     color: transparent;
     transition: all 0.3s ease;
     display: flex;
@@ -361,7 +363,7 @@ hr {
     display: none;
 }
 .output img {
-    position: relative; right: 120px;
+    position: relative; right: 110px;
     border: 2px solid black;
     object-fit: cover;
     width: 330px;
@@ -372,7 +374,7 @@ hr {
 }
 .output .-label {
     cursor: pointer;
-    position: relative; left: 210px;
+    position: relative; left: 220px;
     height: 228px;
     width: 330px;
 }
@@ -402,7 +404,12 @@ hr {
 .fa-square-check:hover{
     opacity: .7;
 }
+.fa-circle-check{
+    font-size: 25px;
+    color: black;
+    background: radial-gradient(white 50%, transparent 50%);
 
+}
 .modal {
     display: none; /* Hidden by default */
     position: fixed; /* Stay in place */
@@ -463,7 +470,13 @@ hr {
     text-decoration: none;
     cursor: pointer;
 }
+.verified{
+    position: absolute; bottom: 53.5%; left: 43.2%;
 
+}
+.verified-match{
+    position: absolute; bottom: 53.5%; left: 43.2%;
+}
 
 @media (max-width: 360px){
     main {

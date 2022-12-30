@@ -6,6 +6,7 @@
     <title>Profiel matcher</title>
     <link rel="stylesheet" href="assets/css/default.css">
     <link rel="stylesheet" href="assets/css/profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
     <script src="https://cdn.fys.cloud/fyscloud/0.0.4/fyscloud.min.js"></script>
     <script src="assets/js/config.live.js"></script>
     <script src="assets/js/app.js"></script>
@@ -19,8 +20,9 @@
 <main class="m-container profile">
     <!-- linker section -->
     <section>
+        <span class="verified-match"></span>
         <div class="info-match">
-            <h4 id="name-1">Niko Amstel, 58</h4>    <!-- naam/age gebruiker -->
+            <h4 id="name-1">Niko Amstel, 58</h4>   <!-- naam/age gebruiker -->
             <div class="one"><img src="assets/img/locatie-icon.png" alt="locatie icoon" class="small-icon"><p id="staat">Noord-holland</p></div>
             <div id="blurredMail" class="two two-blur"><img src="assets/img/e-mail_icon.png" alt="e-mail icoon" class="small-icon"><p id="profiel-mail">Baskooistra1@gmail.com</p></div>
         </div>
@@ -40,10 +42,10 @@
 
     <!-- RECHTER SECTION -->
     <section>
-        <button id="addVriendBtn" class="btn btn-friend">Voeg toe</button>
+        <button id="addVriendBtn" class="btn btn-friend"><span class="verzoekStatus"></span></button>
         <!-- interesses informatie -->
         <div class="tweede-interest">
-            <h5 class="Interesses Interesses2">Interesses</h5>
+            <h5 class="Interesses Interesses2" data-translate="match.interesses">Interesses</h5>
             <ul>
                 <li class="lijst it1"></li>
                 <li class="lijst it2"></li>

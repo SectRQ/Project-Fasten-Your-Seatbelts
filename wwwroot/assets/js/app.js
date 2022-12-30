@@ -325,6 +325,51 @@ document.addEventListener("DOMContentLoaded", async function () {
             }, new_account: {
                 nl: "Nieuw account maken", en: "Create new account"
             }
+        }, profile: {
+            voornaam: {
+                nl: "Voornaam", en: "First name"
+            },
+            achternaam: {
+                nl: "Achternaam", en: "Last name"
+            },
+            geboortedatum: {
+                nl: "Geboortedatum", en: "Birth"
+            },
+            bevestig: {
+                nl: "Bevestig", en: "Confirm"
+            },
+            biografie:{
+                nl: "Vul hier u biografie in. Klaar? klik dan op de check knop.",
+                en: "Enter your biography here. Finished? then click on the check button."
+            },
+            interest1: {
+                nl: "eerste interesse", en: "first interest"
+            },
+            interest2: {
+                nl: "tweede interesse", en: "second interest"
+            },
+            interest3: {
+                nl: "derde interesse", en: "third interest"
+            },
+            vrienden: {
+                nl: "Vrienden", en: "Friends"
+            },
+            vriendenlijst: {
+                nl: "Vrienden lijst", en: "Friend list"
+            },
+            verzoeken: {
+                nl: "Vriendschap verzoeken", en: "Friend requests"
+            },
+            vriendschapsverzoeken: {
+                nl: "Vriendschap verzoeken", en: "Friend requests"
+            },
+            opslaan: {
+                nl: "opslaan", en: "save"
+            }
+        }, match:{
+            interesses: {
+                nl: "Interesses", en: "Interests"
+            }
         }
     };
 
