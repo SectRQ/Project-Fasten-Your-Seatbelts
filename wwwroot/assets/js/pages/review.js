@@ -9,19 +9,18 @@ document.addEventListener("DOMContentLoaded", function () {
         let user = FYSCloud.Session.get("userName");
         let outputStars = document.querySelector('.starOutput').value;
 
-        if(!(reviewtext&&email&&user&&outputStars)){
+     /*   if(!(reviewtext&&email&&user&&outputStars)){
             alert("U heeft niet alle velden ingevuld")
         }
 
         else {
-           /* btnSubmit.addEventListener("click",location.reload(){
-??
-            })*/
-            alert("Uw review is succesvol geplaatst")
-        }
+           /!* btnSubmit.addEventListener("click",location.reload(){
 
+            })*!/
+            alert("Uw review is succesvol geplaatst")
+        }*/
         FYSCloud.API.queryDatabase(
-            "INSERT INTO revieww (email, reviewtext, nameOfUser,stars,null_of_een) VALUES (?,?,?,?,?)", [email, reviewtext, user, outputStars,1]
+            "INSERT INTO revieww (email, reviewtext, nameOfUser,stars) VALUES (?,?,?,?)", [email, reviewtext, user, outputStars]
         ).then(function (data) {
             data.forEach(element => {
                 createcards(element);
@@ -32,7 +31,7 @@ document.addEventListener("DOMContentLoaded", function () {
     })
 
     FYSCloud.API.queryDatabase(
-        "SELECT a.email,a.reviewtext,a.nameOfUser,a.created,a.stars,s.name,s.profile_picture FROM revieww a INNER JOIN user s ON a.email=s.email ",
+        "SELECT a.email,a.reviewtext,a.nameOfUser,a.created,a.stars,s.name,s.profile_picture FROM revieww a INNER JOIN user s ON a.email=s.email",
     ).then(function (data) {
         data.forEach(element => {
             createcards(element);
@@ -40,7 +39,15 @@ document.addEventListener("DOMContentLoaded", function () {
     }).catch(function (reason) {
         console.log(reason);
     });
-
+   /* FYSCloud.API.queryDatabase(
+        "SELECT a.email,a.reviewtext,a.nameOfUser,a.created,a.stars,s.name,s.profile_picture FROM revieww a INNER JOIN user s ON id = id ")
+        .then(function (data) {
+        data.forEach(element => {
+            createcards(element);
+        });
+    }).catch(function (reason) {
+        console.log(reason);
+    });*/
 
     (function () {
         let sr = document.querySelectorAll('.my-star');
