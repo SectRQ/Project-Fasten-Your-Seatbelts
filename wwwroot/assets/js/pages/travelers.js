@@ -78,7 +78,7 @@ document.addEventListener("DOMContentLoaded", function () {
         console.log(reason);
     });
 
-    /**count*/
+   /* /!**count*!/
     FYSCloud.API.queryDatabase(
         "SELECT COUNT(id) FROM user"
     ).then(function (data) {
@@ -87,19 +87,19 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }).catch(function (reason) {
         console.log(reason);
-    });
+    });*/
 
 
-    function handleCount(data) {
+    /*function handleCount(data) {
         FYSCloud.Utils.fetchAndParseHtml("assets/templates/countTemplate.html")
             .then(function (xhtml) {
 
 
                 const template = xhtml[0];
 
-                /**
+                /!**
                  *  template informatie gecreerd
-                 */
+                 *!/
 
                 template.querySelector(".countNummers").innerHTML = "Totaal aantal Corwithme gebruikers: " + data["COUNT(id)"];
 
@@ -107,7 +107,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
             })
-    }
+    }*/
 
     let userId = FYSCloud.Session.get("userId");
 
@@ -153,7 +153,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 const btnFriend = template.querySelector("#btn-profile-vriend")
                 btnFriend.addEventListener("click", function () {
-                    FYSCloud.API.queryDatabase("INSERT INTO friend_request (from_request_id, to_request_id, accepted) VALUES (?,?,?)", [userId, data.id, 0])
+                    FYSCloud.API.queryDatabase("INSERT INTO friend_request (from_request_id, to_request_id, accepted) VALUES (?,?,?)", [userId, data.id, afwachten])
                         .then(function (data1) {
                         }).catch(function (reason1) {
                     })
