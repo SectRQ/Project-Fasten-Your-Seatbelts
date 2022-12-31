@@ -34,10 +34,15 @@ function loginProcedure() {
 
             const wachtwoord = document.querySelector('#placeHolerPassword').value
 
-            if (!mail || !wachtwoord) {
-                alert("Niet alle gegevens zijn ingevuld")
+            if (!mail) {
+                alert("Vul uw email in!")
                 return
             }
+
+            if (!wachtwoord) {
+                return alert("Vul uw wachtwoord in")
+            }
+
 
             FYSCloud.API.queryDatabase(
                 "SELECT * FROM user WHERE email = ? and password = MD5(?)",
@@ -89,7 +94,7 @@ function loginProcedure() {
  uw account via deze link <a href="https://is106-4.fys.cloud/login.html">
 LINK</a> en dan 'Wachtwoord vergeten.'<br>Namens, CorWithMe</h3>`,
                 }).then(function (data) {
-                    console.log('data');
+                    console.log(data);
                 }).catch(function (err) {
                     console.log(err);
                 });
