@@ -92,10 +92,22 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     let deleteButoon = document.querySelector(".deleteAccount");
     if (deleteButoon) {
-        deleteButoon.addEventListener("click",deleteFriends);
-        deleteButoon.addEventListener("click",deleteFriendSends)
-        deleteButoon.addEventListener("click",deleteAccount);
+        deleteButoon.addEventListener("click", function () {
+            if (confirm("Weet u zeker dat u u je account wilt verwijderen?")) {
+                deleteFriends();
+                deleteFriendSends();
+                deleteAccount();
+                alert("Uw account is verwijderd. U kunt altijd terugkomen.")
+            } else {
+
+            }
+        })
     }
+    // if (deleteButoon) {
+    //     deleteButoon.addEventListener("click",deleteFriends);
+    //     deleteButoon.addEventListener("click",deleteFriendSends)
+    //     deleteButoon.addEventListener("click",deleteAccount);
+    // }
 
     let logoutBtn = document.querySelector(".logout-btn");
 

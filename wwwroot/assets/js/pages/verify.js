@@ -35,7 +35,7 @@ function selectData() {
         let mailVerify = document.querySelector("#mailVerify").value;
 
         FYSCloud.API.queryDatabase(
-            " UPDATE user SET verified = 2 WHERE email = ?",
+            " UPDATE user SET verified = 1 WHERE email = ?",
             [mailVerify]
         ).then(function (dataInner) {
 
@@ -43,7 +43,7 @@ function selectData() {
                 return alert("U bent al geverifieerd.")
             }
             alert("U bent officieel geverifieerd.")
-            FYSCloud.URL.redirect("login.html");
+            FYSCloud.URL.redirect("index.html");
 
             // const verified = verification["verified"]
             // if (verified == 1) {
