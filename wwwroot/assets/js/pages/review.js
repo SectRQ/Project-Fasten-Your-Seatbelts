@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         else {
            /* btnSubmit.addEventListener("click",location.reload(){
-
+??
             })*/
             alert("Uw review is succesvol geplaatst")
         }
