@@ -83,7 +83,25 @@ create the star
 .my-star {
     font-style: unset !important;
 }
+.star-1{
+    color: orange;;
+}
 
+.star-2{
+    color: orange;;
+}
+
+.star-3{
+    color: orange;;
+}
+
+.star-4{
+    color: orange;;
+}
+
+.star-5{
+    color: orange;;
+}
 /*
 /set active star color/
 */

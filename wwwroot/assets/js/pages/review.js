@@ -3,22 +3,20 @@ document.addEventListener("DOMContentLoaded", function () {
     const btnSubmit = document.querySelector('.btnSubmit');
 
     btnSubmit.addEventListener('click', function () {
-
         let reviewtext = document.querySelector('.textreview').value;
         let email = document.querySelector('.emailReview').value;
         let user = FYSCloud.Session.get("userName");
         let outputStars = document.querySelector('.starOutput').value;
 
-     /*   if(!(reviewtext&&email&&user&&outputStars)){
+        if(!(reviewtext&&email&&outputStars)){
             alert("U heeft niet alle velden ingevuld")
         }
-
         else {
-           /!* btnSubmit.addEventListener("click",location.reload(){
+           /* btnSubmit.addEventListener("click",location.reload(){
 
-            })*!/
+            })*/
             alert("Uw review is succesvol geplaatst")
-        }*/
+        }
         FYSCloud.API.queryDatabase(
             "INSERT INTO revieww (email, reviewtext, nameOfUser,stars) VALUES (?,?,?,?)", [email, reviewtext, user, outputStars]
         ).then(function (data) {
@@ -28,10 +26,11 @@ document.addEventListener("DOMContentLoaded", function () {
         }).catch(function (reason) {
             console.log(reason);
         });
+
     })
 
     FYSCloud.API.queryDatabase(
-        "SELECT a.email,a.reviewtext,a.nameOfUser,a.created,a.stars,s.name,s.profile_picture FROM revieww a INNER JOIN user s ON a.email=s.email",
+        "SELECT a.email,a.reviewtext,a.nameOfUser,a.created,a.stars,s   .name,s.profile_picture FROM revieww a INNER JOIN user s ON a.email=s.email",
     ).then(function (data) {
         data.forEach(element => {
             createcards(element);

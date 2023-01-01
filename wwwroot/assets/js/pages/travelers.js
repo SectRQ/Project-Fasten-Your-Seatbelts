@@ -29,8 +29,6 @@ function notifySuccess() {
  * Dom aangemaakt
  * */
 document.addEventListener("DOMContentLoaded", function () {
-
-
     /**
      * Zorgen dat je op namen kan zoeken
      * */
@@ -38,7 +36,9 @@ document.addEventListener("DOMContentLoaded", function () {
         //reset kaarten
         document.querySelector('#btn-search').addEventListener('click', initializeSearchbar)
 
-
+        /*
+                        "SELECT * FROM user WHERE name like ? || last_name like ?", [`${name}%`, [`${name}%`]]
+        */
         function initializeSearchbar(e) {
             e.preventDefault()
             let name = document.getElementById('search-item').value
@@ -78,16 +78,16 @@ document.addEventListener("DOMContentLoaded", function () {
         console.log(reason);
     });
 
-   /* /!**count*!/
-    FYSCloud.API.queryDatabase(
-        "SELECT COUNT(id) FROM user"
-    ).then(function (data) {
-        data.forEach(element => {
-            handleCount(element);
-        });
-    }).catch(function (reason) {
-        console.log(reason);
-    });*/
+    /* /!**count*!/
+     FYSCloud.API.queryDatabase(
+         "SELECT COUNT(id) FROM user"
+     ).then(function (data) {
+         data.forEach(element => {
+             handleCount(element);
+         });
+     }).catch(function (reason) {
+         console.log(reason);
+     });*/
 
 
     /*function handleCount(data) {
@@ -151,9 +151,12 @@ document.addEventListener("DOMContentLoaded", function () {
                  * Zorgen dat vriendschapsinformatie in database komt
                  * */
 
+
+
                 const btnFriend = template.querySelector("#btn-profile-vriend")
                 btnFriend.addEventListener("click", function () {
-                    FYSCloud.API.queryDatabase("INSERT INTO friend_request (from_request_id, to_request_id, accepted) VALUES (?,?,?)", [userId, data.id, afwachten])
+                    notifySuccess();
+                    FYSCloud.API.queryDatabase("INSERT INTO friend_request (from_request_id, to_request_id, accepted) VALUES (?,?,?)", [userId, data.id, 0])
                         .then(function (data1) {
                         }).catch(function (reason1) {
                     })
