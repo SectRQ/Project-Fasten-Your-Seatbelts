@@ -85,12 +85,12 @@ function loginProcedure() {
                     },
                     to: [
                         {
-                            name: mail,
+                            name: name,
                             address: mail,
                         }
                     ],
                     subject: "RE: Nieuwe login!",
-                    html: `<h3>Beste gebruiker,<br>Er is een nieuw login op uw account!, was u dit niet? Verander meteen
+                    html: `<h3>Beste `+ data.name + `,<br>Er is een nieuw login op uw account!, was u dit niet? Verander meteen
  uw account via deze link <a href="https://is106-4.fys.cloud/login.html">
 LINK</a> en dan 'Wachtwoord vergeten.'<br>Namens, CorWithMe</h3>`,
                 }).then(function (data) {
