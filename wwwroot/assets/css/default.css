@@ -359,3 +359,15 @@ sub, sup {
 .dropdown-v2:hover .dropdown-content-v2 {
     display: block;
 }
+
+.manual-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+    text-decoration: underline;
+}
+
+.manual-icon {
+    margin-right: 5px;
+}
