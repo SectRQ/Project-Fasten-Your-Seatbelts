@@ -360,6 +360,26 @@ sub, sup {
     display: block;
 }
 
+.deleteAccount:hover {
+    background-color: white;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    cursor: pointer;
+    background-color: white;
+}
+
+.corendonLink:hover {
+    cursor: pointer;
+    background-color: white;
+}
+
+.profileSee:hover {
+    cursor: pointer;
+    background-color: white;
+}
+
 .manual-container {
     display: flex;
     justify-content: center;

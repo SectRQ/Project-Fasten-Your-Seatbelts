@@ -1,5 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
     chekIngelogd();
+    verified();
     const name = document.querySelector("#name-1");
     const provincie = document.querySelector("#staat")
     const email = document.querySelector("#profiel-mail");
@@ -30,7 +31,7 @@ document.addEventListener("DOMContentLoaded", function () {
             console.log(reason)
         })
     })
-    // gegevens vantevoren in input van user
+    // gegevens van te voren in input van user
     FYSCloud.API.queryDatabase("SELECT name, last_name, birth, email, state FROM user WHERE id=?", [userId])
         .then(function (data) {
             console.log(data);
@@ -323,9 +324,22 @@ document.addEventListener("DOMContentLoaded", function () {
             email.innerHTML = user["email"]
             biografie.innerHTML = user["bio"]
             uploadedImage.src = user["profile_picture"]
-            selectOne.options[selectOne.selectedIndex].text = user["interest_one"]
-            selectTwo.options[selectTwo.selectedIndex].text = user["interest_two"]
-            selectThree.options[selectThree.selectedIndex].text = user["interest_three"]
+            for (let i = 0; i < selectOne.options.length; i++) {
+                if (user["interest_one"] === selectOne.options[i].text) {
+                    selectOne.options[i].setAttribute("selected", true);
+                    selectOne.options[0].removeAttribute("selected")
+                }
+            }
+            for (let i = 0; i < selectTwo.options.length; i++) {
+                if (user["interest_two"] === selectTwo.options[i].text) {
+                    selectTwo.options[i].setAttribute("selected", true);
+                }
+            }
+            for (let i = 0; i < selectThree.options.length; i++) {
+                if (user["interest_three"] === selectThree.options[i].text) {
+                    selectThree.options[i].setAttribute("selected", true);
+                }
+            }
             console.log(data);
         }).catch(function (reason) {
         console.log(reason);
@@ -345,7 +359,10 @@ document.addEventListener("DOMContentLoaded", function () {
             event.target.parentElement.parentElement.remove();
         }
     }
+    // <i class="fa-solid fa-circle-check"></i>
 
+
+    // <i className="fa-solid fa-circle-check"></i>
 
 // When the user clicks anywhere outside of the modal, close it
 //     window.onclick = function(event) {
@@ -496,6 +513,20 @@ function chekIngelogd() {
     } else {
         location.href = "404.html";
     }
+}
+function verified(){
+    const verifyIcon = document.createElement("i");
+    verifyIcon.setAttribute("class", " fa-solid fa-circle-check");
+    const verifySpan = document.querySelector(".verified");
+    FYSCloud.API.queryDatabase("SELECT verified FROM user WHERE id = ?", [FYSCloud.Session.get("userId")])
+        .then(function (data){
+            const verify = data[0]
+            if (verify["verified"] === 1){
+                return verifySpan.appendChild(verifyIcon)
+            }
+        }).catch(function (reason){
+        console.log(reason)
+    })
 }
 
 

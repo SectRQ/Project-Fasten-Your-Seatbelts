@@ -34,10 +34,15 @@ function loginProcedure() {
 
             const wachtwoord = document.querySelector('#placeHolerPassword').value
 
-            if (!mail || !wachtwoord) {
-                alert("Niet alle gegevens zijn ingevuld")
+            if (!mail) {
+                alert("Vul uw email in!")
                 return
             }
+
+            if (!wachtwoord) {
+                return alert("Vul uw wachtwoord in")
+            }
+
 
             FYSCloud.API.queryDatabase(
                 "SELECT * FROM user WHERE email = ? and password = MD5(?)",
@@ -80,16 +85,16 @@ function loginProcedure() {
                     },
                     to: [
                         {
-                            name: mail,
+                            name: name,
                             address: mail,
                         }
                     ],
                     subject: "RE: Nieuwe login!",
-                    html: `<h3>Beste gebruiker,<br>Er is een nieuw login op uw account!, was u dit niet? Verander meteen
+                    html: `<h3>Beste `+ data.name + `,<br>Er is een nieuw login op uw account!, was u dit niet? Verander meteen
  uw account via deze link <a href="https://is106-4.fys.cloud/login.html">
 LINK</a> en dan 'Wachtwoord vergeten.'<br>Namens, CorWithMe</h3>`,
                 }).then(function (data) {
-                    console.log('data');
+                    console.log(data);
                 }).catch(function (err) {
                     console.log(err);
                 });
@@ -215,8 +220,5 @@ function ingelogdWeg() {
     // Wanneer je ingelogd ben kan je niet naar de inlog pagina
     if (FYSCloud.Session.get("userId")) {
         location.href = "404.html";
-    }
-    else {
-
     }
 }

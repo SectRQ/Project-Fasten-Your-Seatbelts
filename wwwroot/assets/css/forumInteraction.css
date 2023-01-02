@@ -1,0 +1,182 @@
+.headerText {
+    background-color: dimgrey;
+    color: #000;
+    text-align: center;
+    margin: 40px 20% 1px 20%;
+}
+
+/*.alles {*/
+/*    color: black;*/
+/*    grid-template-columns: 12% 55% 13% 20%;*/
+/*    display: grid;*/
+/*    margin-top: 30px;*/
+/*}*/
+
+.container{
+    margin: 20px;
+    padding: 20px;
+}
+
+.subforum-title{
+    background-color:lightblue;
+    padding: 5px;
+    border-radius: 5px;
+    margin:4px;
+}
+
+/*.subforum-row{*/
+/*    display: grid;*/
+/*    grid-template-columns: 12% 55% 13% 20%;*/
+/*    color: black;*/
+/*    margin-top: 30px;*/
+
+/*}*/
+
+.subforum-column{
+    padding: 5px;
+    margin:4px;
+    border-radius: 5px;
+    background-color:#5FA8D3;
+    line-break: normal;
+}
+
+.center{
+    display: flex;
+    align-items: center;
+}
+
+.subforum-icon i{
+    font-size: 45px;
+}
+.subforum-description {
+    line-break: normal;
+}
+
+.searchBarForum {
+    line-height: normal;
+    border: 3px solid black;
+    text-align: center;
+    width: 500px;
+    height: 44px;
+    margin: auto;
+}
+
+.aboveForum {
+    background-color: #f2f2f2;
+    height: 10%;
+    padding: 5px 10px 10px 10px;
+    display: flex;
+    justify-content: center;
+}
+
+.search {
+    margin-left: 25px;
+    height: 45px;
+    width: 90px;
+    background-color: #5FA8D3;
+    cursor: pointer;
+}
+
+#voegVraag {
+    margin-left: 15px;
+    margin-top: 4px;
+    cursor: pointer;
+}
+
+.voegVraagText{
+    font-size: 23px;
+}
+
+.voegVraagEnText {
+    justify-content: right;
+    display: flex;
+    background-color: whitesmoke;
+}
+
+#overlayForum {
+    height: 100%;
+    width: 100%;
+    display: none;
+    position: fixed;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.5); /* Black background with opacity */
+}
+
+.contentForum{
+    text-align: center;
+    margin-top: 30px;
+    color:black;
+    background-color: #f2f2f2;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    font-size: 50px;
+    transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+
+    padding: 0 50px 0 22px;
+}
+
+#leaveOverlay {
+    color: red;
+    font-size: 70%;
+    cursor: pointer;
+    text-indent: 100%;
+}
+
+.topSide {
+    justify-content: space-between;
+    display: flex;
+}
+
+#mailForum {
+    border: 3px solid black;
+    height: 34px;
+}
+
+.mailForum {
+    line-height: 20px;
+    text-align: left;
+    margin-top: 20px;
+}
+
+#onderwerpForum {
+    border: 3px solid black;
+    height: 34px;
+}
+
+.onderwerpForum {
+    line-height: 20px;
+    text-align: left;
+    margin-top: 20px;
+}
+
+.vraagForum {
+    line-height: 20px;
+    text-align: left;
+    margin-top: 20px;
+}
+
+#vraagForum {
+    border: 3px solid black;
+    height: 34px;
+}
+
+.voegAanForum {
+    background-color: aquamarine;
+    width: 400px;
+    height: 50px;
+    margin-bottom: 5px;
+    font-size: large;
+    cursor: pointer;
+}
+
+.subforum-row {
+    margin-bottom: 30px;
+    color: black;
+    grid-template-columns: 12% 55% 13% 20%;
+    display: grid;
+    margin-top: 30px;
+}

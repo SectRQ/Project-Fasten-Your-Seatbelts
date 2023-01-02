@@ -1,39 +1,63 @@
 document.addEventListener("DOMContentLoaded", function () {
-    document.querySelector("#verify").addEventListener("click", evt => chekGeboortedatum(evt))
+    // document.querySelector("#verify").addEventListener("click", evt => chekGeboortedatum(evt))
+    selectData();
 });
 
-function chekGeboortedatum(evt) {
+//
+// function insertData() {
+//     let verifyButton = document.querySelector("#verify");
+//     verifyButton.addEventListener("click", function (){
+// alert("test")
+//
+//     let mailVerify = document.querySelector("#mailVerify").value;
+//     FYSCloud.API.queryDatabase(
+//         "INSERT INTO verify_correct (email) VALUES (?)",
+//         [mailVerify]
+//     ).then(function (data) {
+//         console.log(data)
+//         selectData()
+// }).catch(function (err){
+//     console.log(err);
+//     })
+//     })
+// }
 
-    evt.preventDefault();
+// " SELECT u.id , u.email, u.birth, v.verified, v.email FROM verify_correct v INNER JOIN user u ON v.email = u.email ",
 
-    let mailVerify = document.querySelector("#mailVerify").value;
-    let geboorteDatumVerify = document.querySelector(".geboorteDatum").value;
-    console.log(geboorteDatumVerify);
-    FYSCloud.API.queryDatabase(
-        " SELECT u.id , u.email, u.birth, v.verified FROM verification v INNER JOIN user u ON v.user_id = u.id where u.birth = ? AND u.email = ? AND v.verified = ?",
-        [geboorteDatumVerify, mailVerify, 0]
-    ).then(function (data) {
-        console.log(data);
-        const database = data[0]
-        console.log(database)
-        // const verified = verification["verified"]
-        // if (verified == 1) {
-        //     return alert("U bent al geverifieerd.")
-        // } else if (data == 0) {
-        //     return alert("De gegevens zijn niet bekend bij ons!");
-        // } else {
-        //     return alert("Het is gelukt! U bent geverifieerd")
-        // }
-        if (database == undefined) {
-            return alert("De gegevens zijn niet bekend bij ons!")
-        } else {
-            alert("U bent officieel geverifieerd!");
-        }
-    }).catch(function (err)  {
+
+
+
+function selectData() {
+
+        let verifyButton = document.querySelector("#verify");
+    verifyButton.addEventListener("click", function () {
+
+        let mailVerify = document.querySelector("#mailVerify").value;
+
+        FYSCloud.API.queryDatabase(
+            " UPDATE user SET verified = 1 WHERE email = ?",
+            [mailVerify]
+        ).then(function (dataInner) {
+
+            if (dataInner == true) {
+                return alert("U bent al geverifieerd.")
+            }
+            alert("U bent officieel geverifieerd.")
+            FYSCloud.URL.redirect("index.html");
+
+            // const verified = verification["verified"]
+            // if (verified == 1) {
+            //     return alert("U bent al geverifieerd.")
+            // } else if (data == 0) {
+            //     return alert("De gegevens zijn niet bekend bij ons!");
+            // } else {
+            //     return alert("Het is gelukt! U bent geverifieerd")
+            // }
+        }).catch(function (err) {
             console.log(err);
             // })
         });
-
+    })
 }
 
 

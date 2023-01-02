@@ -4,6 +4,11 @@
  */
 
 let allQuestions = [];
+const ingelogdUserId = FYSCloud.Session.get("userId");
+
+// FYSCloud.API.queryDatabase(
+//     "SELECT FROM forum name WHERE id ",
+//     [inputMail, ingelogdUserName, subject, question])
 
 document.addEventListener("DOMContentLoaded", function () {
     insertQuestion();
@@ -11,8 +16,8 @@ document.addEventListener("DOMContentLoaded", function () {
     close();
     displayEmailLoggedinUser();
 
-    showQuestion();
-
+    getAllForums();
+    clickAndSearchQuestion();
     // document.querySelector(".voegAanForum").addEventListener('click', insertQuestion);
 
     let ingelogdUserName = FYSCloud.Session.get("userName");
@@ -26,6 +31,10 @@ document.addEventListener("DOMContentLoaded", function () {
 function open() {
     let openOverlayButton = document.getElementById("voegVraag");
     openOverlayButton.addEventListener("click", function () {
+        if (!FYSCloud.Session.get("userMail")) {
+            alert("U moet inloggen om een vraag te kunnen stellen");
+            return;
+        }
         document.getElementById("overlayForum").style.display = "block";
     })
 }
@@ -54,11 +63,13 @@ function insertQuestion() {
             return alert("Vul alle velden in!");
         }
 
+        // Cheken of de vraag voorkomt in de database
         const questionFound = allQuestions.find(obj => obj.question === question);
         console.log(questionFound)
 
+        // als de vraag bestaat in database krijg je alert.
         if (questionFound) {
-            return alert("Yo die vraag bestaat al!");
+            return alert("Deze vraag bestaat al! Zoek hem op!");
         }
 
         // alert als alles gelukt is
@@ -73,16 +84,28 @@ function insertQuestion() {
             [inputMail, ingelogdUserName, subject, question]
         ).then(function (data) {
             console.log(data);
-            showQuestion();
         })
-        .catch(function (reason) {
-            console.log(reason)
-        })
+            .catch(function (reason) {
+                console.log(reason)
+            })
     })
 }
 
+function getAllForums() {
+    FYSCloud.API.queryDatabase( // WHERE f.email = ? //d
+        "SELECT f.subject, f.full_name, f.question, f.created_at, u.name,u.last_name, u.profile_picture,u.id FROM forum f INNER JOIN user u ON f.email = u.email ORDER BY created_at DESC LIMIT 4", //d
+        // [inputMail] //d
+    ).then(function (userData) {
+        console.table(userData);
+        allQuestions = userData;
+        showQuestion(userData);
 
-function showQuestion() {
+    }).catch(function (reason) {
+        console.log(reason);
+    })
+}
+
+function showQuestion(allForums) {
     // let inputMail =  FYSCloud.Session.get("userMail");//d
 
     // Variable maken die de email van de gebruiker
@@ -90,15 +113,15 @@ function showQuestion() {
     // SELECT f.subject, f.full_name, u.name FROM forum f INNER JOIN user u ON f.email = u.email WHERE f.email = 'hakanbektas934@gmail.com'
 
     //SELECT * FROM forum WHERE email = ? AND question = ?
-    FYSCloud.API.queryDatabase( // WHERE f.email = ? //d
-        "SELECT f.subject, f.full_name, f.question, f.created_at, u.name, u.profile_picture FROM forum f INNER JOIN user u ON f.email = u.email", //d
-        // [inputMail] //d
-    ).then(function (userData) {
-        console.table(userData);
-        allQuestions = userData;
+    // FYSCloud.API.queryDatabase( // WHERE f.email = ? //d
+    //     "SELECT f.subject, f.full_name, f.question, f.created_at, u.name, u.profile_picture FROM forum f INNER JOIN user u ON f.email = u.email", //d
+    //     // [inputMail] //d
+    // ).then(function (userData) {
+    //     console.table(userData);
+    //     allQuestions = userData;
 
-        for (let i = 0; i < userData.length; i++) {
-            const selectedUserData = userData[i];
+    for (let i = 0; i < allForums.length; i++) {
+        const selectedUserData = allForums[i];
         //     if (data0[i].question.length == 1 ) {
         //         alert("U heeft deze exacte vraag al gesteld");
         //         return;
@@ -106,22 +129,83 @@ function showQuestion() {
         //         alert("Succesvol vraag geplaatst.")
         //     }
         //
-            FYSCloud.Utils.fetchAndParseHtml("assets/templates/forumAskedTemplate.html")
-                .then(function (forumCard) {
-                    const forum = forumCard[0];
-                    forum.querySelector(".subjectForum").innerHTML = selectedUserData["subject"];
-                    forum.querySelector(".questionForum").innerHTML = selectedUserData["question"];
-                    forum.querySelector(".dateForum").innerHTML = selectedUserData["created_at"];
-                    forum.querySelector(".authorForum").innerHTML = selectedUserData["full_name"];
-                    forum.querySelector(".imageForum").src = selectedUserData["profile_picture"];
-                    document.querySelector(".subforum-row").appendChild(forum);
-                }).catch(function (err) {
-                console.log(err);
-            })
-        }
-    }) .catch(function (err){
-        console.log(err)
+
+
+        let date = selectedUserData["created_at"].split('T');
+        FYSCloud.Utils.fetchAndParseHtml("assets/templates/forumAskedTemplate.html")
+            .then(function (forumCard) {
+                const forum = forumCard[0];
+                forum.querySelector(".subjectForum").innerHTML = selectedUserData["subject"];
+                forum.querySelector(".questionForum").innerHTML = selectedUserData["question"];
+                forum.querySelector(".dateForum").innerHTML = date[0];
+                forum.querySelector(".authorForum").innerHTML = selectedUserData["name"];
+                forum.querySelector(".authorLastName").innerHTML = selectedUserData["last_name"];
+                forum.querySelector(".imageForum").src = selectedUserData["profile_picture"];
+
+
+                forum.querySelector(".amountReactions").addEventListener("click", function () {
+                    if (selectedUserData.id == ingelogdUserId) {
+                        FYSCloud.URL.redirect("profile.html",
+                            {
+                                id: selectedUserData.id
+                            })
+                    } else if (!ingelogdUserId){
+                        return alert("U moet inloggen om profielen in te zien.")
+                    }
+                    else {
+                        FYSCloud.URL.redirect("profiel_match.html",
+                            {
+                                id: selectedUserData.id
+                            })
+                    }
+                })
+                document.querySelector(".subforum-row").appendChild(forum);
+
+            }).catch(function (err) {
+            console.log(err);
+        })
+    }
+}
+
+
+function clickAndSearchQuestion() {
+    let search = document.querySelector(".search");
+
+    search.addEventListener("click", function () {
+        let searchValue = document.querySelector(".searchBarForum").value;
+        console.log("Test")
+        FYSCloud.API.queryDatabase(
+            "SELECT question, subject FROM forum WHERE question like ? OR subject like ?", [`${searchValue}%`, [`${searchValue}%`]]
+        ).then(function (qAndS) {
+            console.log(qAndS)
+            for (let i = 0; i < qAndS.length; i++) {
+                searchQuestion();
+            }
+            // qAndS.forEach(element => {
+            //     qAndS(element);
+            // });
+        }).catch(function (err) {
+            console.log(err);
+        })
     })
 }
+
+function searchQuestion() {
+    let searchValue = document.querySelector(".searchBarForum").value;
+
+    searchValue = searchValue.toLowerCase();
+
+
+    let forumCard = document.getElementsByClassName("alles");
+
+    for (let i = 0; i < forumCard.length; i++) {
+        if (!forumCard[i].innerHTML.toLowerCase().includes(searchValue)) {
+            forumCard[i].style.display = "none";
+        } else {
+            forumCard[i].style.display = "grid";
+        }
+    }
+}
+
 
 
