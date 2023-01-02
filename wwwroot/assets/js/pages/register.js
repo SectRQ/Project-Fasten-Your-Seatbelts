@@ -2,8 +2,6 @@ document.addEventListener("DOMContentLoaded", function () {
     passwordEye1();
     passwordEye2();
     registreerProces();
-    generateRandomNumber()
-    sendEmail();
     createUser();
 })
 
@@ -99,7 +97,7 @@ function registreerProces() {
         }
 
         if (!provincie) {
-            alert("Kies een provincie");
+            alert("Kies uw provincie");
             return;
         }
 
@@ -120,20 +118,21 @@ function registreerProces() {
         let regex2 = new RegExp(/[0-9]/);
         let valid2 = regex2.test(pass);
 
-        if (valid) {
-        } else {
-            alert("Uw wachtwoord moet minimaal 1 hoofdletter hebben.");
-            return;
-        }
-
         if (valid2) {
         } else {
             alert("Uw wachtwoord moet minimaal 1 nummer hebben.");
             return;
         }
 
+        if (valid) {
+        } else {
+            alert("Uw wachtwoord moet minimaal 1 hoofdletter hebben.");
+            return;
+        }
+
+
         FYSCloud.API.queryDatabase(
-            "SELECT * FROM user WHERE email = ?",
+            "SELECT email FROM user WHERE email = ?",
             [email]
         ).then(function (data) {
             if (data.length === 1) {
@@ -148,7 +147,7 @@ function registreerProces() {
             };
 
 
-            // Insert Query met de fyscloud querydatabase
+            // create user aanroepen om daardwerkelijk de user te laten aanmaken.
             createUser(user);
 
             if (email || naam || achternaam || wachtwoord || wachtwoordRepeat || geboorteDatum) {

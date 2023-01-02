@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", function () {
-    // document.querySelector("#verify").addEventListener("click", evt => chekGeboortedatum(evt))
     selectData();
 });
 
@@ -98,8 +97,4 @@ function selectData() {
 // })
 //
 //
-// function generateRandomNumber() {
-//     let minm = 100000;
-//     let maxm = 999999;
-//     return Math.floor(Math.random() * (maxm - minm + 1)) + minm;
-// }
+

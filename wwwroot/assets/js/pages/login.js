@@ -34,16 +34,23 @@ function loginProcedure() {
 
             const wachtwoord = document.querySelector('#placeHolerPassword').value
 
+            // als niks ingevoerd alert teruggeve
+            if (!mail && !wachtwoord) {
+                return alert("Vul alle velden in!")
+            }
+
+            // als email ni ingevoerd alert
             if (!mail) {
                 alert("Vul uw email in!")
-                return
+                return;
             }
 
             if (!wachtwoord) {
-                return alert("Vul uw wachtwoord in")
+                return alert("Vul uw wachtwoord in");
             }
 
 
+            // data pakken van user en als de email en password ni overeenkomt dan alert geven.
             FYSCloud.API.queryDatabase(
                 "SELECT * FROM user WHERE email = ? and password = MD5(?)",
                 [mail, wachtwoord]
@@ -62,7 +69,7 @@ function loginProcedure() {
                 data = data[0]
                 console.log(data);
 
-                // Guard clauses
+                // alle sets doen zodra er wordt ingelogd
                 FYSCloud.Session.set("userId", data.id);
                 FYSCloud.Session.set("userName", data.name + " " + data.last_name);
                 FYSCloud.Session.set("userMail", data.email)

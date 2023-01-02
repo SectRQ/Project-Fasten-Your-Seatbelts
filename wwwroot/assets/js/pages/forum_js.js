@@ -178,9 +178,8 @@ function clickAndSearchQuestion() {
             "SELECT question, subject FROM forum WHERE question like ? OR subject like ?", [`${searchValue}%`, [`${searchValue}%`]]
         ).then(function (qAndS) {
             console.log(qAndS)
-            for (let i = 0; i < qAndS.length; i++) {
                 searchQuestion();
-            }
+
             // qAndS.forEach(element => {
             //     qAndS(element);
             // });
@@ -196,6 +195,9 @@ function searchQuestion() {
     searchValue = searchValue.toLowerCase();
 
 
+    if (!searchValue) {
+        return  alert("U heeft niks ingevuld.")
+    }
     let forumCard = document.getElementsByClassName("alles");
 
     for (let i = 0; i < forumCard.length; i++) {
@@ -205,6 +207,7 @@ function searchQuestion() {
             forumCard[i].style.display = "grid";
         }
     }
+
 }
 
 
