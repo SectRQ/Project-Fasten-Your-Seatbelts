@@ -29,6 +29,18 @@ function notifySuccess() {
  * Dom aangemaakt
  * */
 document.addEventListener("DOMContentLoaded", function () {
+
+    /**
+     * zorgen dat als je niks invult in searchbar je een alert krijgt
+     * */
+
+    document.querySelector('.btn-search').addEventListener('click', function (e) {
+        e.preventDefault();
+        let searchBar = document.querySelector('#search-item').value;
+        if (!searchBar) {
+            alert("U heef geen naam ingevult. Vul een naam in alstublieft")
+        }
+    })
     /**
      * Zorgen dat je op namen kan zoeken
      * */
@@ -36,9 +48,6 @@ document.addEventListener("DOMContentLoaded", function () {
         //reset kaarten
         document.querySelector('#btn-search').addEventListener('click', initializeSearchbar)
 
-        /*
-                        "SELECT * FROM user WHERE name like ? || last_name like ?", [`${name}%`, [`${name}%`]]
-        */
         function initializeSearchbar(e) {
             e.preventDefault()
             let name = document.getElementById('search-item').value
@@ -77,37 +86,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }).catch(function (reason) {
         console.log(reason);
     });
-
-    /* /!**count*!/
-     FYSCloud.API.queryDatabase(
-         "SELECT COUNT(id) FROM user"
-     ).then(function (data) {
-         data.forEach(element => {
-             handleCount(element);
-         });
-     }).catch(function (reason) {
-         console.log(reason);
-     });*/
-
-
-    /*function handleCount(data) {
-        FYSCloud.Utils.fetchAndParseHtml("assets/templates/countTemplate.html")
-            .then(function (xhtml) {
-
-
-                const template = xhtml[0];
-
-                /!**
-                 *  template informatie gecreerd
-                 *!/
-
-                template.querySelector(".countNummers").innerHTML = "Totaal aantal Corwithme gebruikers: " + data["COUNT(id)"];
-
-                document.querySelector(".count-container").appendChild(template);
-
-
-            })
-    }*/
 
     let userId = FYSCloud.Session.get("userId");
 

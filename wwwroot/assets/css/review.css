@@ -76,12 +76,17 @@ create the star
 .my-star::before {
     content: "\002605";
 }
-
+.Name{
+    word-wrap: break-word;
+}
 /*
 /remove the default style (italic) of the star/
 */
 .my-star {
     font-style: unset !important;
+}
+.star-wrapper{
+    margin-left: 130px;
 }
 .star-1{
     color: orange;;
