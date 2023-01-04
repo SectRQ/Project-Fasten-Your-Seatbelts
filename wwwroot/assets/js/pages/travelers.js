@@ -131,8 +131,6 @@ document.addEventListener("DOMContentLoaded", function () {
                  * Zorgen dat vriendschapsinformatie in database komt
                  * */
 
-
-
                 const btnFriend = template.querySelector("#btn-profile-vriend")
                 btnFriend.addEventListener("click", function () {
                     notifySuccess();
@@ -184,7 +182,6 @@ document.addEventListener("DOMContentLoaded", function () {
             alert("U bent nog niet aangemeld/ingelogd")
         })
     }
-
 
     /**
      * checkboxen creeren door data uit database halen

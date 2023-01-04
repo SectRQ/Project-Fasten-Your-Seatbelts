@@ -137,8 +137,8 @@ document.addEventListener("DOMContentLoaded", function () {
             console.error(err);
         })
     }
-
 })
+
 /**Modal gecreerd zodat je een overlay kan krijgen*/
 function modal() {
     let modal = document.getElementById("myModal");
