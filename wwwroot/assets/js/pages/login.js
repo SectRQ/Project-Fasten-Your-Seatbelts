@@ -6,7 +6,6 @@ document.addEventListener("DOMContentLoaded", function () {
     loginProcedure();
     eyePassword();
     ingelogdWeg();
-
 })
 
 /**
@@ -49,7 +48,6 @@ function loginProcedure() {
                 return alert("Vul uw wachtwoord in");
             }
 
-
             // data pakken van user en als de email en password ni overeenkomt dan alert geven.
             FYSCloud.API.queryDatabase(
                 "SELECT * FROM user WHERE email = ? and password = MD5(?)",
@@ -74,8 +72,6 @@ function loginProcedure() {
                 FYSCloud.Session.set("userName", data.name + " " + data.last_name);
                 FYSCloud.Session.set("userMail", data.email)
 
-
-
                 console.log(FYSCloud.Session.get("userId"));
 
                 if (data.admin === 1) {
@@ -92,7 +88,7 @@ function loginProcedure() {
                     },
                     to: [
                         {
-                            name: name,
+                            name: data.name,
                             address: mail,
                         }
                     ],
@@ -206,7 +202,7 @@ function sendEmail(specialCode) {
         },
         to: [
             {
-                name: "Gebruiker",
+                name: name,
                 address: passwordChangeMail,
             }
         ],
@@ -223,6 +219,10 @@ LINK</a>. En dan uw email, speciale code en uw nieuw wachtwoord invullen. Jouw s
     });
 }
 
+/**
+ * Als je bent ingelofd dan krijg je 404 pagina  als je opeens naar de login pagina komt.
+ * @see 404 page when unwantend event occurs
+ */
 function ingelogdWeg() {
     // Wanneer je ingelogd ben kan je niet naar de inlog pagina
     if (FYSCloud.Session.get("userId")) {

@@ -176,7 +176,6 @@
 
 .subforum-row {
     margin-bottom: 30px;
-
 }
 
 
@@ -186,10 +185,19 @@ profiel inzien button
  */
 .seeProfile {
     background-color: aquamarine;
-    text-align: center;
-    padding: 13px;
-    margin-left: 50%;
     cursor: pointer;
+    padding: 5px;
+}
+
+.seeQuestion {
+    cursor: pointer;
+    background-color: aquamarine;
+    padding: 5px;
+}
+
+.subforum-stats {
+    display: flex;
+    justify-content: space-evenly;
 }
 
 .pagination-container {

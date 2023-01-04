@@ -18,19 +18,6 @@ function createUser(user) {
         FYSCloud.Session.set("userId", data.insertId);
         FYSCloud.Session.set("userMail", user.email);
         FYSCloud.Session.set("userName", user.naam + " " + user.achternaam);
-        // FYSCloud.API.queryDatabase(
-        //     "INSERT INTO verification (code, user_id) VALUES (? ?)",
-        // [user.specialCode, data.insertId]
-        // ).then(function (data) {
-        //   console.log(data)
-        // }).catch(reason => {
-        //     console.log(reason);
-        // })
-
-
-        // FYSCloud.API.queryDatabase(
-        //     "SELECT u.id, u.special_code FROM fys_is106_4_dev.verification v INNER JOIN  fys_is106_4_dev.user u ON v.user_id = ?",
-
         console.log(data);
     }).catch(function (reason) {
         console.log(reason);
@@ -84,7 +71,6 @@ function registreerProces() {
         const geboorteDatum = document.querySelector('#geboorteDatum').value;
         console.log(geboorteDatum)
         const minimumKarakters = 8;
-        const datum = new Date();
         const provincie = document.querySelector('.filter-input-provincie').value;
 
         // als er een place holder niet wordt ingevuld krijg je een alert en wordt er geen account aangemaakt.
@@ -162,6 +148,10 @@ function registreerProces() {
     });
 }
 
+/**
+ * maak random 6 getallen voor speciale code
+ * @returns {number}
+ */
 function generateRandomNumber() {
     let minm = 100000;
     let maxm = 999999;

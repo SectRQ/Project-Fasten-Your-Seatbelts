@@ -174,9 +174,17 @@
 }
 
 .subforum-row {
+    margin-top: 30px;
+}
+
+.alles {
     margin-bottom: 30px;
     color: black;
     grid-template-columns: 12% 55% 13% 20%;
     display: grid;
-    margin-top: 30px;
 }
+
+.antwoorden {
+    margin-bottom: 30px;
+}
+
