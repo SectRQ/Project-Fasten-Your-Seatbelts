@@ -1,5 +1,20 @@
+/**Dom gecreerd*/
 document.addEventListener("DOMContentLoaded", function () {
+
+    /**Buiten dom een functie gemaakt en in dom aangeroepen*/
     modal();
+
+
+    /**BUTTON via javascript gecreerd*/
+    let myDiv = document.getElementById("myBtn");
+    let button = document.createElement('BUTTON');
+    button.id = 'buttonClick';
+    let text = document.createTextNode('Klik hierop om een review te plaatsen');
+    button.appendChild(text);
+    myDiv.appendChild(button);
+
+
+    /** submit button als je niet bent ingelogd zien zie je dat niet*/
     const btnSubmit = document.querySelector('.btnSubmit');
 
     let userId = FYSCloud.Session.get("userId");
@@ -8,21 +23,21 @@ document.addEventListener("DOMContentLoaded", function () {
         btnReview.style.display = "none"
     }
 
+    /**zorgen dat als je op btnSumbit knop drukt dat de ingevulde waardes in sql komt */
     btnSubmit.addEventListener('click', function () {
         let reviewtext = document.querySelector('.textreview').value;
         let email = document.querySelector('.emailReview').value;
         let user = FYSCloud.Session.get("userName");
         let outputStars = document.querySelector('.starOutput').value;
 
-
+        /** Als je niks invult bij review invullen krijg je alert*/
         if (!(reviewtext && email && outputStars)) {
             alert("U heeft niet alle velden ingevuld")
         } else {
-            /* btnSubmit.addEventListener("click",location.reload(){
-
-             })*/
             alert("Uw review is succesvol geplaatst")
         }
+
+        /**gevraagde data inserten*/
         FYSCloud.API.queryDatabase(
             "INSERT INTO revieww (email, reviewtext, nameOfUser,stars) VALUES (?,?,?,?)", [email, reviewtext, user, outputStars]
         ).then(function (data) {
@@ -34,10 +49,10 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
     })
-    /*        "SELECT a.email,a.reviewtext,a.nameOfUser,a.created,a.stars,s.name,s.profile_picture FROM revieww a INNER JOIN user s ON a.email=s.email",
-    */
+
+    /**Inner join gebruikt om data van de ingevoerde mail te krijgen*/
     FYSCloud.API.queryDatabase(
-        "SELECT a.email,a.reviewtext,a.nameOfUser,a.stars,s.name,s.profile_picture FROM revieww a INNER JOIN user s ON a.email=s.email",
+        "SELECT a.email,a.reviewtext,a.nameOfUser,a.stars,created,s.name,s.profile_picture FROM revieww a INNER JOIN user s ON a.email=s.email ORDER BY created DESC LIMIT 12",
     ).then(function (data) {
         data.forEach(element => {
             createcards(element);
@@ -45,16 +60,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }).catch(function (reason) {
         console.log(reason);
     });
-    /* FYSCloud.API.queryDatabase(
-         "SELECT a.email,a.reviewtext,a.nameOfUser,a.created,a.stars,s.name,s.profile_picture FROM revieww a INNER JOIN user s ON id = id ")
-         .then(function (data) {
-         data.forEach(element => {
-             createcards(element);
-         });
-     }).catch(function (reason) {
-         console.log(reason);
-     });*/
 
+    /**Bij modal sterren laten zien en werkend krijgen*/
     (function () {
         let sr = document.querySelectorAll('.my-star');
         let i = 0;
@@ -95,6 +102,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }//end of while loop
     })();//end of function
 
+    /**kaart gecreerd dat data uit database haalt*/
     function createcards(data) {
         FYSCloud.Utils.fetchAndParseHtml("assets/templates/reviewTemplate.html")
             .then(function (xhtmlx) {
@@ -105,33 +113,13 @@ document.addEventListener("DOMContentLoaded", function () {
                  *  template informatie gecreerd
                  */
                 stemplate.querySelector(".Name").innerHTML = data["nameOfUser"];
-                /*
-                                stemplate.querySelector(".email").innerHTML = data["email"];
-                */
+
                 stemplate.querySelector("#imgReview").src = data["profile_picture"];
                 stemplate.querySelector(".comment").innerHTML = data["reviewtext"];
 
-
-                /** mischien laat ik dit*/
-              /*  let userIdd = FYSCloud.Session.get("userId");
-                if(!(userIdd)){*/
-               /*     const img = document.querySelector("#imgReview");
-                    img.src = "assets/img/travelers14.png";*/
-                   /* let profilePicture= stemplate.querySelector("#imgReview");
-                    profilePicture.style.display="none";
-
-                }*/
-                /*
-                                stemplate.querySelector(".timeDate").innerHTML = data["created"];
-                */
-
-                /*
-                                const date = new Date(data["created"]);
-                                const today = new Date();
-                                const yearOld = today.getDate() - date.getDate();
-                                stemplate.querySelector('.timeDate').innerHTML = `${yearOld} jaar oud`;
-
-                */
+                /**
+                 * For loop gecreerd om de star rating te laten zien
+                 * */
                 for (let i = 0; i < data["stars"]; i++) {
                     const starObj = document.createElement("i");
 
@@ -143,13 +131,15 @@ document.addEventListener("DOMContentLoaded", function () {
                     stemplate.querySelector(".star-wrapper").appendChild(starObj);
                 }
 
-                document.querySelector(".testimonial-box-container").appendChild(stemplate);
+                document.querySelector(".reviewBoxContainer").appendChild(stemplate);
 
-            })
+            })  .catch((err) => {
+            console.error(err);
+        })
     }
 
 })
-
+/**Modal gecreerd zodat je een overlay kan krijgen*/
 function modal() {
     let modal = document.getElementById("myModal");
 
@@ -175,16 +165,3 @@ function modal() {
         }
     }
 }
-
-
-/*
-
-function openForm() {
-    document.getElementById("myForm").style.display = "block";
-}
-
-function closeForm() {
-    document.getElementById("myForm").style.display = "none";
-}
-*/
-

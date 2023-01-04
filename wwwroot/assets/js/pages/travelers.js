@@ -1,5 +1,6 @@
 const arrayOfInteresses = [];
 
+/** overlay gecreerd*/
 function notify(type, message) {
     (() => {
         let n = document.createElement("div");
@@ -20,6 +21,7 @@ function notify(type, message) {
     })();
 }
 
+/**Overlay gecreerd*/
 function notifySuccess() {
     notify("success", "Uw vriendschapsverzoek is succesvol verzonden");
 }
@@ -69,7 +71,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "SELECT * FROM user"
     ).then(function (data) {
         data.forEach(element => {
-            handleData(element);
+            createTraveler(element);
         });
     }).catch(function (reason) {
         console.log(reason);
@@ -93,7 +95,7 @@ document.addEventListener("DOMContentLoaded", function () {
      * Zorgen dat je data voor de kaarten uit database haalt
      * */
 
-    function handleData(data) {
+    function createTraveler(data) {
 
         FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
             .then(function (xhtml) {
@@ -140,7 +142,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     })
                 });
 
-
+                /**Als je bent ingelogd kan je naar profiel*/
                 if (userId) {
                     btnProfile.addEventListener("click", function () {
 
@@ -149,9 +151,11 @@ document.addEventListener("DOMContentLoaded", function () {
                         });
                     });
                 }
+                /** Als je niet bent ingelogd verdwijnt de vriendschapsverzoek knop/button */
                 if (!userId) {
                     btnFriend.style.display = "none"
                 }
+                /** als je niet bent ingelogd krijg je een alert te zien als je klikt op profiel inzien knop*/
                 if (!userId) {
                     btnProfile.addEventListener("click", function () {
                         alert("u bent niet ingelogd")
@@ -161,15 +165,19 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (userId === data.id) {
                     template.style.display = "none"
                 }
-            })
+            }).catch((err) => {
+            console.error(err);
+        })
     }
 
+    /** Als je niet bent ingelogd krijg je een alert bij het filtreren van interesses*/
     if (!userId) {
         let btnCheckbox = document.querySelector('.btn-submit');
         btnCheckbox.addEventListener('click', function () {
             alert("U bent nog niet aangemeld/ingelogd")
         })
     }
+    /** Als je op namen gaat zoeken terwijl je niet bent ingelogd krijg je als herrinering een alert*/
     if (!userId) {
         let btnSearchNames = document.querySelector('.btn-search');
         btnSearchNames.addEventListener('click', function () {
@@ -179,7 +187,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /**
-     * checkboxen uit database halen
+     * checkboxen creeren door data uit database halen
      */
 
     function getInterestCheckboxData(data1) {
