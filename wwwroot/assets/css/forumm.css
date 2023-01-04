@@ -229,3 +229,14 @@ pagination
     color: #fff;
     background: #0085b6;
 }
+
+@media (max-width: 360px) {
+    article {
+        flex-direction: column;
+    }
+
+    h1 {
+        front-size: 1.5em;
+    }
+
+}

@@ -83,11 +83,18 @@ function insertAnswer(question) {
         let antwoord = document.querySelector("#vraagForum").value;
 
         alert("Succuesvol uw antwoord geplaatst.")
+        document.getElementById("overlayForum").style.display = "none";
+
+
+
         FYSCloud.API.queryDatabase(
             "INSERT INTO forum_answer (email,answer,answeredQuestion, answeredQuestionId) VALUES (?, ?, ?, ?)",
             [emailInput, antwoord, question, matchId]
         ).then(function (data){
             console.log(data);
+
+            location.reload()
+
         }).catch(function (err){
             console.log(err);
         })
@@ -130,6 +137,22 @@ function showAnswers(answers) {
                     answer.querySelector(".authorForum").innerHTML = selectedAnswer["name"];
                     answer.querySelector(".authorLastName").innerHTML = selectedAnswer["last_name"];
                     answer.querySelector(".imageForum").src = selectedAnswer["profile_picture"];
+
+                    answer.querySelector(".seeProfile").addEventListener("click", function (){
+                        if (selectedAnswer.id == ingelogdUserId) {
+                            FYSCloud.URL.redirect("profile.html",
+                                {
+                                    id: selectedAnswer.id
+                                })
+                        } else if (!ingelogdUserId) {
+                            return alert("U moet inloggen om profielen in te zien.")
+                        } else {
+                            FYSCloud.URL.redirect("profiel_match.html",
+                                {
+                                    id: selectedAnswer.id
+                                })
+                        }
+                    })
                         document.querySelector(".antwoorden").appendChild(answer);
 
                 }).catch(function (err) {
