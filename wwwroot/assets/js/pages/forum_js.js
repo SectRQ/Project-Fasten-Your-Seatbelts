@@ -77,8 +77,9 @@ function insertQuestion() {
         }
 
         // alert als alles gelukt is
-        alert("Succesvol geplaatst")
+        alert("Succesvol uw vraag geplaatst")
         document.getElementById("overlayForum").style.display = "none";
+
 
 
         console.log(inputMail)
@@ -89,7 +90,10 @@ function insertQuestion() {
             "INSERT INTO forum (email, full_name, subject, question) VALUES (?, ?, ?, ?)",
             [inputMail, ingelogdUserName, subject, question]
         ).then(function (data) {
+            location.reload()
+
             console.log(data);
+
         })
             .catch(function (reason) {
                 console.log(reason)
@@ -105,6 +109,7 @@ function getAllForums() {
         console.table(userData);
         allQuestions = userData;
         showQuestion(userData);
+
 
     }).catch(function (reason) {
         console.log(reason);
@@ -164,6 +169,7 @@ function showQuestion(allForums) {
                     }
                 })
                 document.querySelector(".subforum-row").appendChild(forum);
+
 
             }).catch(function (err) {
             console.log(err);
