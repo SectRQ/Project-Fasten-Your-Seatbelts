@@ -82,7 +82,7 @@ function insertAnswer(question) {
         let emailInput = document.querySelector("#mailForum").value;
         let antwoord = document.querySelector("#vraagForum").value;
 
-        alert("a")
+        alert("Succuesvol uw antwoord geplaatst.")
         FYSCloud.API.queryDatabase(
             "INSERT INTO forum_answer (email,answer,answeredQuestion, answeredQuestionId) VALUES (?, ?, ?, ?)",
             [emailInput, antwoord, question, matchId]
