@@ -230,6 +230,13 @@ pagination
     background: #0085b6;
 }
 
+.allesQ {
+    color: black;
+    grid-template-columns: 12% 55% 13% 20%;
+    display: grid;
+    margin-top: 30px;
+}
+
 @media (max-width: 360px) {
     article {
         flex-direction: column;
@@ -240,3 +247,4 @@ pagination
     }
 
 }
+

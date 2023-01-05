@@ -7,6 +7,8 @@ document.addEventListener("DOMContentLoaded", function () {
     close();
     matchQuestion(matchId);
     getAllAnswers();
+    clickAndSearchQuestion()
+
 })
 
 function matchQuestion(matchId) {
@@ -159,6 +161,37 @@ function showAnswers(answers) {
                 console.log(err)
             })
         }
+}
+
+function clickAndSearchQuestion() {
+    let search = document.querySelector(".search");
+
+    search.addEventListener("click", function () {
+        console.log("Test search")
+        alert("a")
+            searchPerson();
+    })
+}
+
+function searchPerson() {
+    let searchValue = document.querySelector(".searchBarForum").value;
+
+    searchValue = searchValue.toLowerCase();
+    console.log()
+
+    if (!searchValue) {
+        return  alert("U heeft niks ingevuld.")
+    }
+    let forumCard = document.getElementsByClassName("alles");
+
+    for (let i = 0; i < forumCard.length; i++) {
+        if (!forumCard[i].innerHTML.toLowerCase().includes(searchValue)) {
+            forumCard[i].style.display = "none";
+        } else {
+            forumCard[i].style.display = "grid";
+        }
+    }
+
 }
 
 

@@ -180,22 +180,9 @@ function showQuestion(allForums) {
 
 function clickAndSearchQuestion() {
     let search = document.querySelector(".search");
-
     search.addEventListener("click", function () {
-        let searchValue = document.querySelector(".searchBarForum").value;
         console.log("Test")
-        FYSCloud.API.queryDatabase(
-            "SELECT question, subject FROM forum WHERE question like ? OR subject like ?", [`${searchValue}%`, [`${searchValue}%`]]
-        ).then(function (qAndS) {
-            console.log(qAndS)
             searchQuestion();
-
-            // qAndS.forEach(element => {
-            //     qAndS(element);
-            // });
-        }).catch(function (err) {
-            console.log(err);
-        })
     })
 }
 
