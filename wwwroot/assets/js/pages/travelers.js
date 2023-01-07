@@ -50,6 +50,7 @@ document.addEventListener("DOMContentLoaded", function () {
         //reset kaarten
         document.querySelector('#btn-search').addEventListener('click', initializeSearchbar)
 
+
         function initializeSearchbar(e) {
             e.preventDefault()
             let name = document.getElementById('search-item').value
@@ -66,9 +67,25 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
+       /* function initializeSearchbar(e) {
+            e.preventDefault()
+            let name = document.getElementById('search-item').value
+            FYSCloud.API.queryDatabase(
+                "SELECT * FROM user WHERE name like ? || last_name like ?", [`${name}%`, [`${name}%`]]
+            ).then(function (data) {
+                console.log(data)
+                data.forEach(element => {
+                    searchNames(element);
+                });
+            }).catch(function (reason) {
+                console.log(reason);
+            });
+        }
+    });*/
+
     /**kaart uit database halen*/
     FYSCloud.API.queryDatabase(
-        "SELECT * FROM user"
+        "SELECT * FROM user WHERE admin=0"
     ).then(function (data) {
         data.forEach(element => {
             createTraveler(element);
@@ -76,24 +93,42 @@ document.addEventListener("DOMContentLoaded", function () {
     }).catch(function (reason) {
         console.log(reason);
     });
+/*SELECT vak FROM zarslanb3.Cijfer WHERE cijfer=9.7;*/
 
-    /**checkbox interesses uit database halen*/
-    FYSCloud.API.queryDatabase(
-        "SELECT * FROM interest"
+   /* FYSCloud.API.queryDatabase(
+        "SELECT * FROM user WHERE admin=1"
     ).then(function (data) {
         data.forEach(element => {
-            console.log(element);
-            getInterestCheckboxData(element);
+            createTraveler(element);
         });
     }).catch(function (reason) {
         console.log(reason);
-    });
+    });*/
+
+
+    /**checkbox interesses uit database halen*/
+        FYSCloud.API.queryDatabase(
+            "SELECT * FROM interest"
+        ).then(function (data) {
+            data.forEach(element => {
+                console.log(element);
+                getInterestCheckboxData(element);
+            });
+        }).catch(function (reason) {
+            console.log(reason);
+        });
 
     let userId = FYSCloud.Session.get("userId");
 
     /**
      * Zorgen dat je data voor de kaarten uit database haalt
-     * */
+     * *//*
+function deleteAdmin(data) {
+
+
+
+    }*/
+
 
     function createTraveler(data) {
 
@@ -149,6 +184,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         });
                     });
                 }
+
                 /** Als je niet bent ingelogd verdwijnt de vriendschapsverzoek knop/button */
                 if (!userId) {
                     btnFriend.style.display = "none"
@@ -167,6 +203,7 @@ document.addEventListener("DOMContentLoaded", function () {
             console.error(err);
         })
     }
+
 
     /** Als je niet bent ingelogd krijg je een alert bij het filtreren van interesses*/
     if (!userId) {

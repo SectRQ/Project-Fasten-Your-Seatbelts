@@ -1,7 +1,8 @@
 /**Dom gecreerd*/
 document.addEventListener("DOMContentLoaded", function () {
-
-    /**Buiten dom een functie gemaakt en in dom aangeroepen*/
+   /* let email = document.querySelector('.emailReview');
+    email.value = FYSCloud.Session.get("userMail");*/
+/**Buiten dom een functie gemaakt en in dom aangeroepen*/
     modal();
 
 
@@ -16,7 +17,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     /** submit button als je niet bent ingelogd zien zie je dat niet*/
     const btnSubmit = document.querySelector('.btnSubmit');
-
+    let email = document.querySelector('.emailReview');
+    email.value = FYSCloud.Session.get("userMail");
     let userId = FYSCloud.Session.get("userId");
     let btnReview = document.getElementById('myBtn');
     if (!userId) {
@@ -25,11 +27,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     /**zorgen dat als je op btnSumbit knop drukt dat de ingevulde waardes in sql komt */
     btnSubmit.addEventListener('click', function () {
+
         let reviewtext = document.querySelector('.textreview').value;
-        let email = document.querySelector('.emailReview').value;
         let user = FYSCloud.Session.get("userName");
         let outputStars = document.querySelector('.starOutput').value;
-
+        let email = document.querySelector('.emailReview').value;
+        email.value = FYSCloud.Session.get("userMail");
         /** Als je niks invult bij review invullen krijg je alert*/
         if (!(reviewtext && email && outputStars)) {
             alert("U heeft niet alle velden ingevuld")
@@ -47,8 +50,8 @@ document.addEventListener("DOMContentLoaded", function () {
         }).catch(function (reason) {
             console.log(reason);
         });
+        })
 
-    })
 
     /**Inner join gebruikt om data van de ingevoerde mail te krijgen*/
     FYSCloud.API.queryDatabase(
