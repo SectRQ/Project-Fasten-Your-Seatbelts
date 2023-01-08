@@ -505,9 +505,14 @@ iconen onder elkaar zetten
         margin-bottom: 20px;
     }
 }
+.pagination{
+    margin-top: 100px;
+}
+.next{
+float: right;
+}
 
-
-
+/*
 .pagination-list {
     margin: 0;
     padding: 0;
@@ -545,4 +550,4 @@ iconen onder elkaar zetten
     background: #BDC2C8;
     color: #D6D9DD;
     border: 1px solid #BDC2C8;
-}
+}*/

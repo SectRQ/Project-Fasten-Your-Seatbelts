@@ -33,45 +33,44 @@
     <aside class="sidebar">
         <!-- <form method="post" id="form"> -->
         <form method="post" id="form">
-        <form>
-            <article class="search">
-                <!--Searchbox-->
-                <article>
-                    <i class="fas fa-search"></i>
-                    <input type="text" name="name" id="search-item"
-                           placeholder="Zoek namen bijv. Hendrik Jong" data-search>
+            <form>
+                <article class="search">
+                    <!--Searchbox-->
+                    <article>
+                        <i class="fas fa-search"></i>
+                        <input type="text" name="name" id="search-item"
+                               placeholder="Zoek namen bijv. Hendrik Jong" data-search>
+                    </article>
+
+                    <button data-translate="travelers.search_btn" class="btn btn-search" id="btn-search">Zoeken</button>
                 </article>
+            </form>
+            <form>
+                <!--Checkbox voor interesses-->
+                <form id="yourformname1">
+                    <div class=" align-item-start">
+                        <article class="checkboxAlle"></article>
+                    </div>
+                </form>
 
-                <button data-translate="travelers.search_btn" class="btn btn-search" id="btn-search">Zoeken</button>
-            </article>
-        </form>
-        <form>
-            <!--Checkbox voor interesses-->
-<form id="yourformname1">
-    <div class=" align-item-start">
-            <article class="checkboxAlle"></article>
-    </div>
-</form>
-
-            <button data-translate="travelers.search_btn" type="submit" class="btn btn-submit" id="searchFilter">
-                Zoeken
-            </button>
-        </form>
+                <button data-translate="travelers.search_btn" type="submit" class="btn btn-submit" id="searchFilter">
+                    Zoeken
+                </button>
+            </form>
         </form>
     </aside>
 
 
     <section>
-       <!-- <div class="Popup">
-            <div class="formPopup" id="popupForm">
-                <form class="formContainer">
-                    <h2>Verzonden</h2>
-                    <h3>Uw Vriendschap verzoek is succesvol verzonden. </h3>
-                    <button type="button" class="btn-cancel" onclick="closeForm()">Terug</button>
-                </form>
-            </div>
-        </div>-->
-
+        <!-- <div class="Popup">
+             <div class="formPopup" id="popupForm">
+                 <form class="formContainer">
+                     <h2>Verzonden</h2>
+                     <h3>Uw Vriendschap verzoek is succesvol verzonden. </h3>
+                     <button type="button" class="btn-cancel" onclick="closeForm()">Terug</button>
+                 </form>
+             </div>
+         </div>-->
 
 
         <article class="grid-container"></article>
@@ -83,19 +82,20 @@
           </div>-->
         <div id="notification-area"></div>
 
-        <div class="pagination"></div>
+        <article class="pagination">
+            <div class="prev">prev</div>
+            <div class="next">next</div>
+        </article>
 
-
-<!--
-        <div class="count"></div>
--->
+        <!--
+                <div class="count"></div>
+        -->
         <!--
         <div id="listingTable"></div>
         <a href="javascript:prevPage()" id="btn_prev">Prev</a>
         <a href="javascript:nextPage()" id="btn_next">Next</a>
         page: <span id="page"></span>
         -->
-
 
 
         <!--Pagination-->

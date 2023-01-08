@@ -1,24 +1,126 @@
 document.addEventListener("DOMContentLoaded", function () {
 
-   /* const pages = [
-        {url: '/page1', current: true},
-        {url: '/page1'},
-        {url: '/page2'},
-        {url: '/page3'},
-        {url: '/page4'},
-        {url: '/page5'},
-    ]
+
+    let userId = FYSCloud.Session.get("userId");
+
+    let btnNext = document.querySelector('.next');
+    btnNext.addEventListener('click', function () {
+        FYSCloud.API.queryDatabase(
+            "SELECT * FROM user WHERE admin=0 AND privacy=2 ORDER BY id DESC LIMIT 6 OFFSET 1;"
+        ).then(function (data) {
+            data.forEach(element => {
+                createTraveler(element);
+            });
+        }).catch(function (reason) {
+            console.log(reason);
+        });
+    })
+
+
+    function createTraveler(data) {
+
+        FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
+            .then(function (xhtml) {
+
+
+                const template = xhtml[0];
+
+                template.querySelector("#img").src = data["profile_picture"];
+                template.querySelector(".name").innerHTML = data["name"] + " " + data["last_name"];
+                template.querySelector(".locatie").innerHTML = data["state"];
+                template.querySelector(".Introduction").innerHTML = "Interesses: " + data["interest_one"] + ", "
+                    + data["interest_two"] + ", " + data["interest_three"]
+
+
+                const date = new Date(data["birth"]);
+                const today = new Date();
+                const yearOld = today.getFullYear() - date.getFullYear();
+                template.querySelector('#leeftijd').innerHTML = `${yearOld} jaar oud`;
+
+
+                document.querySelector(".grid-container").appendChild(template);
+
+                let btnProfile = template.querySelector('.btn-profile');
+
+
+                const btnFriend = template.querySelector("#btn-profile-vriend")
+                btnFriend.addEventListener("click", function () {
+                    notifySuccess();
+                    FYSCloud.API.queryDatabase("INSERT INTO friend_request (from_request_id, to_request_id, accepted) VALUES (?,?,?)", [userId, data.id, 0])
+                        .then(function (data1) {
+                        }).catch(function (reason1) {
+                    })
+                });
+                let queryString = FYSCloud.URL.queryString();
+
+                /*   if(queryString == userId){
+                       data.style.display="none";
+                       id: data.id
+                   }*/
+                if (userId === userId.id) {
+                    template.style.display = "none";
+                }
+
+                if (userId) {
+                    btnProfile.addEventListener("click", function () {
+
+                        FYSCloud.URL.redirect("profiel_match.html", {
+                            id: data.id
+                        });
+                    });
+                }
+
+                if (!userId) {
+                    btnFriend.style.display = "none"
+                }
+                if (!userId) {
+                    btnProfile.addEventListener("click", function () {
+                        alert("u bent niet ingelogd")
+                    })
+                }
+
+                if (userId === data.id) {
+                    template.style.display = "none"
+                }
+            }).catch((err) => {
+            console.error(err);
+        })
+    }
+
+
+    if (!userId) {
+        let btnCheckbox = document.querySelector('.btn-submit');
+        btnCheckbox.addEventListener('click', function () {
+            alert("U bent nog niet aangemeld/ingelogd")
+        })
+    }
+
+    if (!userId) {
+        let btnSearchNames = document.querySelector('.btn-search');
+        btnSearchNames.addEventListener('click', function () {
+            alert("U bent nog niet aangemeld/ingelogd")
+        })
+    }
+})
+/* const pages = [
+     {url: '/page1', current: true},
+     {url: '/page1'},
+     {url: '/page2'},
+     {url: '/page3'},
+     {url: '/page4'},
+     {url: '/page5'},
+ ]
 */
 
-    // travelers.html?page=1
+// travelers.html?page=1
 
-  /*  let queryString = FYSCloud.URL.queryString();
+/*  let queryString = FYSCloud.URL.queryString();
 
-    FYSCloud.URL.redirect("travelers.html ? page=?", {
+  FYSCloud.URL.redirect("travelers.html ? page=?", {
 
-        id: queryString.id
-    });
-*/
+      id: queryString.id
+  });
+*//*
     const paginate = (pages, selector) => {
         const currentPageIndex = pages.findIndex(page => page.current)
         const html = `
@@ -99,12 +201,7 @@ document.addEventListener("DOMContentLoaded", function () {
 //     showPreviousAndNext: false
 // })
 })
-
-
-
-
-
-
+*/
 
 
 /*
