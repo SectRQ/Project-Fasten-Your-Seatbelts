@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", function () {
+/*document.addEventListener("DOMContentLoaded", function () {
 
 
     let userId = FYSCloud.Session.get("userId");
@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", function () {
     let btnNext = document.querySelector('.next');
     btnNext.addEventListener('click', function () {
         FYSCloud.API.queryDatabase(
-            "SELECT * FROM user WHERE admin=0 AND privacy=2 ORDER BY id DESC LIMIT 6 OFFSET 1;"
+            "SELECT * FROM user WHERE admin=0 AND privacy=2 ORDER BY id DESC LIMIT 3 OFFSET 1;"
         ).then(function (data) {
             data.forEach(element => {
                 createTraveler(element);
@@ -53,10 +53,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 });
                 let queryString = FYSCloud.URL.queryString();
 
-                /*   if(queryString == userId){
+                /!*   if(queryString == userId){
                        data.style.display="none";
                        id: data.id
-                   }*/
+                   }*!/
                 if (userId === userId.id) {
                     template.style.display = "none";
                 }
@@ -101,7 +101,7 @@ document.addEventListener("DOMContentLoaded", function () {
             alert("U bent nog niet aangemeld/ingelogd")
         })
     }
-})
+})*/
 /* const pages = [
      {url: '/page1', current: true},
      {url: '/page1'},

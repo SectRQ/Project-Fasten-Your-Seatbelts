@@ -41,6 +41,8 @@ document.addEventListener("DOMContentLoaded", function () {
         let searchBar = document.querySelector('#search-item').value;
         if (!searchBar) {
             alert("U heef geen naam ingevult. Vul een naam in alstublieft")
+        }else{
+
         }
     })
     /**
@@ -67,31 +69,33 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-       /* function initializeSearchbar(e) {
-            e.preventDefault()
-            let name = document.getElementById('search-item').value
-            FYSCloud.API.queryDatabase(
-                "SELECT * FROM user WHERE name like ? || last_name like ?", [`${name}%`, [`${name}%`]]
-            ).then(function (data) {
-                console.log(data)
-                data.forEach(element => {
-                    searchNames(element);
-                });
-            }).catch(function (reason) {
-                console.log(reason);
-            });
-        }
-    });*/
-  /*  /!**kaart uit database halen*!/
+  /**
+  kaart uit database halen
+   **/
     FYSCloud.API.queryDatabase(
-        "SELECT * FROM user WHERE admin=0 AND privacy=2 ORDER BY id DESC LIMIT 2 OFFSET 2;"
+        "SELECT * FROM user WHERE admin=0 AND privacy=2 ORDER BY id DESC LIMIT 3 OFFSET 1;"
     ).then(function (data) {
         data.forEach(element => {
             createTraveler(element);
         });
     }).catch(function (reason) {
         console.log(reason);
-    });*/
+    });
+
+    let btnNext = document.querySelector('.next');
+btnNext.addEventListener("click",function (){
+    FYSCloud.API.queryDatabase(
+        "SELECT * FROM user WHERE admin=0 AND privacy=2 ORDER BY id DESC LIMIT 6 OFFSET 4;"
+    ).then(function (data) {
+        data.forEach(element => {
+            createTraveler(element);
+        });
+    }).catch(function (reason) {
+        console.log(reason);
+    });
+})
+
+
 
     /**checkbox interesses uit database halen*/
         FYSCloud.API.queryDatabase(
@@ -112,7 +116,7 @@ document.addEventListener("DOMContentLoaded", function () {
      * */
 
 
-  /*  function createTraveler(data) {
+    function createTraveler(data) {
 
         FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
             .then(function (xhtml) {
@@ -120,9 +124,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 const template = xhtml[0];
 
-                /!**
+                /**
                  *  template informatie gecreerd
-                 *!/
+                 */
 
                 template.querySelector("#img").src = data["profile_picture"];
                 template.querySelector(".name").innerHTML = data["name"] + " " + data["last_name"];
@@ -130,9 +134,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 template.querySelector(".Introduction").innerHTML = "Interesses: " + data["interest_one"] + ", "
                     + data["interest_two"] + ", " + data["interest_three"]
 
-                /!**
+                /**
                  *  datum berekend en in template gezet
-                 * *!/
+                 * */
 
                 const date = new Date(data["birth"]);
                 const today = new Date();
@@ -144,9 +148,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 let btnProfile = template.querySelector('.btn-profile');
 
-                /!**
+                /**
                  * Zorgen dat vriendschapsinformatie in database komt
-                 * *!/
+                 * */
 
                 const btnFriend = template.querySelector("#btn-profile-vriend")
                 btnFriend.addEventListener("click", function () {
@@ -157,7 +161,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     })
                 });
 
-                /!**Als je bent ingelogd kan je naar profiel*!/
+                /**Als je bent ingelogd kan je naar profiel*/
                 if (userId) {
                     btnProfile.addEventListener("click", function () {
 
@@ -167,11 +171,11 @@ document.addEventListener("DOMContentLoaded", function () {
                     });
                 }
 
-                /!** Als je niet bent ingelogd verdwijnt de vriendschapsverzoek knop/button *!/
+                /** Als je niet bent ingelogd verdwijnt de vriendschapsverzoek knop/button */
                 if (!userId) {
                     btnFriend.style.display = "none"
                 }
-                /!** als je niet bent ingelogd krijg je een alert te zien als je klikt op profiel inzien knop*!/
+                /** als je niet bent ingelogd krijg je een alert te zien als je klikt op profiel inzien knop*/
                 if (!userId) {
                     btnProfile.addEventListener("click", function () {
                         alert("u bent niet ingelogd")
@@ -187,20 +191,20 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    /!** Als je niet bent ingelogd krijg je een alert bij het filtreren van interesses*!/
+    /** Als je niet bent ingelogd krijg je een alert bij het filtreren van interesses*/
     if (!userId) {
         let btnCheckbox = document.querySelector('.btn-submit');
         btnCheckbox.addEventListener('click', function () {
             alert("U bent nog niet aangemeld/ingelogd")
         })
     }
-    /!** Als je op namen gaat zoeken terwijl je niet bent ingelogd krijg je als herrinering een alert*!/
+    /** Als je op namen gaat zoeken terwijl je niet bent ingelogd krijg je als herrinering een alert*/
     if (!userId) {
         let btnSearchNames = document.querySelector('.btn-search');
         btnSearchNames.addEventListener('click', function () {
             alert("U bent nog niet aangemeld/ingelogd")
         })
-    }*/
+    }
 
     /**
      * checkboxen creeren door data uit database halen

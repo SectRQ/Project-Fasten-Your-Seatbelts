@@ -1,7 +1,7 @@
 /**Dom gecreerd*/
 document.addEventListener("DOMContentLoaded", function () {
-    /* let email = document.querySelector('.emailReview');
-     email.value = FYSCloud.Session.get("userMail");*/
+
+
     /**Buiten dom een functie gemaakt en in dom aangeroepen*/
     modal();
 
@@ -33,6 +33,7 @@ document.addEventListener("DOMContentLoaded", function () {
         let outputStars = document.querySelector('.starOutput').value;
         let email = document.querySelector('.emailReview').value;
         email.value = FYSCloud.Session.get("userMail");
+
         /** Als je niks invult bij review invullen krijg je alert*/
         if (!(reviewtext && email && outputStars)) {
             alert("U heeft niet alle velden ingevuld")
@@ -117,7 +118,6 @@ document.addEventListener("DOMContentLoaded", function () {
                  *  template informatie gecreerd
                  */
                 stemplate.querySelector(".Name").innerHTML = data["nameOfUser"];
-
                 stemplate.querySelector("#imgReview").src = data["profile_picture"];
                 stemplate.querySelector(".comment").innerHTML = data["reviewtext"];
 
