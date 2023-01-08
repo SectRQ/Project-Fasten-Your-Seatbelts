@@ -237,6 +237,14 @@ pagination
     margin-top: 30px;
 }
 
+.headerText1 {
+    background-color: lightblue;
+    display: flex;
+    justify-content: center;
+}
+
+
+
 @media (max-width: 360px) {
     article {
         flex-direction: column;

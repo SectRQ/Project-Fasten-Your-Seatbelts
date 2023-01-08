@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", function () {
     matchQuestion(matchId);
     getAllAnswers();
     clickAndSearchQuestion();
+    selectAmountAnswers();
 })
 
 /**
@@ -229,7 +230,37 @@ function searchPerson() {
             forumCard[i].style.display = "grid";
         }
     }
-
 }
+
+function selectAmountAnswers() {
+    FYSCloud.API.queryDatabase( // WHERE f.email = ? //d
+        `SELECT COUNT(answeredQuestionId) FROM FORUM_ANSWER WHERE answeredQuestionId = ?`, [matchId]
+    ). then(function (amountAnswer) {
+        console.log(amountAnswer)
+        showAmountAnswers(amountAnswer);
+    }).catch(function (err) {
+        console.log(err);
+    })
+}
+
+function showAmountAnswers(amount) {
+
+    for (let i = 0; i < amount.length; i++) {
+        const amountAnswerData = amount[i];
+        console.log(amountAnswerData)
+
+        // console.log(selectedAnswer["v.question"][matchId])
+
+        FYSCloud.Utils.fetchAndParseHtml("assets/templates/countAnswersTemplate.html")
+            .then(function (amountAnswer) {
+                const answer = amountAnswer[0];
+                answer.querySelector(".amountAnswers").innerHTML = amountAnswerData["COUNT(answeredQuestionId)"];
+                document.querySelector(".headerText1").appendChild(answer);
+            }).catch(function (err) {
+            console.log(err);
+        })
+    }
+}
+
 
 
