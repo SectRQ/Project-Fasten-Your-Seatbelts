@@ -7,11 +7,17 @@ document.addEventListener("DOMContentLoaded", function () {
     close();
     matchQuestion(matchId);
     getAllAnswers();
-    clickAndSearchQuestion()
-
+    clickAndSearchQuestion();
 })
 
+/**
+ * De gevoegde vraag weergeven.
+ * @param matchId
+ */
 function matchQuestion(matchId) {
+    // innerjoin pakt alles wat ik nodig heb en inner joinnt op  de email van de forum gelijk is aan de email van de
+    // user. Hij doet dit waar de idforum gelijk is aan de id van de url redirect waardoor je alleen de vraag ziet van
+    // de geklikte vraag en geen ander.
     FYSCloud.API.queryDatabase("SELECT f.subject, f.full_name, f.question, f.created_at, u.name,u.last_name, u.profile_picture,u.id FROM forum f INNER JOIN user u ON f.email = u.email WHERE idforum=?", [matchId])
         .then(function (data) {
             const selectedUserData = data[0];
@@ -42,7 +48,6 @@ function matchQuestion(matchId) {
                                 })
                         }
                     })
-
                     document.querySelector(".subforum-row").appendChild(forum);
 
                 }).catch(function (err) {
@@ -54,6 +59,10 @@ function matchQuestion(matchId) {
     })
 }
 
+/**
+ * open de overlay als er wordt gelikt op voeg vraag
+ * @see overlay opened
+ */
 function open() {
     let openOverlayButton = document.getElementById("voegVraag");
     openOverlayButton.addEventListener("click", function () {
@@ -65,6 +74,10 @@ function open() {
     })
 }
 
+/**
+ * zie de overlay sluiten als er wordt gelikt op de kruisje.
+ * @see overlay closed.
+ */
 function close() {
     let leaveOverlay = document.getElementById("leaveOverlay")
     leaveOverlay.addEventListener("click", function () {
@@ -72,6 +85,9 @@ function close() {
     })
 }
 
+/**
+ * vul de email van de ingelogde gebruiker in de placeholder.
+ */
 function emailValue() {
     let emailInput = document.querySelector("#mailForum");
     emailInput.value = FYSCloud.Session.get("userMail");
@@ -89,12 +105,14 @@ function insertAnswer(question) {
 
 
 
+        // question is de geselecteerd vraag van de template  en komt  van de database
         FYSCloud.API.queryDatabase(
             "INSERT INTO forum_answer (email,answer,answeredQuestion, answeredQuestionId) VALUES (?, ?, ?, ?)",
             [emailInput, antwoord, question, matchId]
         ).then(function (data){
             console.log(data);
 
+            // refresh de page waardoor meteen de vraag te zien komt.
             location.reload()
 
         }).catch(function (err){
@@ -103,19 +121,31 @@ function insertAnswer(question) {
     })
 }
 
+/**
+ * laat alle antwoorden zien per vraag.
+ * @see answers
+ */
 function getAllAnswers() {
+    // dubbel innerjoin.ik innerjoin eerst op waar forum_answer mail is gelijk aan user_mail want dat is iets wat
+    // beide tabellen hebben. Ik heb ook gegevens van beide tabelle nodig. Dan innerjoin ik forumid met match id.
+    // Ik pak daarmee dan de subject van forum waar de geantwoorde vraag op reageerd. Ik zeg dan where geantwoord id
+    // is gelijk aan match id dus laat alleen die data zien waar de geantwoord id is gelijk aan de id van de pagina
+    // en van  de beantwoorde vraag dus.
     FYSCloud.API.queryDatabase( // WHERE f.email = ? //d
-        "SELECT  f.answer, f.created_at, f.idForum_answer, f.answeredQuestionId, u.name,u.last_name, u.profile_picture,u.id, v.subject FROM forum_answer f INNER JOIN user u ON f.email = u.email INNER JOIN forum v ON v.idforum = f.answeredQuestionId WHERE f.answeredQuestionId = ? ORDER BY created_at DESC", [matchId]
+        `SELECT  f.answer, f.created_at, f.idForum_answer, f.answeredQuestionId, u.name,u.last_name, u.profile_picture,u.id, v.subject FROM forum_answer f INNER JOIN user u ON f.email = u.email INNER JOIN forum v ON v.idforum = f.answeredQuestionId WHERE f.answeredQuestionId = ? ORDER BY created_at DESC`, [matchId]
     ).then(function (data){
         console.log(data)
-        let neededID = data[0];
-        neededID = neededID["answeredQuestionId"]
-        if (neededID === matchId) {
-            console.log(neededID)
-            showAnswers(data);
-        } else {
-
-        }
+        showAnswers(data)
+        // let neededID = data[0];
+        // needed ID is de id van welk vraag is beantwoord.
+        // neededID = neededID["answeredQuestionId"]
+        // console.log(neededID)
+        // if (neededID === matchId) {
+        //     console.log(neededID)
+        //     showAnswers(data);
+        // } else {
+        //
+        // }
     }).catch(function (err){
         console.log(err)
     })
@@ -163,16 +193,23 @@ function showAnswers(answers) {
         }
 }
 
+/**
+ * als je klikt op zoek dan voer ie de zoek functie uit.
+ * @see search result.
+ */
 function clickAndSearchQuestion() {
     let search = document.querySelector(".search");
 
     search.addEventListener("click", function () {
         console.log("Test search")
-        alert("a")
             searchPerson();
     })
 }
 
+/**
+ * hij zoekt de persoon vanuit de templates.
+ * search from templates.
+ */
 function searchPerson() {
     let searchValue = document.querySelector(".searchBarForum").value;
 
@@ -182,6 +219,7 @@ function searchPerson() {
     if (!searchValue) {
         return  alert("U heeft niks ingevuld.")
     }
+
     let forumCard = document.getElementsByClassName("alles");
 
     for (let i = 0; i < forumCard.length; i++) {

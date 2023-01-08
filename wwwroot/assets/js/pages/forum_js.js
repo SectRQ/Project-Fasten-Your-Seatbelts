@@ -28,6 +28,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
 })
 
+/**
+ * Klik op voeg vraag en open de overlay
+ * @see overlay
+ */
 function open() {
     let openOverlayButton = document.getElementById("voegVraag");
     openOverlayButton.addEventListener("click", function () {
@@ -39,6 +43,10 @@ function open() {
     })
 }
 
+/**
+ * als je op de kruis klikt wordt de overlay gesloten
+ * @see overlay get closed
+ */
 function close() {
     let leaveOverlay = document.getElementById("leaveOverlay")
     leaveOverlay.addEventListener("click", function () {
@@ -54,6 +62,10 @@ function displayEmailLoggedinUser() {
     document.getElementById("mailForum").value = FYSCloud.Session.get("userMail");
 }
 
+/**
+ * zet de gegevens van de gevoegde vraag in de database.
+ * @see inserted gegevens.
+ */
 function insertQuestion() {
     const sendQuestion = document.querySelector(".voegAanForum")
 
@@ -85,22 +97,22 @@ function insertQuestion() {
         console.log(inputMail)
         console.log(subject)
         console.log(question)
-        // SELECT u.email, u.profile_picture FROM user u INNER JOIN forum f WHERE f.email = "hakanbektas934@gmail.com" AND question = "kaas" AND subject = "Wat zijn jouw top 3 favoriete landen?";
         FYSCloud.API.queryDatabase(
             "INSERT INTO forum (email, full_name, subject, question) VALUES (?, ?, ?, ?)",
             [inputMail, ingelogdUserName, subject, question]
         ).then(function (data) {
             location.reload()
-
             console.log(data);
-
-        })
-            .catch(function (reason) {
+        }).catch(function (reason) {
                 console.log(reason)
             })
     })
 }
 
+/**
+ * pak alle gegevens nodig voor de templates in te vullen.
+ * @see benodigde data
+ */
 function getAllForums() {
     FYSCloud.API.queryDatabase( // WHERE f.email = ? //d
         "SELECT f.subject, f.full_name, f.question, f.created_at, f.idforum, u.name,u.last_name, u.profile_picture,u.id FROM forum f INNER JOIN user u ON f.email = u.email ORDER BY created_at DESC LIMIT 4", //d
@@ -116,28 +128,21 @@ function getAllForums() {
     })
 }
 
+/**
+ * De vragen worden getoond op de pagina.
+ * @param allForums
+ */
 function showQuestion(allForums) {
-    // let inputMail =  FYSCloud.Session.get("userMail");//d
-
-    // Variable maken die de email van de gebruiker
-
-    // SELECT f.subject, f.full_name, u.name FROM forum f INNER JOIN user u ON f.email = u.email WHERE f.email = 'hakanbektas934@gmail.com'
-
-    //SELECT * FROM forum WHERE email = ? AND question = ?
-    // FYSCloud.API.queryDatabase( // WHERE f.email = ? //d
-    //     "SELECT f.subject, f.full_name, f.question, f.created_at, u.name, u.profile_picture FROM forum f INNER JOIN user u ON f.email = u.email", //d
-    //     // [inputMail] //d
-    // ).then(function (userData) {
-    //     console.table(userData);
-    //     allQuestions = userData;
-
+    // loop zolang als de aantal selected (data)
     for (let i = 0; i < allForums.length; i++) {
+        // pak een specefieke data.
         const selectedUserData = allForums[i];
 
         let date = selectedUserData["created_at"].split('T');
         FYSCloud.Utils.fetchAndParseHtml("assets/templates/forumAskedTemplate.html")
             .then(function (forumCard) {
                 const forum = forumCard[0];
+                // vul elk template in met gegevens vanuit de database
                 forum.querySelector(".subjectForum").innerHTML = selectedUserData["subject"];
                 forum.querySelector(".questionForum").innerHTML = selectedUserData["question"];
                 forum.querySelector(".dateForum").innerHTML = date[0];
@@ -145,6 +150,8 @@ function showQuestion(allForums) {
                 forum.querySelector(".authorLastName").innerHTML = selectedUserData["last_name"];
                 forum.querySelector(".imageForum").src = selectedUserData["profile_picture"];
 
+                // als je op reageer klikt dan wordt je geleid naar de interaction vraag en wordt de id van de vraag
+                /// doorgeleid door de redirect naar de ander pagina
                 forum.querySelector(".seeQuestion").addEventListener("click", function (){
                     FYSCloud.URL.redirect("forumInteraction.html",
                         {
@@ -152,7 +159,9 @@ function showQuestion(allForums) {
                         })
                 })
 
+                // als profiel inzien klikt dan leiden naar profiel pagina met de id van de persoon
                 forum.querySelector(".amountReactions").addEventListener("click", function () {
+                    // als de id jouw eigen account is ga naar de profiel ipv profiel match.
                     if (selectedUserData.id == ingelogdUserId) {
                         FYSCloud.URL.redirect("profile.html",
                             {
@@ -177,7 +186,10 @@ function showQuestion(allForums) {
     }
 }
 
-
+/**
+ * Wanneer je op de button klikt wordt de search funtie aangeroepe
+ * @see search.
+ */
 function clickAndSearchQuestion() {
     let search = document.querySelector(".search");
     search.addEventListener("click", function () {
@@ -186,6 +198,9 @@ function clickAndSearchQuestion() {
     })
 }
 
+/**
+ * Er wordt gechekt of bij de templates de vraag voorkomt
+ */
 function searchQuestion() {
     let searchValue = document.querySelector(".searchBarForum").value;
 
