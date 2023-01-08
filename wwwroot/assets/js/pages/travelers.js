@@ -82,10 +82,9 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         }
     });*/
-
     /**kaart uit database halen*/
     FYSCloud.API.queryDatabase(
-        "SELECT * FROM user WHERE admin=0"
+        "SELECT * FROM user WHERE admin=0 AND privacy=2 /*ORDER BY id DESC LIMIT 3 OFFSET 3*/;"
     ).then(function (data) {
         data.forEach(element => {
             createTraveler(element);
@@ -93,18 +92,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }).catch(function (reason) {
         console.log(reason);
     });
-/*SELECT vak FROM zarslanb3.Cijfer WHERE cijfer=9.7;*/
-
-   /* FYSCloud.API.queryDatabase(
-        "SELECT * FROM user WHERE admin=1"
-    ).then(function (data) {
-        data.forEach(element => {
-            createTraveler(element);
-        });
-    }).catch(function (reason) {
-        console.log(reason);
-    });*/
-
 
     /**checkbox interesses uit database halen*/
         FYSCloud.API.queryDatabase(
@@ -122,12 +109,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     /**
      * Zorgen dat je data voor de kaarten uit database haalt
-     * *//*
-function deleteAdmin(data) {
-
-
-
-    }*/
+     * */
 
 
     function createTraveler(data) {

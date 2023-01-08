@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", function () {
 function createUser(user) {
     console.log(user);
     FYSCloud.API.queryDatabase(
-        "INSERT INTO user (email, password,  name, last_name, state, birth, special_code) VALUES (?, MD5(?), ?,?, ?, ?, ?)",
+        "INSERT INTO user (email, password,  name, last_name, state, birth, special_code,privacy) VALUES (?, MD5(?), ?,?, ?, ?, ?,2)",
         [user.email, user.wachtwoord, user.naam, user.achternaam, user.provincie, user.birthday, user.specialCode]
     ).then(function (data) {
         FYSCloud.Session.set("userId", data.insertId);

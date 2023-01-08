@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
 
-    const pages = [
+   /* const pages = [
         {url: '/page1', current: true},
         {url: '/page1'},
         {url: '/page2'},
@@ -8,7 +8,17 @@ document.addEventListener("DOMContentLoaded", function () {
         {url: '/page4'},
         {url: '/page5'},
     ]
+*/
 
+    // travelers.html?page=1
+
+  /*  let queryString = FYSCloud.URL.queryString();
+
+    FYSCloud.URL.redirect("travelers.html ? page=?", {
+
+        id: queryString.id
+    });
+*/
     const paginate = (pages, selector) => {
         const currentPageIndex = pages.findIndex(page => page.current)
         const html = `

@@ -1,8 +1,8 @@
 /**Dom gecreerd*/
 document.addEventListener("DOMContentLoaded", function () {
-   /* let email = document.querySelector('.emailReview');
-    email.value = FYSCloud.Session.get("userMail");*/
-/**Buiten dom een functie gemaakt en in dom aangeroepen*/
+    /* let email = document.querySelector('.emailReview');
+     email.value = FYSCloud.Session.get("userMail");*/
+    /**Buiten dom een functie gemaakt en in dom aangeroepen*/
     modal();
 
 
@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }).catch(function (reason) {
             console.log(reason);
         });
-        })
+    })
 
 
     /**Inner join gebruikt om data van de ingevoerde mail te krijgen*/
@@ -63,6 +63,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }).catch(function (reason) {
         console.log(reason);
     });
+
 
     /**Bij modal sterren laten zien en werkend krijgen*/
     (function () {
@@ -136,7 +137,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 document.querySelector(".reviewBoxContainer").appendChild(stemplate);
 
-            })  .catch((err) => {
+            }).catch((err) => {
             console.error(err);
         })
     }
