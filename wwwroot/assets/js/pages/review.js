@@ -27,7 +27,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     /**zorgen dat als je op btnSumbit knop drukt dat de ingevulde waardes in sql komt */
     btnSubmit.addEventListener('click', function () {
-
         let reviewtext = document.querySelector('.textreview').value;
         let user = FYSCloud.Session.get("userName");
         let outputStars = document.querySelector('.starOutput').value;
@@ -52,7 +51,6 @@ document.addEventListener("DOMContentLoaded", function () {
             console.log(reason);
         });
     })
-
 
     /**Inner join gebruikt om data van de ingevoerde mail te krijgen*/
     FYSCloud.API.queryDatabase(
