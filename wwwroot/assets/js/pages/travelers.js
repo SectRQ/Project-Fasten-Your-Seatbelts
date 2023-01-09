@@ -74,28 +74,39 @@ document.addEventListener("DOMContentLoaded", function () {
     /**
      kaart uit database halen
      **/
-    /* FYSCloud.API.queryDatabase(
-         "SELECT * FROM user WHERE admin=0 AND privacy=2 /!*ORDER BY id DESC LIMIT 3 OFFSET 1;*!/"
-     ).then(function (data) {
-         data.forEach(element => {
-             createTraveler(element);
-         });
-     }).catch(function (reason) {
-         console.log(reason);
-     });*/
-    let offset = 0;
+    function getInitialUsers() {
+        FYSCloud.API.queryDatabase(
+            "SELECT * FROM user WHERE admin=0 AND privacy=2 ORDER BY id DESC LIMIT 6;"
+        ).then(function (data) {
+            document.querySelector(".grid-container").innerHTML = "";
 
-    let btnNext = document.querySelector('.next');
+            data.forEach(element => {
+                createTraveler(element);
+            });
+        }).catch(function (reason) {
+            console.log(reason);
+        });
+    }
+
     btnNext.addEventListener("click", function () {
-        for (let i = 0; i < offset.length; i++) {
-            offset = 6 + offset;
+        // Make sure that there will always be at least 6 users
+        offset += 3;
+
+        offsetNext();
+    })
+
+    btnPrev.addEventListener("click",function (){
+        // Make sure that there will always be at least 6 users
+        if (offset >= 9) {
+            offset -= 3;
         }
+
         offsetNext();
     })
 
     function offsetNext() {
         FYSCloud.API.queryDatabase(
-            "SELECT * FROM user WHERE admin=0 AND privacy=2 ORDER BY id DESC LIMIT 6 OFFSET ?", [offset]
+            "SELECT * FROM user WHERE admin=0 AND privacy=2 ORDER BY id DESC LIMIT ?", [offset]
         ).then(function (data) {
             document.querySelector(".grid-container").innerHTML = "";
             data.forEach(element => {
