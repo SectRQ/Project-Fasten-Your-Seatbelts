@@ -5,25 +5,23 @@ body {
 }
  .profile{
      display: flex;
-     justify-content: center;
 
 }
  .header {
      text-align: center;
      border: 2px solid black;
-     color: white;
      height: 303px;
  }
  .banner{
-     width: 2000px;
-     height: 300px;
+     width: 100%;
+     height: 100%;
  }
 section {
     display: flex;
     flex-direction: column;
 }
 .hr-visible{
-    margin-top: -50px;
+    margin-top: -175px;
 }
 .drie-interests{
     display: flex;
@@ -33,15 +31,16 @@ section {
 
 /* stukje info onder profiel foto */
 .info {
-    position: relative; left: 42.5%; bottom: 20%;
+    position: relative; left: 42.5%; bottom: 29%;
+    margin-top: 5px;
     font-size: 15px;
     text-align: left;
 }
 .info-match {
-    position: relative; left: 65%; bottom: 5%;
+    position: relative; left: 65%; bottom: 2%;
     font-size: 15px;
     text-align: left;
-    margin-top: 10px;
+
 }
 .one{
     display: flex;
@@ -72,11 +71,10 @@ h4{
     box-shadow: 0 0 5px;
     border-radius: 5px;
     padding: 15px;
-    margin-top: 10px;
-    margin-left: -180px;
+    margin-top: -45px;
+    margin-left: -220px;
     background-color: #5FA8D3;
     width: 300px;
-    height: 390px;
 }
 
 label{
@@ -182,7 +180,7 @@ input {                         /* css voor binnenkant van inputs */
     resize: none;
 }
 .bio {                            /* de biografie */
-    position: relative; right: 10px; bottom: 30%;
+    position: relative; right: 10px; bottom: 35%;
     background-color: #5FA8D3;
     z-index: 1;
     box-shadow: 0 0 5px;
@@ -191,11 +189,13 @@ input {                         /* css voor binnenkant van inputs */
     border-top: none;
     border-radius: 5px;
     padding: 10px;
-    margin-bottom: -100px;
     font-size: 0.8em;
 }
+#count{
+    z-index: 1000;
+}
 .bio2{
-    position: relative; right: 60px; bottom: 160px;
+    position: relative; right: 60px; bottom: 146px;
 }
 
 .tweede-interest {                    /* buitenkant interesses box */
@@ -263,7 +263,7 @@ hr {
     cursor: pointer;
 }
 
-.verzoeken {                       /* vriendschap verzoeken */
+.threeButtons {                       /* vriendschap verzoeken */
     position: relative;
     left: 85%;
     background-color: #5FA8D3;
@@ -282,6 +282,10 @@ hr {
     margin-top: 15px;
 
 }
+#myThirdBtn{
+    margin-bottom: 15px;
+    margin-top: 15px;
+}
 .edit-icon-3{
     position: relative; right: 157px; bottom: 338px;
     height: 20px;
@@ -292,13 +296,13 @@ hr {
     cursor: pointer;
 }
 .bio-icon {
-    position: relative; left: -10px; bottom: 28%;
+    position: relative; left: -10px; bottom: 33%;
     z-index: 2;
     width: 60px;
     height: 66px;
 }
 .bio-icon2{
-    position: relative; left: -60px; bottom: 145px;
+    position: relative; left: -60px; bottom: 133px;
 
 }
 .button {                        /* bevestig knopje voor inputs */
@@ -341,7 +345,7 @@ hr {
     opacity: .7;
 }
 .profile-image{
-    position: relative; right: 6%; bottom: 110%;
+    position: relative; right: 6%; top: -234px;
     border: 2px solid black;
     object-fit: cover;
     width: 330px;
@@ -351,7 +355,7 @@ hr {
     z-index: 0;
 }
 .output {
-    position: relative; right: 25%; bottom: 48%;
+    position: relative; right: 25%; bottom: 59%;
     color: transparent;
     transition: all 0.3s ease;
     display: flex;
@@ -419,6 +423,80 @@ hr {
     background-color: rgba(0,0,0,0.6); /* Black w/ opacity */
 }
 
+
+input[type=radio] + label:before, input[type=radio] + label {
+    transition: all 0.25s ease-out;
+}
+
+.feedback {
+    border: 4px solid #D9D9D9;
+    padding: 2rem;
+    max-width: 100%;
+    margin: 10%;
+    text-align: center;
+}
+.feedback h4 {
+    font-weight: 400;
+    font-size: 1.25rem;
+}
+
+input[type=radio] {
+    display: none;
+}
+
+input[type=radio]:checked + label {
+    background: #1586AE;
+    color: white !important;
+    text-indent: 20px;
+    border-color: #1586AE !important;
+}
+input[type=radio]:checked + label:before {
+    right: calc(100% - 40%);
+}
+
+input[type=radio] + label {
+    font-size: 18px;
+    height: 40px;
+    width: 100px;
+    border: 2px solid #1586AE;
+    display: inline-block;
+    border-radius: 5px;
+    text-align: center;
+    position: relative;
+    color: #1586AE;
+    padding: 6px 0;
+    text-indent: -35px;
+    font-weight: bold;
+    margin: 0 0.75rem;
+}
+input[type=radio] + label:before {
+    display: block;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    width: 32px;
+    position: absolute;
+    right: 2px;
+    top: 2px;
+    background: #1586AE;
+    border-radius: 3px;
+    text-indent: 0;
+    font-family: "FontAwesome", serif;
+    color: white;
+    z-index: 10;
+}
+
+.yes:before {
+    content: "";
+}
+
+.no:before {
+    content: "";
+}
+
+
+
+
 /* Modal Content Box */
 .modal-content {
     background-color: #fefefe;
@@ -439,6 +517,16 @@ hr {
     margin-bottom: 50px;
     margin-right: 0;
     margin-left: 0;
+}
+.modal-content-third{
+    width: 30%;
+    height: 39%;
+    text-align: left;
+}
+
+.modal-content-third p{
+    margin-bottom: 5%;
+    margin-right: 5%;
 }
 
 /* De Close knopje rechtsboven */
@@ -470,12 +558,26 @@ hr {
     text-decoration: none;
     cursor: pointer;
 }
+.closeThird{
+    position: relative; bottom: 10px;
+    color: black;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.closeThird:hover,
+.closeThird:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
 .verified{
-    position: relative; bottom: 23.5%; left: 42%;
+    position: relative; bottom: 260px; left: 40%;
 
 }
 .verified-match{
-    position: relative; bottom: 8.5%; left: 65%;
+    position: relative; bottom: 50px; left: 37.5%;
 }
 
 @media (max-width: 360px){

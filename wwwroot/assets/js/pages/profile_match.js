@@ -23,11 +23,15 @@ document.addEventListener("DOMContentLoaded", function (){
             name.innerHTML = match["name"] + " " + match["last_name"] + ", " + match["age"];
             provincie.innerHTML = match["state"];
             email.innerHTML = match["email"]
-            biografie.innerHTML = match["bio"]
             uploadedImage.src = match["profile_picture"]
             interest1.innerHTML = match["interest_one"]
             interest2.innerHTML = match["interest_two"]
             interest3.innerHTML = match["interest_three"]
+            if (match["bio"] === "Vul hier u biografie in. Klaar? klik dan op de check knop."){
+                biografie.innerHTML = "Geen biografie aanwezig."
+            } else {
+                biografie.innerHTML = match["bio"]
+            }
             console.log(data)
         }).catch(function (reason){
             console.log(reason)
