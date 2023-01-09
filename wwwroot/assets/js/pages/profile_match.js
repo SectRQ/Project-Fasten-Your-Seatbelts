@@ -61,15 +61,15 @@ document.addEventListener("DOMContentLoaded", function (){
             }
             console.log(data)
         });
-
+    let blurryMail = document.querySelector("#blurredMail");
     FYSCloud.API.queryDatabase("SELECT * FROM friends WHERE user_id_me=? AND user_id_friend=?",[userId, matchId])
         .then(function (data){
             const user = data[0]
             if (user){
-                document.querySelector("#blurredMail").classList.remove("two-blur");
+                blurryMail.classList.remove("two-blur");
+                blurryMail.style.userSelect = "revert"
                 document.querySelector("#addVriendBtn").innerHTML = "Jouw vriend!"
                 document.querySelector("#addVriendBtn").style.pointerEvents = "none"
-                return
             }
             console.log(data)
         })

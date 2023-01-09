@@ -49,6 +49,7 @@ section {
 .two {
     display: flex;
     flex-direction: row;
+    user-select: none;
 }
 .two-blur{
     filter: blur(0.25em);
