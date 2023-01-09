@@ -1,4 +1,5 @@
 const arrayOfInteresses = [];
+let offset = 6;
 
 /** overlay gecreerd*/
 function notify(type, message) {
@@ -26,16 +27,17 @@ function notifySuccess() {
     notify("success", "Uw vriendschapsverzoek is succesvol verzonden");
 }
 
-
 /**
  * Dom aangemaakt
  * */
 document.addEventListener("DOMContentLoaded", function () {
+    let btnPrev = document.querySelector('.prev')
+    let btnNext = document.querySelector('.next');
+    getInitialUsers();
 
     /**
      * zorgen dat als je niks invult in searchbar je een alert krijgt
      * */
-
     document.querySelector('.btn-search').addEventListener('click', function (e) {
         e.preventDefault();
         let searchBar = document.querySelector('#search-item').value;
@@ -95,6 +97,7 @@ document.addEventListener("DOMContentLoaded", function () {
         FYSCloud.API.queryDatabase(
             "SELECT * FROM user WHERE admin=0 AND privacy=2 ORDER BY id DESC LIMIT 6 OFFSET ?", [offset]
         ).then(function (data) {
+            document.querySelector(".grid-container").innerHTML = "";
             data.forEach(element => {
                 createTraveler(element);
             });
@@ -127,13 +130,11 @@ document.addEventListener("DOMContentLoaded", function () {
         FYSCloud.Utils.fetchAndParseHtml("assets/templates/cardTemplate.html")
             .then(function (xhtml) {
 
-
                 const template = xhtml[0];
 
                 /**
                  *  template informatie gecreerd
                  */
-
                 template.querySelector("#img").src = data["profile_picture"];
                 template.querySelector(".name").innerHTML = data["name"] + " " + data["last_name"];
                 template.querySelector(".locatie").innerHTML = data["state"];
@@ -143,12 +144,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 /**
                  *  datum berekend en in template gezet
                  * */
-
                 const date = new Date(data["birth"]);
                 const today = new Date();
                 const yearOld = today.getFullYear() - date.getFullYear();
                 template.querySelector('#leeftijd').innerHTML = `${yearOld} jaar oud`;
-
 
                 document.querySelector(".grid-container").appendChild(template);
 
