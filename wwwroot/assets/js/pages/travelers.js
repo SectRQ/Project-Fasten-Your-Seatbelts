@@ -1,5 +1,7 @@
 const arrayOfInteresses = [];
+/*
 let offset = 6;
+*/
 
 /** overlay gecreerd*/
 function notify(type, message) {
@@ -31,8 +33,8 @@ function notifySuccess() {
  * Dom aangemaakt
  * */
 document.addEventListener("DOMContentLoaded", function () {
-    let btnPrev = document.querySelector('.prev')
-    let btnNext = document.querySelector('.next');
+  /*  let btnPrev = document.querySelector('.prev')
+    let btnNext = document.querySelector('.next');*/
     getInitialUsers();
 
     /**
@@ -70,16 +72,15 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         }
     });
-/**/
+
     /**
      kaart uit database halen
      **/
     function getInitialUsers() {
         FYSCloud.API.queryDatabase(
-            "SELECT * FROM user WHERE admin=0 AND privacy=2 ORDER BY id DESC LIMIT 6;"
+            "SELECT * FROM user WHERE admin=0 AND privacy=2;"
         ).then(function (data) {
             document.querySelector(".grid-container").innerHTML = "";
-
             data.forEach(element => {
                 createTraveler(element);
             });
@@ -88,23 +89,21 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    btnNext.addEventListener("click", function () {
+    /*btnNext.addEventListener("click", function () {
         // Make sure that there will always be at least 6 users
         offset += 3;
-
         offsetNext();
     })
 
-    btnPrev.addEventListener("click",function (){
+    btnPrev.addEventListener("click", function () {
         // Make sure that there will always be at least 6 users
         if (offset >= 9) {
             offset -= 3;
         }
-
         offsetNext();
-    })
+    })*/
 
-    function offsetNext() {
+   /* function offsetNext() {
         FYSCloud.API.queryDatabase(
             "SELECT * FROM user WHERE admin=0 AND privacy=2 ORDER BY id DESC LIMIT ?", [offset]
         ).then(function (data) {
@@ -115,7 +114,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }).catch(function (reason) {
             console.log(reason);
         });
-    }
+    }*/
 
     /**checkbox interesses uit database halen*/
     FYSCloud.API.queryDatabase(

@@ -6,14 +6,6 @@
     width: 50%;
 }
 
-.count {
-    margin-top: 100px;
-    width: 250px;
-    background-color: #39ac31;
-    text-align: center;
-    font-size: 25px;
-}
-
 .reviewBoxContainer {
     padding-bottom: 100px;
    /* display: grid;
