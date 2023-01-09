@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", function () {
         let searchBar = document.querySelector('#search-item').value;
         if (!searchBar) {
             alert("U heef geen naam ingevult. Vul een naam in alstublieft")
-        }else{
+        } else {
 
         }
     })
@@ -69,45 +69,51 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-  /**
-  kaart uit database halen
-   **/
-    FYSCloud.API.queryDatabase(
-        "SELECT * FROM user WHERE admin=0 AND privacy=2 ORDER BY id DESC LIMIT 3 OFFSET 1;"
-    ).then(function (data) {
-        data.forEach(element => {
-            createTraveler(element);
-        });
-    }).catch(function (reason) {
-        console.log(reason);
-    });
+    /**
+     kaart uit database halen
+     **/
+    /* FYSCloud.API.queryDatabase(
+         "SELECT * FROM user WHERE admin=0 AND privacy=2 /!*ORDER BY id DESC LIMIT 3 OFFSET 1;*!/"
+     ).then(function (data) {
+         data.forEach(element => {
+             createTraveler(element);
+         });
+     }).catch(function (reason) {
+         console.log(reason);
+     });*/
+    let offset = 0;
 
     let btnNext = document.querySelector('.next');
-btnNext.addEventListener("click",function (){
-    FYSCloud.API.queryDatabase(
-        "SELECT * FROM user WHERE admin=0 AND privacy=2 ORDER BY id DESC LIMIT 6 OFFSET 4;"
-    ).then(function (data) {
-        data.forEach(element => {
-            createTraveler(element);
-        });
-    }).catch(function (reason) {
-        console.log(reason);
-    });
-})
+    btnNext.addEventListener("click", function () {
+        for (let i = 0; i < offset.length; i++) {
+            offset = 6 + offset;
+        }
+        offsetNext();
+    })
 
-
-
-    /**checkbox interesses uit database halen*/
+    function offsetNext() {
         FYSCloud.API.queryDatabase(
-            "SELECT * FROM interest"
+            "SELECT * FROM user WHERE admin=0 AND privacy=2 ORDER BY id DESC LIMIT 6 OFFSET ?", [offset]
         ).then(function (data) {
             data.forEach(element => {
-                console.log(element);
-                getInterestCheckboxData(element);
+                createTraveler(element);
             });
         }).catch(function (reason) {
             console.log(reason);
         });
+    }
+
+    /**checkbox interesses uit database halen*/
+    FYSCloud.API.queryDatabase(
+        "SELECT * FROM interest"
+    ).then(function (data) {
+        data.forEach(element => {
+            console.log(element);
+            getInterestCheckboxData(element);
+        });
+    }).catch(function (reason) {
+        console.log(reason);
+    });
 
     let userId = FYSCloud.Session.get("userId");
 
@@ -155,7 +161,7 @@ btnNext.addEventListener("click",function (){
                 const btnFriend = template.querySelector("#btn-profile-vriend")
                 btnFriend.addEventListener("click", function () {
                     notifySuccess();
-                    FYSCloud.API.queryDatabase("INSERT INTO friend_request (from_request_id, to_request_id, accepted) VALUES (?,?,?)", [userId, data.id, 0])
+                    FYSCloud.API.queryDatabase("INSERT INTO friend_request (from_request_id, to_request_id, accepted) VALUES (?,?,?)", [userId, data.id, "Afwachten.."])
                         .then(function (data1) {
                         }).catch(function (reason1) {
                     })
