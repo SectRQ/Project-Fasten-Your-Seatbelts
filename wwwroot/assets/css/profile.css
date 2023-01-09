@@ -523,6 +523,7 @@ input[type=radio] + label:before {
     width: 30%;
     height: 39%;
     text-align: left;
+    overflow: hidden;
 }
 
 .modal-content-third p{
