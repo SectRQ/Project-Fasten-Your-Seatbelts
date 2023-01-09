@@ -9,7 +9,6 @@ document.addEventListener("DOMContentLoaded", function () {
     FYSCloud.API.queryDatabase(
         "SELECT name, image FROM interest WHERE trending = 1 LIMIT 4"
     ).then(function (data) {
-        console.log(data);
         data.forEach(element => {
             handleData(element, 1);
         });
@@ -21,7 +20,6 @@ document.addEventListener("DOMContentLoaded", function () {
         "SELECT name, last_name, state, profile_picture FROM user ORDER BY created_at DESC LIMIT 4"
     ).then(function (data) {
         data.forEach(element => {
-            console.log(data);
             handleData(element, 2);
         });
     })

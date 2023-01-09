@@ -26,9 +26,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 const faq = html[0];
                 faq.querySelector('.titelFaq').innerHTML = data["vraag"];
                 faq.querySelector('.vraagFaq').innerHTML = data["beantwoord"];
-
-                console.log(data);
-
                 document.querySelector(".vragenContainer").appendChild(faq);
 
             }).catch(function (reason) {
@@ -51,7 +48,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 "INSERT INTO contact_form (sender, email,  message) VALUES (?, ?, ?)",
                 [naam, email, message]
             ).then(function (data) {
-                console.log(data);
                 alert("We hebben uw bericht succescol ontvangen! Bekijk eventueel uw mail")
                 FYSCloud.API.sendEmail({
                     from: {
@@ -72,19 +68,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 console.log(reason);
             });
         });
-
-        // FYSCloud.API.queryDatabase(
-        //     "SELECT name, email FROM user WHERE id = ?",
-        //     [userId]
-        // ).then(function(data) {
-        //     const contact = data[0];
-        //     contact.innerHTML
-        //     console.log(data);
-        // }).catch(function(reason) {
-        //     console.log(reason);
-        // });
-
-
     }
 });
 

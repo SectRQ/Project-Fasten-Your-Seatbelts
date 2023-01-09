@@ -56,6 +56,16 @@ document.addEventListener("DOMContentLoaded", async function () {
 
                     document.body.insertBefore(firstElement, document.body.firstChild);
 
+                    let path = window.location.pathname;
+                    let page = path.split("/").pop();
+                    let links = document.querySelectorAll(".link");
+
+                    links.forEach(function (data) {
+                        if (path.includes(data.classList[1])) {
+                            document.querySelector("." + data.classList[1]).classList.add("selected");
+                        }
+                    });
+
                     let profile = document.querySelector(".profile-name").innerHTML = FYSCloud.Session.get("userName");
 
                     if (FYSCloud.Session.get("admin")) {
@@ -85,6 +95,16 @@ document.addEventListener("DOMContentLoaded", async function () {
                     checkLoggedIn(firstElement);
 
                     document.body.insertBefore(firstElement, document.body.firstChild);
+
+                    let path = window.location.pathname;
+                    let page = path.split("/").pop();
+                    let links = document.querySelectorAll(".link");
+
+                    links.forEach(function (data) {
+                        if (path.includes(data.classList[1])) {
+                            document.querySelector("." + data.classList[1]).classList.add("selected");
+                        }
+                    });
                 })
             await header;
         }
@@ -125,9 +145,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         FYSCloud.Session.remove("admin");
         FYSCloud.URL.redirect("login.html");
     }
-
-
-
 
 
     let language = FYSCloud.Session.get("language");
@@ -350,7 +367,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             bevestig: {
                 nl: "Bevestig", en: "Confirm"
             },
-            biografie:{
+            biografie: {
                 nl: "Vul hier u biografie in. Klaar? klik dan op de check knop.",
                 en: "Enter your biography here. Finished? then click on the check button."
             },
@@ -378,7 +395,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             opslaan: {
                 nl: "opslaan", en: "save"
             }
-        }, match:{
+        }, match: {
             interesses: {
                 nl: "Interesses", en: "Interests"
             }
@@ -402,54 +419,54 @@ document.addEventListener("DOMContentLoaded", async function () {
             : country.setAttribute("src", "assets/img/english.png");
     });
 
-    document.querySelector("#localizationDynamicClick").addEventListener("click", function () {
-        let template = document.querySelector("#localizationDynamicTemplate").innerHTML;
-
-        let element = FYSCloud.Utils.parseHtml(template)[0];
-
-        document.querySelector(".localizationSubheaderTarget").appendChild(element);
-
-
-        FYSCloud.Localization.translate();
-
-    });
+    // document.querySelector("#localizationDynamicClick").addEventListener("click", function () {
+    //     let template = document.querySelector("#localizationDynamicTemplate").innerHTML;
+    //
+    //     let element = FYSCloud.Utils.parseHtml(template)[0];
+    //
+    //     document.querySelector(".localizationSubheaderTarget").appendChild(element);
+    //
+    //
+    //     FYSCloud.Localization.translate();
+    //
+    // });
 });
 
 function deleteAccount() {
-        alert("U heeft uw account officieel verwijdert. U kunt altijd terugkomen en opnieuw registreren.")
-        let loggedinAccount = FYSCloud.Session.get("userId");
-        if (loggedinAccount) {
-            FYSCloud.API.queryDatabase(
-                "DELETE FROM user WHERE id = ?", [loggedinAccount]
-            ).then(function (deletedData) {
-                FYSCloud.Session.clear("userId");
-                FYSCloud.Session.clear("userName");
-                FYSCloud.Session.clear("userMail");
-                FYSCloud.Session.clear("admin");
-                FYSCloud.URL.redirect("register.html");
-                console.log(deletedData)
+    alert("U heeft uw account officieel verwijdert. U kunt altijd terugkomen en opnieuw registreren.")
+    let loggedinAccount = FYSCloud.Session.get("userId");
+    if (loggedinAccount) {
+        FYSCloud.API.queryDatabase(
+            "DELETE FROM user WHERE id = ?", [loggedinAccount]
+        ).then(function (deletedData) {
+            FYSCloud.Session.clear("userId");
+            FYSCloud.Session.clear("userName");
+            FYSCloud.Session.clear("userMail");
+            FYSCloud.Session.clear("admin");
+            FYSCloud.URL.redirect("register.html");
+            console.log(deletedData)
 
-            }).catch(function (err) {
-                console.log(err);
-            })
-        }
+        }).catch(function (err) {
+            console.log(err);
+        })
+    }
 }
 
 function deleteFriends() {
     let loggedinAccount = FYSCloud.Session.get("userId");
     FYSCloud.API.queryDatabase(
-    "DELETE FROM friends WHERE user_id_me = ? OR user_id_friend = ?", [loggedinAccount, loggedinAccount]
+        "DELETE FROM friends WHERE user_id_me = ? OR user_id_friend = ?", [loggedinAccount, loggedinAccount]
     ).then(function (deleteFriend) {
         console.log(deleteFriend);
     }).catch(reason =>
-    console.log(reason));
+        console.log(reason));
 }
 
 function deleteFriendSends() {
     let loggedinAccount = FYSCloud.Session.get("userId");
     FYSCloud.API.queryDatabase(
         "DELETE FROM friend_request WHERE from_request_id = ? OR to_request_id = ?", [loggedinAccount, loggedinAccount]
-    ).then(function (deleteFriendSend){
+    ).then(function (deleteFriendSend) {
         console.log(deleteFriendSend)
     }).catch(function (err) {
         console.log(err);
