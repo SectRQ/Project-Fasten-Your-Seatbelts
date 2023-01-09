@@ -70,7 +70,7 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         }
     });
-
+/**/
     /**
      kaart uit database halen
      **/
