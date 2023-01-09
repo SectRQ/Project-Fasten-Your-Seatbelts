@@ -182,6 +182,7 @@ function passwordChange() {
             // Guard clauses
             sendEmail(data[0]["special_code"]);
             alert("Bekijk uw mail!");
+            (document.getElementById("overlay").style.display = "none");
         }).catch(function (reason) {
             console.log(reason);
         });

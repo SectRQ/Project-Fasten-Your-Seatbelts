@@ -3,6 +3,10 @@
  * @author Hakan
  */
 
+let RealNeededId = []
+let idF = 0;
+let id1 = 0;
+let offsett = 0;
 let allQuestions = [];
 const ingelogdUserId = FYSCloud.Session.get("userId");
 
@@ -16,7 +20,7 @@ document.addEventListener("DOMContentLoaded", function () {
     close();
     displayEmailLoggedinUser();
 
-    getAllForums();
+    pagination()
     clickAndSearchQuestion();
     // document.querySelector(".voegAanForum").addEventListener('click', insertQuestion);
 
@@ -27,6 +31,28 @@ document.addEventListener("DOMContentLoaded", function () {
     console.log(ingelogdUserId);
 
 })
+
+function pagination() {
+    let volgende = document.querySelector(".nextB")
+    let vorige = document.querySelector(".vorigeB")
+    getAllForums();
+
+    volgende.addEventListener("click", function () {
+        offsett = offsett + 3
+        getAllForums()
+        console.log(offsett)
+    })
+
+    // vorige.addEventListener("click", function () {
+    //     alert("a")
+    //     offsett = offsett - 2
+    //     let idF = id1 + 2;
+    //     console.log(idF)
+    //     getAllForums(idF)
+    //     console.log(offsett)
+    // })
+
+}
 
 /**
  * Klik op voeg vraag en open de overlay
@@ -104,10 +130,12 @@ function insertQuestion() {
             location.reload()
             console.log(data);
         }).catch(function (reason) {
-                console.log(reason)
-            })
+            console.log(reason)
+        })
     })
 }
+
+
 
 /**
  * pak alle gegevens nodig voor de templates in te vullen.
@@ -115,14 +143,15 @@ function insertQuestion() {
  */
 function getAllForums() {
     FYSCloud.API.queryDatabase( // WHERE f.email = ? //d
-        "SELECT f.subject, f.full_name, f.question, f.created_at, f.idforum, u.name,u.last_name, u.profile_picture,u.id FROM forum f INNER JOIN user u ON f.email = u.email ORDER BY created_at DESC LIMIT 4", //d
+        "SELECT f.subject, f.full_name, f.question, f.created_at, f.idforum, u.name,u.last_name, u.profile_picture,u.id FROM forum f INNER JOIN user u ON f.email = u.email ORDER BY created_at DESC LIMIT 3 OFFSET ?",[offsett] //d
         // [inputMail] //d
     ).then(function (userData) {
+        for (let i = 0; i < userData.length; i++) {
+            console.log(userData.length)
+        }
         console.table(userData);
         allQuestions = userData;
         showQuestion(userData);
-
-
     }).catch(function (reason) {
         console.log(reason);
     })
@@ -194,7 +223,7 @@ function clickAndSearchQuestion() {
     let search = document.querySelector(".search");
     search.addEventListener("click", function () {
         console.log("Test")
-            searchQuestion();
+        searchQuestion();
     })
 }
 
@@ -221,6 +250,7 @@ function searchQuestion() {
     }
 
 }
+
 
 
 

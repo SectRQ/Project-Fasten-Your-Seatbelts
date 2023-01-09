@@ -12,11 +12,6 @@
     margin-top: 30px;
 }
 
-.container {
-    margin: 20px;
-    padding: 20px;
-}
-
 .subforum-title {
     background-color: lightblue;
     padding: 5px;
@@ -241,6 +236,21 @@ pagination
     background-color: lightblue;
     display: flex;
     justify-content: center;
+}
+
+.buttons {
+    text-align: center;
+}
+
+.nextB {
+    padding: 10px;
+    background-color: #5FA8D3;
+}
+
+.vorigeB {
+    padding: 10px;
+    background-color: #5FA8D3;
+    margin-right: 3px;
 }
 
 
