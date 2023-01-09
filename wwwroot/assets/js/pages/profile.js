@@ -23,6 +23,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Gegevens update
     document.querySelector("#button-change").addEventListener("click", function () {
+        FYSCloud.API.queryDatabase("SELECT birth FROM user WHERE id=?",[userId])
+            .then(function (data){
+                const user = data[0];
+                const date = new Date(user["birth"]);
+                const today = new Date();
+                const yearOld = today.getFullYear() - date.getFullYear();
+                name.innerHTML = nameChange.value + " " + lastNameChange.value + ", " + `${yearOld}`;
+                provincie.innerHTML = provincieInput.value;
+                email.innerHTML = emailChange.value;
+            })
+
+
         FYSCloud.API.queryDatabase("UPDATE user SET name =?, last_name =?, birth =?, email =?, state =? WHERE id =?",
             [nameChange.value, lastNameChange.value, ageChange.value, emailChange.value, provincieInput.value, userId])
             .then(function (data) {
@@ -33,13 +45,12 @@ document.addEventListener("DOMContentLoaded", function () {
         })
     })
     // gegevens van te voren in input van user
-    FYSCloud.API.queryDatabase("SELECT name, last_name, birth, email, state FROM user WHERE id=?", [userId])
+    FYSCloud.API.queryDatabase("SELECT name, last_name, email, state FROM user WHERE id=?", [userId])
         .then(function (data) {
             console.log(data);
             const user = data[0]
-            nameChange.value = user["name"]
-            lastNameChange.value = user["last_name"]
-            ageChange.value = user["birth"]
+            nameChange.value = user["name"];
+            lastNameChange.value = user["last_name"];
             for (let i = 0; i < provincieInput.options.length; i++) {
                 if (user["state"] === provincieInput.options[i].text) {
                     provincieInput.options[i].setAttribute("selected", true);
@@ -197,17 +208,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
     })
     FYSCloud.API
-        .queryDatabase("SELECT id, birth, name, profile_picture, last_name,TIMESTAMPDIFF(YEAR, birth, CURRENT_DATE()) AS age FROM user INNER JOIN friend_request ON id = from_request_id WHERE to_request_id = ?", [userId])
+        .queryDatabase("SELECT id, birth, name, profile_picture, last_name FROM user INNER JOIN friend_request ON id = from_request_id WHERE to_request_id = ?", [userId])
         .then(function (data) {
             for (let i = 0; i < data.length; i++) {
                 const user = data[i];
-
+                const date = new Date(user["birth"]);
+                const today = new Date();
+                const yearOld = today.getFullYear() - date.getFullYear();
                 FYSCloud.Utils.fetchAndParseHtml("assets/templates/verzoekenTemplate.html")
                     .then(function (data2) {
                         const verzoek = data2[0];
                         verzoek.querySelector("#verzoekImage").src = user["profile_picture"];
                         verzoek.querySelector("#verzoekNaam").innerHTML = user["name"] + " " + user["last_name"];
-                        verzoek.querySelector(".smallcard-font").innerHTML = user["age"] + " " + "jaar";
+                        verzoek.querySelector(".smallcard-font").innerHTML = `${yearOld}` + " " + "jaar";
                         verzoek.querySelector("#verzoekImage").addEventListener("click", function () {
                             FYSCloud.URL.redirect("profiel_match.html", {
                                 id: user.id
@@ -251,16 +264,19 @@ document.addEventListener("DOMContentLoaded", function () {
         }).catch(function (reason) {
         console.log(reason)
     })
-    FYSCloud.API.queryDatabase("SELECT id, birth, name, profile_picture, last_name,TIMESTAMPDIFF(YEAR, birth, CURRENT_DATE()) AS age FROM user INNER JOIN friends ON id = user_id_friend WHERE user_id_me = ?", [userId])
+    FYSCloud.API.queryDatabase("SELECT id, birth, name, profile_picture, last_name FROM user INNER JOIN friends ON id = user_id_friend WHERE user_id_me = ?", [userId])
         .then(function (data) {
             for (let i = 0; i < data.length; i++) {
                 const user = data[i]
                 FYSCloud.Utils.fetchAndParseHtml("assets/templates/vriendenTemplate.html")
                     .then(function (data3) {
                         const vriend = data3[0];
+                        const date = new Date(user["birth"]);
+                        const today = new Date();
+                        const yearOld = today.getFullYear() - date.getFullYear();
                         vriend.querySelector("#vriendImage").src = user["profile_picture"];
                         vriend.querySelector("#vriendNaam").innerHTML = user["name"] + " " + user["last_name"];
-                        vriend.querySelector(".smallcard-font").innerHTML = user["age"] + " " + "jaar";
+                        vriend.querySelector(".smallcard-font").innerHTML = `${yearOld}` + " " + "jaar";
                         document.querySelector("#modalFriends").appendChild(vriend)
 
                         const profielInzien = vriend.querySelector("#profielInzien");
@@ -293,32 +309,40 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         })
     FYSCloud.API
-        .queryDatabase("SELECT birth, name, profile_picture, last_name, state, email, bio, interest_one, interest_two, interest_three, privacy, TIMESTAMPDIFF(YEAR, birth, CURRENT_DATE()) AS age FROM user WHERE id =?", [userId])
+        .queryDatabase("SELECT birth, name, profile_picture, last_name, state, email, bio, interest_one, interest_two, interest_three, privacy FROM user WHERE id =?", [userId])
         .then(function (data) {
             const user = data[0];
+            const date = new Date(user["birth"]);
+            const today = new Date();
+            const yearOld = today.getFullYear() - date.getFullYear();
             let dateString = user["birth"].split('T')
+
             ageChange.value = dateString[0]
-            name.innerHTML = user["name"] + " " + user["last_name"] + ", " + user["age"];
+            name.innerHTML = user["name"] + " " + user["last_name"] + ", " + `${yearOld}`;
             provincie.innerHTML = user["state"]
             email.innerHTML = user["email"]
             biografie.innerHTML = user["bio"]
             uploadedImage.src = user["profile_picture"]
+
+            selectOne.options[0].setAttribute("selected", true);
             for (let i = 0; i < selectOne.options.length; i++) {
                 if (user["interest_one"] === selectOne.options[i].text) {
                     selectOne.options[i].setAttribute("selected", true);
-                    selectOne.options[0].removeAttribute("selected")
+                    selectOne.options[0].remove();
                 }
             }
+            selectTwo.options[0].setAttribute("selected", true);
             for (let i = 0; i < selectTwo.options.length; i++) {
                 if (user["interest_two"] === selectTwo.options[i].text) {
                     selectTwo.options[i].setAttribute("selected", true);
-                    selectOne.options[0].removeAttribute("selected")
+                    selectTwo.options[0].remove()
                 }
             }
+            selectThree.options[0].setAttribute("selected", true);
             for (let i = 0; i < selectThree.options.length; i++) {
                 if (user["interest_three"] === selectThree.options[i].text) {
                     selectThree.options[i].setAttribute("selected", true);
-                    selectOne.options[0].removeAttribute("selected")
+                    selectThree.options[0].remove()
                 }
             }
             if (user["privacy"] === 2){

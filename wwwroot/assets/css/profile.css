@@ -181,7 +181,7 @@ input {                         /* css voor binnenkant van inputs */
     resize: none;
 }
 .bio {                            /* de biografie */
-    position: relative; right: 10px; bottom: 35%;
+    position: relative; right: 10px; bottom: 35.5%;
     background-color: #5FA8D3;
     z-index: 1;
     box-shadow: 0 0 5px;
@@ -297,7 +297,7 @@ hr {
     cursor: pointer;
 }
 .bio-icon {
-    position: relative; left: -10px; bottom: 33%;
+    position: relative; left: -10px; bottom: 33.5%;
     z-index: 2;
     width: 60px;
     height: 66px;
