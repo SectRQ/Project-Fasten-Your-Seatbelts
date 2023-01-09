@@ -312,19 +312,25 @@ document.addEventListener("DOMContentLoaded", function () {
             for (let i = 0; i < selectTwo.options.length; i++) {
                 if (user["interest_two"] === selectTwo.options[i].text) {
                     selectTwo.options[i].setAttribute("selected", true);
+                    selectOne.options[0].removeAttribute("selected")
                 }
             }
             for (let i = 0; i < selectThree.options.length; i++) {
                 if (user["interest_three"] === selectThree.options[i].text) {
                     selectThree.options[i].setAttribute("selected", true);
+                    selectOne.options[0].removeAttribute("selected")
                 }
             }
             if (user["privacy"] === 2){
-                document.querySelector("#radio01").setAttribute("checked", "checked")
+                document.querySelector("#radio01").setAttribute("checked", "checked");
+                document.querySelector("#radio02").removeAttribute("checked");
+            } else if (user["privacy"] === 0){
+                document.querySelector("#radio02").setAttribute("checked", "checked");
+                document.querySelector("#radio01").removeAttribute("checked");
             }
-            if (user["privacy"] === 0){
-                document.querySelector("#radio02").setAttribute("checked", "checked")
-            }
+            console.log(user["privacy"])
+
+
             console.log(data);
         }).catch(function (reason) {
         console.log(reason);
@@ -391,7 +397,7 @@ function allModals(){
         document.body.style.overflowY = "auto";
     })
     yesButton.addEventListener("change", function (){
-        FYSCloud.API.queryDatabase("UPDATE user SET privacy = 2 WHERE id=?",[FYSCloud.Session.get("userId")] )
+        FYSCloud.API.queryDatabase("UPDATE user SET privacy = 2 WHERE id=?",[FYSCloud.Session.get("userId")])
             .then(function (data){
                 console.log(data)
             }).catch(function (reason){
@@ -399,7 +405,7 @@ function allModals(){
         })
     })
     noButton.addEventListener("change", function (){
-        FYSCloud.API.queryDatabase("UPDATE user SET privacy = 0 WHERE id=?",[FYSCloud.Session.get("userId")])
+        FYSCloud.API.queryDatabase("UPDATE user SET privacy = 0  WHERE id=?",[FYSCloud.Session.get("userId")])
             .then(function (data){
                 console.log(data)
             }).catch(function (reason){

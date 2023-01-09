@@ -446,10 +446,10 @@ input[type=radio] {
 }
 
 input[type=radio]:checked + label {
-    background: #1586AE;
-    color: white !important;
+    background: #5FA8D3;
+    color: white;
     text-indent: 20px;
-    border-color: #1586AE !important;
+    border-color: #5FA8D3;
 }
 input[type=radio]:checked + label:before {
     right: calc(100% - 40%);
@@ -459,7 +459,7 @@ input[type=radio] + label {
     font-size: 18px;
     height: 40px;
     width: 100px;
-    border: 2px solid #1586AE;
+    border: 2px solid #5FA8D3;
     display: inline-block;
     border-radius: 5px;
     text-align: center;
@@ -479,7 +479,7 @@ input[type=radio] + label:before {
     position: absolute;
     right: 2px;
     top: 2px;
-    background: #1586AE;
+    background: #5FA8D3;
     border-radius: 3px;
     text-indent: 0;
     font-family: "FontAwesome", serif;
