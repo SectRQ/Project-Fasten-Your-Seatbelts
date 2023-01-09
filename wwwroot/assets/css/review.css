@@ -141,6 +141,10 @@ create the star
 }
 
 .btnSubmit {
+    cursor: pointer;
+    color: whitesmoke;
+    font-size: 25px;
+    background: #0071c2;
     margin-left: 100px;
     position: center;
     width: 1000px;

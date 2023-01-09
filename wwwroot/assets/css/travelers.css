@@ -129,7 +129,7 @@
     border: 0;
     font-size: 16px;
     line-height: 24px;
-    margin: 60px 10px 50px 0;
+    margin: 50px 10px 50px 0;
 
 }
 
@@ -221,7 +221,10 @@ input[type=text] {
     padding: 10px;
 }
 
-
+.Introduction{
+    font-family: "Noto Sans KR";
+}
+/*
 h4 {
     font-size: 25px;
 }
@@ -233,7 +236,7 @@ p {
 
 h6 {
     font-family: "Noto Sans KR";
-}
+}*/
 
 /*Introducite van de mensen*/
 .Introduction {
@@ -290,7 +293,7 @@ h6 {
     border: 0;
     font-size: 16px;
     line-height: 24px;
-    margin: 60px 10px 50px 0;
+    margin: 50px 10px 50px 0;
 
 }
 
