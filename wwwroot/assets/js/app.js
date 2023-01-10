@@ -81,6 +81,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                         a.setAttribute("data-translate", "header.admin_page");
                         a.className = "link contact";
                         a.setAttribute("href", "admin.html");
+                        document.querySelector(".profileSee").remove();
                         li.appendChild(a);
                         navbarlinks.appendChild(li);
                     }

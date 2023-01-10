@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     FYSCloud.API.queryDatabase(
-        "SELECT name, last_name, state, profile_picture FROM user ORDER BY created_at DESC LIMIT 4"
+        "SELECT name, last_name, state, profile_picture FROM user WHERE admin != 1 ORDER BY created_at DESC LIMIT 4"
     ).then(function (data) {
         data.forEach(element => {
             handleData(element, 2);

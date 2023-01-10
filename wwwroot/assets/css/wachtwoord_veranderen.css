@@ -13,6 +13,8 @@
     height: 40px;
     width: 400px;
     margin-bottom: 30px;
+    position: relative;
+    right: 4px;
 }
 
 .emailRepeater {
@@ -41,13 +43,24 @@ body{
 }
 
 .bi-eye-slash {
-    right: 1%;
-    top: 1%;
+    position: absolute;
+    right: 4%;
+    top: 16%;
     cursor: pointer;
     color: black;
 }
 
 .password-container-Change {
     position: relative;
+    width: 400px;
+    margin: auto;
 }
+
+.eye-icon {
+    position: absolute;
+    right: 3%;
+    top: 15%;
+}
+
+
 
