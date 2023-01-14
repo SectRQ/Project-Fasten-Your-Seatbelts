@@ -44,7 +44,7 @@ function changePasswoord() {
 
 
         FYSCloud.API.queryDatabase(
-            "SELECT * FROM User WHERE email = ? and special_code = ?",
+            "SELECT email, password, special_code FROM User WHERE email = ? and special_code = ?",
             [mail, specialCode]
         ).then(function (data) {
             if (data.length > 1) {
@@ -63,10 +63,9 @@ function changePasswoord() {
             ).then(function (data) {
                 alert("Uw wachtwoord is succesvol veranderd!")
                 console.log(data);
-            })
-                .catch(function (reason) {
-                    console.log(reason);
-                });
+            }).catch(function (reason) {
+                console.log(reason);
+            });
             FYSCloud.URL.redirect("login.html");
         }).catch(function (reason) {
             console.log(reason);

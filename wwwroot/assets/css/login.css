@@ -257,15 +257,24 @@ hr {
     }
 
     h1 {
+        front-size: 1em;
+    }
+
+    button {
+        max-width: 100%;
+    }
+}
+
+@media  (max-width: 1000px) {
+    article {
+        flex-direction: row;
+    }
+
+    h1 {
         front-size: 1.5em;
     }
 
-}
-
-[data-translate] {
-    visibility: hidden;
-}
-
-[data-translate][translated] {
-    visibility: visible;
+    button {
+        max-width: 100%;
+    }
 }

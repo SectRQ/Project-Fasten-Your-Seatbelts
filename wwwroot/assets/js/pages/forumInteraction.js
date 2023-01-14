@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", function () {
  * @param matchId
  */
 function matchQuestion(matchId) {
-    // innerjoin pakt alles wat ik nodig heb en inner joinnt op  de email van de forum gelijk is aan de email van de
+    // innerjoin pakt alles wat ik nodig heb en inner joinnt op de email van het forum gelijk is aan de email van de
     // user. Hij doet dit waar de idforum gelijk is aan de id van de url redirect waardoor je alleen de vraag ziet van
     // de geklikte vraag en geen ander.
     FYSCloud.API.queryDatabase("SELECT f.subject, f.full_name, f.question, f.created_at, u.name,u.last_name, u.profile_picture,u.id FROM forum f INNER JOIN user u ON f.email = u.email WHERE idforum=?", [matchId])
@@ -104,18 +104,14 @@ function insertAnswer(question) {
         alert("Succuesvol uw antwoord geplaatst.")
         document.getElementById("overlayForum").style.display = "none";
 
-
-
-        // question is de geselecteerd vraag van de template  en komt  van de database
+        // question is de geselecteerd vraag van de template en komt van de database
         FYSCloud.API.queryDatabase(
             "INSERT INTO forum_answer (email,answer,answeredQuestion, answeredQuestionId) VALUES (?, ?, ?, ?)",
             [emailInput, antwoord, question, matchId]
         ).then(function (data){
             console.log(data);
-
             // refresh de page waardoor meteen de vraag te zien komt.
             location.reload()
-
         }).catch(function (err){
             console.log(err);
         })
@@ -133,20 +129,11 @@ function getAllAnswers() {
     // is gelijk aan match id dus laat alleen die data zien waar de geantwoord id is gelijk aan de id van de pagina
     // en van  de beantwoorde vraag dus.
     FYSCloud.API.queryDatabase( // WHERE f.email = ? //d
-        `SELECT  f.answer, f.created_at, f.idForum_answer, f.answeredQuestionId, u.name,u.last_name, u.profile_picture,u.id, v.subject FROM forum_answer f INNER JOIN user u ON f.email = u.email INNER JOIN forum v ON v.idforum = f.answeredQuestionId WHERE f.answeredQuestionId = ? ORDER BY created_at DESC`, [matchId]
+        `SELECT  f.answer, f.created_at, u.name,u.last_name, u.profile_picture, v.subject FROM forum_answer f INNER JOIN user u ON f.email = u.email INNER JOIN forum v ON v.idforum = f.answeredQuestionId WHERE f.answeredQuestionId = ? ORDER BY created_at DESC`, [matchId]
     ).then(function (data){
         console.log(data)
+        // in parameter zetten de date die ik selecteer
         showAnswers(data)
-        // let neededID = data[0];
-        // needed ID is de id van welk vraag is beantwoord.
-        // neededID = neededID["answeredQuestionId"]
-        // console.log(neededID)
-        // if (neededID === matchId) {
-        //     console.log(neededID)
-        //     showAnswers(data);
-        // } else {
-        //
-        // }
     }).catch(function (err){
         console.log(err)
     })
@@ -157,7 +144,6 @@ function showAnswers(answers) {
     for (let i = 0; i < answers.length; i++) {
         const selectedAnswer = answers[i];
 
-            // console.log(selectedAnswer["v.question"][matchId])
             let date = selectedAnswer["created_at"].split('T');
 
             FYSCloud.Utils.fetchAndParseHtml("assets/templates/forumAnswerTemplate.html")
@@ -172,6 +158,7 @@ function showAnswers(answers) {
                     answer.querySelector(".imageForum").src = selectedAnswer["profile_picture"];
 
                     answer.querySelector(".seeProfile").addEventListener("click", function (){
+                        // als de id van de select overeenkomt met de get id ga naar je eigen profiel
                         if (selectedAnswer.id == ingelogdUserId) {
                             FYSCloud.URL.redirect("profile.html",
                                 {
@@ -186,8 +173,8 @@ function showAnswers(answers) {
                                 })
                         }
                     })
+                    // class pakken waar ik de templates in wil uiten.
                         document.querySelector(".antwoorden").appendChild(answer);
-
                 }).catch(function (err) {
                 console.log(err)
             })
@@ -195,7 +182,7 @@ function showAnswers(answers) {
 }
 
 /**
- * als je klikt op zoek dan voer ie de zoek functie uit.
+ * als je klikt op zoek dan voer je de zoek functie uit.
  * @see search result.
  */
 function clickAndSearchQuestion() {
@@ -215,7 +202,6 @@ function searchPerson() {
     let searchValue = document.querySelector(".searchBarForum").value;
 
     searchValue = searchValue.toLowerCase();
-    console.log()
 
     if (!searchValue) {
         return  alert("U heeft niks ingevuld.")
@@ -232,9 +218,13 @@ function searchPerson() {
     }
 }
 
+/**
+ * Telt de aantal antwoorden op een vraag
+ */
 function selectAmountAnswers() {
-    FYSCloud.API.queryDatabase( // WHERE f.email = ? //d
-        `SELECT COUNT(answeredQuestionId) FROM FORUM_ANSWER WHERE answeredQuestionId = ?`, [matchId]
+    FYSCloud.API.queryDatabase(
+        // tel alle id die gelijk zijn aan answeredquestionId. Je telt zo alleen de antwoorden van de beatnwoordde vraag
+        `SELECT COUNT(answeredQuestionId) FROM Forum_answer WHERE answeredQuestionId = ?`, [matchId]
     ). then(function (amountAnswer) {
         console.log(amountAnswer)
         showAmountAnswers(amountAnswer);
@@ -243,14 +233,15 @@ function selectAmountAnswers() {
     })
 }
 
+/**
+ *
+ * @param amount antwoorden zien in de pagina
+ */
 function showAmountAnswers(amount) {
 
     for (let i = 0; i < amount.length; i++) {
         const amountAnswerData = amount[i];
         console.log(amountAnswerData)
-
-        // console.log(selectedAnswer["v.question"][matchId])
-
         FYSCloud.Utils.fetchAndParseHtml("assets/templates/countAnswersTemplate.html")
             .then(function (amountAnswer) {
                 const answer = amountAnswer[0];

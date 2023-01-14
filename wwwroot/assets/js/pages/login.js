@@ -22,7 +22,6 @@ function otherPage() {
  * Login doen. als je geen account hebt niet in loggen. wel account inloggen.
  * @param user login
  */
-
 function loginProcedure() {
     document.querySelector("#aanmelden").addEventListener('click',
         async function (e) {
@@ -50,7 +49,7 @@ function loginProcedure() {
 
             // data pakken van user en als de email en password ni overeenkomt dan alert geven.
             FYSCloud.API.queryDatabase(
-                "SELECT * FROM user WHERE email = ? and password = MD5(?)",
+                "SELECT email, id, name, last_name, admin FROM user WHERE email = ? and password = MD5(?)",
                 [mail, wachtwoord]
             ).then(function (data) {
                 console.log(data);
@@ -93,9 +92,9 @@ function loginProcedure() {
                         }
                     ],
                     subject: "RE: Nieuwe login!",
-                    html: `<h3>Beste `+ data.name + `,<br>Er is een nieuw login op uw account!, was u dit niet? Verander meteen
- uw account via deze link <a href="https://is106-4.fys.cloud/login.html">
-LINK</a> en dan 'Wachtwoord vergeten.'<br>Namens, CorWithMe</h3>`,
+                    html: `<h3>Beste ` + data.name + `,<br>Er is een nieuw login op uw account!, was u dit niet? Verander
+ meteen uw account via deze link <a href="https://is106-4.fys.cloud/login.html">LINK</a> en dan 'Wachtwoord vergeten.'
+ <br>Namens, CorWithMe</h3>`,
                 }).then(function (data) {
                     console.log(data);
                 }).catch(function (err) {
@@ -108,8 +107,8 @@ LINK</a> en dan 'Wachtwoord vergeten.'<br>Namens, CorWithMe</h3>`,
 }
 
 /**
- * Hij veranderd type wachtwoord naar text als je x waardoor je de wachtwoord wel kan zien.
- * @param wachtwoord
+ *
+ * @param wachtwoord Je ziet de wachtwoord
  */
 function eyePassword() {
 //Hij pakt hier de placeholder waar je de wachtwoord invoert en het oog icoon
@@ -147,8 +146,9 @@ function off() {
 }
 
 /**
- * Je kan je wachtwoord veranderen. Je krijgt een mail en gaat naar een ander page
- * @param passwordChange
+ * Je krijgt een mail en gaat naar een ander page
+ *
+ * @param passwordChange Je kan je wachtwoord veranderen.
  */
 
 function passwordChange() {
@@ -190,8 +190,8 @@ function passwordChange() {
 }
 
 /**
- * Je krijgt een mail met je speciale code binnen.
- * @param specialCode
+ * Je krijgt een mail om wachtwoord te veranderen.
+ * @param specialCode krijg je om wachtwoord te veranderen.
  */
 function sendEmail(specialCode) {
     let passwordChangeMail = document.getElementById('mailForget').value;
@@ -203,7 +203,7 @@ function sendEmail(specialCode) {
         },
         to: [
             {
-                name: name,
+                name: "Gebruiker",
                 address: passwordChangeMail,
             }
         ],
@@ -212,7 +212,7 @@ function sendEmail(specialCode) {
  Dit kan gemakkelijk door op de link te klikken
  <a href="https://is106-4.fys.cloud/wachtwoord_veranderen.html">
 LINK</a>. En dan uw email, speciale code en uw nieuw wachtwoord invullen. Jouw speciale code is:` + specialCode +
-`<br>Namens, CorWithMe</h3>`,
+            `<br>Namens, CorWithMe</h3>`,
     }).then(function (data) {
         console.log(data);
     }).catch(function (err) {
