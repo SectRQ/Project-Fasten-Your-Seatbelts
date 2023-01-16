@@ -1,3 +1,8 @@
+/**
+ * de js van login page
+ * @author Hakan
+ */
+
 document.addEventListener("DOMContentLoaded", function () {
     otherPage();
     on();

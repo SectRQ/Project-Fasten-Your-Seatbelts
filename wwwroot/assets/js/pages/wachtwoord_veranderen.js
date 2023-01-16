@@ -1,3 +1,9 @@
+/**
+ * de js van passwordChange page
+ * @author Hakan
+ */
+
+//32
 document.addEventListener("DOMContentLoaded", function () {
     seePassword();
     changePasswoord();

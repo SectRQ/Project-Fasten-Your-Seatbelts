@@ -3,26 +3,18 @@
  * @author Hakan
  */
 
-let RealNeededId = []
-let idF = 0;
-let id1 = 0;
+//122
 let offsett = 0;
 let allQuestions = [];
 const ingelogdUserId = FYSCloud.Session.get("userId");
-
-// FYSCloud.API.queryDatabase(
-//     "SELECT FROM forum name WHERE id ",
-//     [inputMail, ingelogdUserName, subject, question])
 
 document.addEventListener("DOMContentLoaded", function () {
     insertQuestion();
     open();
     close();
     displayEmailLoggedinUser();
-
     pagination()
     clickAndSearchQuestion();
-    // document.querySelector(".voegAanForum").addEventListener('click', insertQuestion);
 
     let ingelogdUserName = FYSCloud.Session.get("userName");
     console.log(ingelogdUserName);
@@ -33,9 +25,9 @@ document.addEventListener("DOMContentLoaded", function () {
 })
 
 function pagination() {
-    let volgende = document.querySelector(".nextB")
     getAllForums();
 
+    let volgende = document.querySelector(".nextB")
     volgende.addEventListener("click", function () {
         offsett = offsett + 2
         getAllForums()
@@ -127,8 +119,8 @@ function insertQuestion() {
  * @see benodigde data
  */
 function getAllForums() {
-    FYSCloud.API.queryDatabase( // WHERE f.email = ? //d
-        "SELECT f.subject, f.full_name, f.question, f.created_at, f.idforum, u.name,u.last_name, u.profile_picture,u.id FROM forum f INNER JOIN user u ON f.email = u.email ORDER BY created_at DESC LIMIT 2 OFFSET ?",[offsett] //d
+    FYSCloud.API.queryDatabase(
+        "SELECT f.subject, f.full_name, f.question, f.created_at, f.idforum, u.name,u.last_name, u.profile_picture,u.id FROM forum f INNER JOIN user u ON f.email = u.email ORDER BY created_at DESC LIMIT 2 OFFSET ?",[offsett]
         // [inputMail] //d
     ).then(function (userData) {
         console.table(userData);

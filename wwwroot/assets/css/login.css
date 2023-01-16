@@ -2,7 +2,9 @@
     margin: 75px 150px 150px 0;
 }
 
-/*33, 91
+/* 91
+110 90
+ */
 
 /*Place holder style gegeven*/
 .placeHolerMail {
@@ -90,7 +92,6 @@ heel het blokje van de login
 .inlogPage {
     display: flex;
     justify-content: space-evenly;
-    flex-shrink: 1;
 }
 
 /*Lijn tussen aanmelden en eronder stylen*/

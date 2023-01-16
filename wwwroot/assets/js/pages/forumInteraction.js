@@ -1,3 +1,8 @@
+/**
+ * de js van forumInteraction page
+ * @author Hakan
+ */
+
 const ingelogdUserId = FYSCloud.Session.get("userId");
 const matchId = FYSCloud.URL.queryString("idforum");
 
@@ -40,6 +45,7 @@ function matchQuestion(matchId) {
                                 {
                                     id: selectedUserData.id
                                 })
+                            // als niet ingelogd dan alert
                         } else if (!ingelogdUserId) {
                             return alert("U moet inloggen om profielen in te zien.")
                         } else {
@@ -132,7 +138,7 @@ function getAllAnswers() {
         `SELECT  f.answer, f.created_at, u.name,u.last_name, u.profile_picture, v.subject FROM forum_answer f INNER JOIN user u ON f.email = u.email INNER JOIN forum v ON v.idforum = f.answeredQuestionId WHERE f.answeredQuestionId = ? ORDER BY created_at DESC`, [matchId]
     ).then(function (data){
         console.log(data)
-        // in parameter zetten de date die ik selecteer
+        // in parameter zetten de data die ik selecteer
         showAnswers(data)
     }).catch(function (err){
         console.log(err)
