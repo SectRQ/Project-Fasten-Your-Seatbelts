@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", function () {
     myDiv.appendChild(button);
 
 
-    /** submit button als je niet bent ingelogd zien zie je dat niet*/
+    /** submit button als je niet bent ingelogd zie je dat niet*/
     const btnSubmit = document.querySelector('.btnSubmit');
     let email = document.querySelector('.emailReview');
     email.value = FYSCloud.Session.get("userMail");
@@ -42,7 +42,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         /**gevraagde data inserten*/
         FYSCloud.API.queryDatabase(
-            "INSERT INTO revieww (email, reviewtext, nameOfUser,stars) VALUES (?,?,?,?)", [email, reviewtext, user, outputStars]
+            "INSERT INTO revieww (email, reviewtext, nameOfUser,stars) VALUES (?,?,?,?)",
+            [email, reviewtext, user, outputStars]
         ).then(function (data) {
             data.forEach(element => {
                 createcards(element);
@@ -54,7 +55,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     /**Inner join gebruikt om data van de ingevoerde mail te krijgen*/
     FYSCloud.API.queryDatabase(
-        "SELECT a.email,a.reviewtext,a.nameOfUser,a.stars,created,s.name,s.profile_picture FROM revieww a INNER JOIN user s ON a.email=s.email ORDER BY created DESC LIMIT 12",
+        "SELECT review.email,review.reviewtext,review.nameOfUser,review.stars,created,user.name,user.profile_picture\
+        FROM revieww review INNER JOIN user user ON review.email=user.email ORDER BY created DESC LIMIT 12",
     ).then(function (data) {
         data.forEach(element => {
             createcards(element);
@@ -62,7 +64,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }).catch(function (reason) {
         console.log(reason);
     });
-
 
     /**Bij modal sterren laten zien en werkend krijgen*/
     (function () {
@@ -99,7 +100,6 @@ document.addEventListener("DOMContentLoaded", function () {
                     //increment current index
                     ++succ;
                 }
-
             })//end of click event
             i++;
         }//end of while loop

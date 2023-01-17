@@ -1,7 +1,4 @@
 const arrayOfInteresses = [];
-/*
-let offset = 6;
-*/
 
 /** overlay gecreerd*/
 function notify(type, message) {
@@ -33,9 +30,6 @@ function notifySuccess() {
  * Dom aangemaakt
  * */
 document.addEventListener("DOMContentLoaded", function () {
-  /*  let btnPrev = document.querySelector('.prev')
-    let btnNext = document.querySelector('.next');*/
-    getInitialUsers();
 
     /**
      * zorgen dat als je niks invult in searchbar je een alert krijgt
@@ -76,7 +70,6 @@ document.addEventListener("DOMContentLoaded", function () {
     /**
      kaart uit database halen
      **/
-    function getInitialUsers() {
         FYSCloud.API.queryDatabase(
             "SELECT * FROM user WHERE admin=0 AND privacy=2;"
         ).then(function (data) {
@@ -87,34 +80,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }).catch(function (reason) {
             console.log(reason);
         });
-    }
-
-    /*btnNext.addEventListener("click", function () {
-        // Make sure that there will always be at least 6 users
-        offset += 3;
-        offsetNext();
-    })
-
-    btnPrev.addEventListener("click", function () {
-        // Make sure that there will always be at least 6 users
-        if (offset >= 9) {
-            offset -= 3;
-        }
-        offsetNext();
-    })*/
-
-   /* function offsetNext() {
-        FYSCloud.API.queryDatabase(
-            "SELECT * FROM user WHERE admin=0 AND privacy=2 ORDER BY id DESC LIMIT ?", [offset]
-        ).then(function (data) {
-            document.querySelector(".grid-container").innerHTML = "";
-            data.forEach(element => {
-                createTraveler(element);
-            });
-        }).catch(function (reason) {
-            console.log(reason);
-        });
-    }*/
 
     /**checkbox interesses uit database halen*/
     FYSCloud.API.queryDatabase(
@@ -231,8 +196,8 @@ document.addEventListener("DOMContentLoaded", function () {
             .then(function (xhtml) {
                 const template = xhtml[0];
 
-                const at = template.querySelector(".interestText").innerHTML = data1["name"];
-                template.querySelector(".unchekcedcheckbox").value = at;
+                const interestText = template.querySelector(".interestText").innerHTML = data1["name"];
+                template.querySelector(".unchekcedcheckbox").value = interestText;
                 document.querySelector(".checkboxAlle").appendChild(template);
                 template.addEventListener("click", (e) => {
                     arrayOfInteresses.push(data1['name']);
@@ -253,15 +218,15 @@ document.addEventListener("DOMContentLoaded", function () {
                 values.push(checkbox.value);
             });
 
-            let xs = document.getElementsByClassName('card');
+            let card = document.getElementsByClassName('card');
 
-            for (i = 0; i < xs.length; i++) {
-                let interest = xs[i].getElementsByClassName('Introduction')[0];
+            for (i = 0; i < card.length; i++) {
+                let interest = card[i].getElementsByClassName('Introduction')[0];
                 if (!interest) continue;
                 if (!interest.innerHTML.includes(values)) {
-                    xs[i].style.display = "none";
+                    card[i].style.display = "none";
                 } else {
-                    xs[i].style.display = "block";
+                    card[i].style.display = "block";
                 }
             }
         });
@@ -276,14 +241,14 @@ document.addEventListener("DOMContentLoaded", function () {
         input = input.toLowerCase();
 
 
-        let x = document.getElementsByClassName('card');
+        let cardForNames = document.getElementsByClassName('card');
 
-        for (i = 0; i < x.length; i++) {
-            if (!x[i].innerHTML.toLowerCase().includes(input)) {
-                x[i].style.display = "none";
+        for (i = 0; i < cardForNames.length; i++) {
+            if (!cardForNames[i].innerHTML.toLowerCase().includes(input)) {
+                cardForNames[i].style.display = "none";
 
             } else {
-                x[i].style.display = "block";
+                cardForNames[i].style.display = "block";
             }
         }
     }

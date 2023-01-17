@@ -56,7 +56,6 @@
 }
 
 .option {
-
     padding-bottom: 5px;
     display: block;
     position: relative;
@@ -112,12 +111,11 @@
 .card-container {
     padding: 10px;
 }
-
+/*Card container*/
 .grid-container {
     grid-template-columns:auto auto auto;
     grid-gap: 10px;
 }
-
 
 /*Buttons*/
 .btn-profile {
@@ -130,9 +128,7 @@
     font-size: 16px;
     line-height: 24px;
     margin: 50px 10px 50px 0;
-
 }
-
 
 .btn-profile span {
     cursor: pointer;
@@ -164,49 +160,6 @@
     right: 0;
 }
 
-/*
-
-.btn-profile1 {
-
-    display: flex;
-    background: #0071c2;
-    border-radius: 100px;
-    padding: 10px 14px;
-    color: #fff;
-    border: 0;
-    font-size: 16px;
-    line-height: 24px;
-    margin: 75px 10px 50px 0;
-
-}
-
-.btn-profile1 span {
-    cursor: pointer;
-    display: inline-block;
-    position: relative;
-    transition: 0.5s;
-}
-
-.btn-profile1 span:after {
-    content: '\00bb';
-    position: absolute;
-    opacity: 0;
-    top: 0;
-    right: -20px;
-    transition: 0.6s;
-}
-
-.btn-profile1:hover span {
-    padding-right: 15px;
-}
-
-.btn-profile1:hover span:after {
-    opacity: 1;
-    right: 0;
-}
-*/
-
-
 .card-container img {
     margin-right: 5px;
 }
@@ -224,19 +177,6 @@ input[type=text] {
 .Introduction{
     font-family: "Noto Sans KR";
 }
-/*
-h4 {
-    font-size: 25px;
-}
-
-p {
-    font-family: "Noto Sans KR";
-
-}
-
-h6 {
-    font-family: "Noto Sans KR";
-}*/
 
 /*Introducite van de mensen*/
 .Introduction {
@@ -343,38 +283,6 @@ iconen onder elkaar zetten
     visibility: visible;
 }
 
-/*
-
-.btn-cancel {
-    width: 65%;
-    background: #0071C2;
-    color: black;
-    padding: 10px;
-    margin-left: 5px;
-    font-size: 150%;
-}
-
-.btn-cancel:hover {
-
-
-    text-shadow: 0px 0px 6px rgba(255, 255, 255, 1);
-    -webkit-box-shadow: 0px 5px 4px -10px rgba(0, 0, 0, 0.57);
-    -moz-box-shadow: 0px 5px 4px -10px rgba(0, 0, 0, 0.57);
-    transition: all 0.4s ease 0s;
-}
-
-
-.btn-cancel:active {
-    transform: scale(0.98);
-    box-shadow: 3px 2px 22px 1px rgba(0, 0, 0, 0.24);
-}
-
-
-.openButton:hover {
-    opacity: 1;
-}
-*/
-
 /*Als je vriendschapsverzoek stuurt komt er een melding*/
 #notification-area {
     position: fixed;
@@ -413,7 +321,6 @@ iconen onder elkaar zetten
 
     }
 }
-
 #notification-area .notification.success {
     background: #389838;
 }
@@ -509,43 +416,3 @@ iconen onder elkaar zetten
         margin-bottom: 20px;
     }
 }
-
-/*
-.pagination-list {
-    margin: 0;
-    padding: 0;
-    display: flex;
-    list-style-type: none;
-    gap: 20px;
-    justify-content: center;
-    font-weight: bold;
-}
-
-.pagination-list li a,
-.pagination-list li span {
-    display: block;
-    padding: 10px 15px;
-    border: 1px solid #E0E3E8;
-    text-decoration: none;
-    border-radius: 5px;
-    background: #FFF;
-    color: #242B36;
-    user-select: none;
-}
-
-.pagination-list .previous a,
-.pagination-list .next a {
-    color: #C7CDD5;
-}
-
-.pagination-list .current span {
-    color: #3800FA;
-    border: 1px solid #3800FA;
-}
-
-.pagination-list .previous span,
-.pagination-list .next span {
-    background: #BDC2C8;
-    color: #D6D9DD;
-    border: 1px solid #BDC2C8;
-}*/
