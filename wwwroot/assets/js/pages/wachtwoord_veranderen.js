@@ -1,6 +1,6 @@
 /**
  * de js van passwordChange page
- * @author Hakan
+ * @author Hakan Bektas
  */
 
 //32
@@ -10,8 +10,9 @@ document.addEventListener("DOMContentLoaded", function () {
 })
 
 /**
- * password veranderen
- * @password
+ *
+ *
+ * @password password veranderen
  */
 function changePasswoord() {
     let change = document.querySelector('#change');
@@ -36,14 +37,17 @@ function changePasswoord() {
         let regex2 = new RegExp(/[0-9]/);
         let valid2 = regex2.test(pass);
 
+        // als het wachtwoord de benodigde eisen bevat ga verder anders alert.
         if (valid) {
-        } else {
+        }
+        else {
             alert("Uw wachtwoord moet minimaal 1 hoofdletter hebben.");
             return;
         }
 
         if (valid2) {
-        } else {
+        }
+        else {
             alert("Uw wachtwoord moet minimaal 1 nummer hebben.");
             return;
         }
@@ -80,8 +84,9 @@ function changePasswoord() {
 }
 
 /**
- * Hij Veranderd type wachtwoord naar text als je erop klikt waardoor je de wachtwoord wel kan zien.
- * @param wachtwoord
+ *
+ *
+ * @param wachtwoord Hij Veranderd type wachtwoord naar text als je erop klikt waardoor je de wachtwoord wel kan zien.
  */
 function seePassword() {
 //Hij pakt hier de placeholder waar je de wachtwoord invoert en het oog icoon

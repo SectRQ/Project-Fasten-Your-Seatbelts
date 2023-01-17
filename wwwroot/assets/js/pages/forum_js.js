@@ -15,13 +15,6 @@ document.addEventListener("DOMContentLoaded", function () {
     displayEmailLoggedinUser();
     pagination()
     clickAndSearchQuestion();
-
-    let ingelogdUserName = FYSCloud.Session.get("userName");
-    console.log(ingelogdUserName);
-
-    const ingelogdUserId = FYSCloud.Session.get("userId");
-    console.log(ingelogdUserId);
-
 })
 
 function pagination() {
@@ -120,7 +113,7 @@ function insertQuestion() {
  */
 function getAllForums() {
     FYSCloud.API.queryDatabase(
-        "SELECT f.subject, f.full_name, f.question, f.created_at, f.idforum, u.name,u.last_name, u.profile_picture,u.id FROM forum f INNER JOIN user u ON f.email = u.email ORDER BY created_at DESC LIMIT 2 OFFSET ?",[offsett]
+        "SELECT f.subject, f.full_name, f.question, f.created_at,u.name,u.last_name, u.profile_picture FROM forum f INNER JOIN user u ON f.email = u.email ORDER BY created_at DESC LIMIT 2 OFFSET ?",[offsett]
         // [inputMail] //d
     ).then(function (userData) {
         console.table(userData);

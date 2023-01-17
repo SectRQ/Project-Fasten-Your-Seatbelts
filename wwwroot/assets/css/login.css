@@ -1,10 +1,10 @@
+/*
+110 90 //241
+ */
+
 .sideFunction {
     margin: 75px 150px 150px 0;
 }
-
-/* 91
-110 90
- */
 
 /*Place holder style gegeven*/
 .placeHolerMail {
@@ -94,6 +94,8 @@ heel het blokje van de login
     justify-content: space-evenly;
 }
 
+
+
 /*Lijn tussen aanmelden en eronder stylen*/
 hr {
     color: black;
@@ -135,16 +137,15 @@ hr {
 }
 
 #overlay {
-    position: fixed; /* Sit on top of the page content */
-    display: none; /* Hidden by default */
-    width: 100%; /* Full width (cover the whole page) */
-    height: 100%; /* Full height (cover the whole page) */
+    position: fixed;
+    display: none;
+    width: 100%;
+    height: 100%;
     top: 0;
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(0, 0, 0, 0.5); /* Black background with opacity */
-    z-index: 2; /* Specify a stack order in case you're using a different order for other elements */
+    background-color: rgba(0, 0, 0, 0.5);
 }
 
 .wwVergeten {
@@ -162,7 +163,6 @@ hr {
     font-size: 50px;
     transform: translate(-50%, -50%);
     -ms-transform: translate(-50%, -50%);
-
     padding: 0 50px 0 22px;
     background-color: #f2f2f2;
     border-radius: 10px;

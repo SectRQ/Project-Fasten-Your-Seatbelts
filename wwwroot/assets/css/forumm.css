@@ -1,3 +1,6 @@
+/**
+12,52,143,
+ */
 .headerText {
     background-color: lightblue;
     color: #000;
@@ -18,14 +21,6 @@
     border-radius: 5px;
     margin: 4px;
 }
-
-/*.subforum-row{*/
-/*    display: grid;*/
-/*    grid-template-columns: 12% 55% 13% 20%;*/
-/*    color: black;*/
-/*    margin-top: 30px;*/
-
-/*}*/
 
 .subforum-column {
     padding: 5px;
@@ -57,6 +52,9 @@
     margin: auto;
 }
 
+/**
+searchbar en knop in het center
+ */
 .aboveForum {
     background-color: #f2f2f2;
     height: 10%;
@@ -97,7 +95,7 @@
     z-index: 1;
     top: 0;
     left: 0;
-    background-color: rgba(0, 0, 0, 0.5); /* Black background with opacity */
+    background-color: rgba(0, 0, 0, 0.5); /* Zwarte achtergrond die doorzichtig is*/
 }
 
 .contentForum {
@@ -111,7 +109,6 @@
     font-size: 50px;
     transform: translate(-50%, -50%);
     -ms-transform: translate(-50%, -50%);
-
     padding: 0 50px 0 22px;
 }
 
@@ -143,16 +140,22 @@
     height: 34px;
 }
 
+/**
+1 van de place holders. Afstand tot place holder.
+ */
 .onderwerpForum {
     line-height: 20px;
     text-align: left;
     margin-top: 20px;
+    position: relative;
 }
+
 
 .vraagForum {
     line-height: 20px;
     text-align: left;
     margin-top: 20px;
+    position: relative;
 }
 
 #vraagForum {
@@ -190,6 +193,9 @@ profiel inzien button
     padding: 5px;
 }
 
+/**
+button in t midden
+ */
 .subforum-stats {
     display: flex;
     justify-content: space-evenly;
@@ -200,29 +206,6 @@ profiel inzien button
     align-items: center;
     bottom: 0;
     justify-content: center;
-}
-
-/**
-pagination
- */
-.pagination-number,
-.pagination-button{
-    font-size: 1.1rem;
-    background-color: transparent;
-    border: none;
-    margin: 0.25rem 0.25rem;
-    cursor: pointer;
-    height: 2.5rem;
-    width: 2.5rem;
-    border-radius: .2rem;
-}
-.pagination-number:hover,
-.pagination-button:not(.disabled):hover {
-    background: #fff;
-}
-.pagination-number.active {
-    color: #fff;
-    background: #0085b6;
 }
 
 .allesQ {
@@ -254,15 +237,31 @@ pagination
 }
 
 
-
 @media (max-width: 360px) {
     article {
         flex-direction: column;
     }
 
     h1 {
+        front-size: 1em;
+    }
+
+    button {
+        max-width: 100%;
+    }
+}
+
+@media  (max-width: 1000px) {
+    article {
+        flex-direction: row;
+    }
+
+    h1 {
         front-size: 1.5em;
     }
 
+    button {
+        max-width: 100%;
+    }
 }
 

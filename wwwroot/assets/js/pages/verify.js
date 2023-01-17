@@ -1,7 +1,15 @@
+/**
+ * De js va de verify page
+ * @author Hakan Bektas
+ */
+
 document.addEventListener("DOMContentLoaded", function () {
     selectData();
 });
 
+/**
+ * Als je je email invult wordt je geverifieerd.
+ */
 function selectData() {
 
         let verifyButton = document.querySelector("#verify");
