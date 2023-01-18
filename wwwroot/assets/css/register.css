@@ -1,10 +1,9 @@
 /**
-18
+23, 128, 180
  */
 .sideFunction {
     margin: 100px 200px 150px 0;
 }
-
 
 .placeHolerName {
     box-sizing: border-box;
@@ -42,7 +41,6 @@
 }
 
 .placeHolerMail {
-    /*margin-right: 10px;*/
     border: 2px solid black;
     border-radius: 4px;
     max-width: 380px;
@@ -215,7 +213,7 @@ hr {
     }
 
     h1 {
-        front-size: 1em;
+        font-size: 1em;
     }
 
     button {
@@ -229,7 +227,7 @@ hr {
     }
 
     h1 {
-        front-size: 1.5em;
+        font-size: 1.5em;
     }
 
     button {
