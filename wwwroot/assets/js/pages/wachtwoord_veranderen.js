@@ -38,19 +38,17 @@ function changePasswoord() {
         let valid2 = regex2.test(pass);
 
         // als het wachtwoord de benodigde eisen bevat ga verder anders alert.
-        if (valid) {
-        }
-        else {
+        if (!valid) {
             alert("Uw wachtwoord moet minimaal 1 hoofdletter hebben.");
             return;
         }
 
-        if (valid2) {
-        }
-        else {
+
+        if (!valid2) {
             alert("Uw wachtwoord moet minimaal 1 nummer hebben.");
             return;
         }
+
 
 
         FYSCloud.API.queryDatabase(

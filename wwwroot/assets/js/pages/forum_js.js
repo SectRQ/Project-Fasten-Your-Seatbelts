@@ -7,6 +7,7 @@
 let offsett = 0;
 let allQuestions = [];
 const ingelogdUserId = FYSCloud.Session.get("userId");
+console.log(ingelogdUserId)
 
 document.addEventListener("DOMContentLoaded", function () {
     insertQuestion();
@@ -112,7 +113,7 @@ function insertQuestion() {
  */
 function getAllForums() {
     FYSCloud.API.queryDatabase(
-        `SELECT f.subject, f.question, f.created_at,u.name,u.last_name, u.profile_picture FROM forum f INNER JOIN
+        `SELECT f.subject, f.question, f.created_at, f.idforum, u.id, u.name,u.last_name, u.profile_picture FROM forum f INNER JOIN
          user u ON f.email = u.email ORDER BY created_at DESC LIMIT 2 OFFSET ?`,[offsett]
         // [inputMail] //d
     ).then(function (userData) {
@@ -156,8 +157,24 @@ function showQuestion(allForums) {
                 })
 
                 // als profiel inzien klikt dan leiden naar profiel pagina met de id van de persoon
+                // forum.querySelector(".amountReactions").addEventListener("click", function () {
+                //     // als de id jouw eigen account is ga naar de profiel ipv profiel match.
+                //     if (selectedUserData.id == ingelogdUserId) {
+                //         FYSCloud.URL.redirect("profile.html",
+                //             {
+                //                 id: selectedUserData.id
+                //             })
+                //     } else if (!ingelogdUserId){
+                //         return alert("U moet inloggen om profielen in te zien.")
+                //     }
+                //     else {
+                //         FYSCloud.URL.redirect("profiel_match.html",
+                //             {
+                //                 id: selectedUserData.id
+                //             })
+                //     }
+                // })
                 forum.querySelector(".amountReactions").addEventListener("click", function () {
-                    // als de id jouw eigen account is ga naar de profiel ipv profiel match.
                     if (selectedUserData.id == ingelogdUserId) {
                         FYSCloud.URL.redirect("profile.html",
                             {
@@ -167,9 +184,14 @@ function showQuestion(allForums) {
                         return alert("U moet inloggen om profielen in te zien.")
                     }
                     else {
+                        FYSCloud.URL.redirect("profiel_match.html",
+                            {
+                                id: selectedUserData.id
+                            })
                     }
                 })
-                document.querySelector(".subforum-row").appendChild(forum);
+
+                    document.querySelector(".subforum-row").appendChild(forum);
             }).catch(function (err) {
             console.log(err);
         })

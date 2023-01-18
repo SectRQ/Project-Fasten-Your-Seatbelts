@@ -5,6 +5,7 @@
 
 const ingelogdUserId = FYSCloud.Session.get("userId");
 const matchId = FYSCloud.URL.queryString("idforum");
+console.log(matchId)
 
 document.addEventListener("DOMContentLoaded", function () {
     emailValue();
@@ -24,7 +25,9 @@ function matchQuestion(matchId) {
     // innerjoin pakt alles wat ik nodig heb en inner joinnt op de email van het forum gelijk is aan de email van de
     // user. Hij doet dit waar de idforum gelijk is aan de id van de url redirect waardoor je alleen de vraag ziet van
     // de geklikte vraag en geen ander.
-    FYSCloud.API.queryDatabase("SELECT f.subject, f.full_name, f.question, f.created_at, u.name,u.last_name, u.profile_picture,u.id FROM forum f INNER JOIN user u ON f.email = u.email WHERE idforum=?", [matchId])
+    FYSCloud.API.queryDatabase(
+        `SELECT f.subject, f.full_name, f.question, f.created_at, u.name,u.last_name,
+         u.profile_picture,u.id FROM forum f INNER JOIN user u ON f.email = u.email WHERE f.idforum=?`, [matchId])
         .then(function (data) {
             const selectedUserData = data[0];
             let date = selectedUserData["created_at"].split('T');
@@ -56,7 +59,6 @@ function matchQuestion(matchId) {
                         }
                     })
                     document.querySelector(".subforum-row").appendChild(forum);
-
                 }).catch(function (err) {
                 console.log(err);
             })
@@ -134,8 +136,8 @@ function getAllAnswers() {
     // Ik pak daarmee dan de subject van forum waar de geantwoorde vraag op reageerd. Ik zeg dan where geantwoord id
     // is gelijk aan match id dus laat alleen die data zien waar de geantwoord id is gelijk aan de id van de pagina
     // en van  de beantwoorde vraag dus.
-    FYSCloud.API.queryDatabase( // WHERE f.email = ? //d
-        `SELECT  f.answer, f.created_at, u.name,u.last_name, u.profile_picture, v.subject FROM forum_answer f INNER JOIN 
+    FYSCloud.API.queryDatabase(
+        `SELECT  f.answer, f.created_at, u.name,u.last_name, u.profile_picture, u.id, v.subject FROM forum_answer f INNER JOIN 
          user u ON f.email = u.email INNER JOIN forum v ON v.idforum = f.answeredQuestionId 
          WHERE f.answeredQuestionId = ? ORDER BY created_at DESC`, [matchId]
     ).then(function (data){
