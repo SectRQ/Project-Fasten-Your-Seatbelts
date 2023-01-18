@@ -42,13 +42,13 @@ document.addEventListener("DOMContentLoaded", function () {
             alert("U heef geen naam ingevult. Vul een naam in alstublieft")
         }
     })
+
     /**
      * Zorgen dat je op namen kan zoeken
      * */
     document.querySelector("#search-item").addEventListener("click", () => {
         //reset kaarten
         document.querySelector('#btn-search').addEventListener('click', initializeSearchbar)
-
 
         function initializeSearchbar(e) {
             e.preventDefault()
