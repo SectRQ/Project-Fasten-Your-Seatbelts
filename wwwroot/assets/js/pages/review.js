@@ -9,7 +9,6 @@ document.addEventListener("DOMContentLoaded", function () {
     button.appendChild(text);
     myDiv.appendChild(button);
 
-
     /** submit button als je niet bent ingelogd zie je dat niet*/
     const btnSubmit = document.querySelector('.btnSubmit');
     let email = document.querySelector('.emailReview');
