@@ -1,11 +1,6 @@
 /**Dom gecreerd*/
 document.addEventListener("DOMContentLoaded", function () {
 
-
-    /**Buiten dom een functie gemaakt en in dom aangeroepen*/
-    modal();
-
-
     /**BUTTON via javascript gecreerd*/
     let myDiv = document.getElementById("myBtn");
     let button = document.createElement('BUTTON');
@@ -139,10 +134,8 @@ document.addEventListener("DOMContentLoaded", function () {
             console.error(err);
         })
     }
-})
 
 /**Modal gecreerd zodat je een overlay kan krijgen*/
-function modal() {
     let modal = document.getElementById("myModal");
 
 // Get the button that opens the modal
@@ -165,5 +158,5 @@ function modal() {
         if (event.target == modal) {
             modal.style.display = "none";
         }
-    }
 }
+})
