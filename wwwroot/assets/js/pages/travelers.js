@@ -73,8 +73,8 @@ document.addEventListener("DOMContentLoaded", function () {
         FYSCloud.API.queryDatabase(
             "SELECT * FROM user WHERE admin=0 AND privacy=2;"
         ).then(function (data) {
-            document.querySelector(".grid-container").innerHTML = "";
             data.forEach(element => {
+                console.log(element);
                 createTraveler(element);
             });
         }).catch(function (reason) {
