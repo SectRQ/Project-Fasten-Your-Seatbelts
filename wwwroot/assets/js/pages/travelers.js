@@ -10,7 +10,8 @@ function notify(type, message) {
         n.innerText = message;
         document.getElementById("notification-area").appendChild(n);
         setTimeout(() => {
-            let notifications = document.getElementById("notification-area").getElementsByClassName("notification");
+            let notifications = document.getElementById("notification-area")
+                .getElementsByClassName("notification");
             for (let i = 0; i < notifications.length; i++) {
                 if (notifications[i].getAttribute("id") == id) {
                     notifications[i].remove();
