@@ -9,8 +9,6 @@
 /*Alle review komen hierin*/
 .reviewBoxContainer {
     padding-bottom: 100px;
-   /* display: grid;
-    grid-template-columns: auto auto;*/
     justify-content: center;
     align-items: center;
     width: 100%;

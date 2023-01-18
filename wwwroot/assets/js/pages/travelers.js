@@ -39,8 +39,6 @@ document.addEventListener("DOMContentLoaded", function () {
         let searchBar = document.querySelector('#search-item').value;
         if (!searchBar) {
             alert("U heef geen naam ingevult. Vul een naam in alstublieft")
-        } else {
-
         }
     })
     /**
@@ -70,16 +68,16 @@ document.addEventListener("DOMContentLoaded", function () {
     /**
      kaart uit database halen
      **/
-        FYSCloud.API.queryDatabase(
-            "SELECT * FROM user WHERE admin=0 AND privacy=2;"
-        ).then(function (data) {
-            data.forEach(element => {
-                console.log(element);
-                createTraveler(element);
-            });
-        }).catch(function (reason) {
-            console.log(reason);
+    FYSCloud.API.queryDatabase(
+        "SELECT * FROM user WHERE admin=0 AND privacy=2;"
+    ).then(function (data) {
+        data.forEach(element => {
+            console.log(element);
+            createTraveler(element);
         });
+    }).catch(function (reason) {
+        console.log(reason);
+    });
 
     /**checkbox interesses uit database halen*/
     FYSCloud.API.queryDatabase(
