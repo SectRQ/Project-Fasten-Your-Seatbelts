@@ -1,5 +1,5 @@
 /**
-12,52,143,
+12,26 ,52,143,
  */
 .headerText {
     background-color: lightblue;
@@ -199,13 +199,6 @@ button in t midden
 .subforum-stats {
     display: flex;
     justify-content: space-evenly;
-}
-
-.pagination-container {
-    display: flex;
-    align-items: center;
-    bottom: 0;
-    justify-content: center;
 }
 
 .allesQ {

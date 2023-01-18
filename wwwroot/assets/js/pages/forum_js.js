@@ -19,7 +19,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
 function pagination() {
     getAllForums();
-
     let volgende = document.querySelector(".nextB")
     volgende.addEventListener("click", function () {
         offsett = offsett + 2
@@ -113,7 +112,8 @@ function insertQuestion() {
  */
 function getAllForums() {
     FYSCloud.API.queryDatabase(
-        "SELECT f.subject, f.full_name, f.question, f.created_at,u.name,u.last_name, u.profile_picture FROM forum f INNER JOIN user u ON f.email = u.email ORDER BY created_at DESC LIMIT 2 OFFSET ?",[offsett]
+        `SELECT f.subject, f.question, f.created_at,u.name,u.last_name, u.profile_picture FROM forum f INNER JOIN
+         user u ON f.email = u.email ORDER BY created_at DESC LIMIT 2 OFFSET ?`,[offsett]
         // [inputMail] //d
     ).then(function (userData) {
         console.table(userData);

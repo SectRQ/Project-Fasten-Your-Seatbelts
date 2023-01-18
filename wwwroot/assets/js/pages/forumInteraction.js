@@ -135,7 +135,9 @@ function getAllAnswers() {
     // is gelijk aan match id dus laat alleen die data zien waar de geantwoord id is gelijk aan de id van de pagina
     // en van  de beantwoorde vraag dus.
     FYSCloud.API.queryDatabase( // WHERE f.email = ? //d
-        `SELECT  f.answer, f.created_at, u.name,u.last_name, u.profile_picture, v.subject FROM forum_answer f INNER JOIN user u ON f.email = u.email INNER JOIN forum v ON v.idforum = f.answeredQuestionId WHERE f.answeredQuestionId = ? ORDER BY created_at DESC`, [matchId]
+        `SELECT  f.answer, f.created_at, u.name,u.last_name, u.profile_picture, v.subject FROM forum_answer f INNER JOIN 
+         user u ON f.email = u.email INNER JOIN forum v ON v.idforum = f.answeredQuestionId 
+         WHERE f.answeredQuestionId = ? ORDER BY created_at DESC`, [matchId]
     ).then(function (data){
         console.log(data)
         // in parameter zetten de data die ik selecteer

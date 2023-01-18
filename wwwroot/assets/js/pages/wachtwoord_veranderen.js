@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", function () {
 })
 
 /**
- *
+ * de wachtwoord wordt veranderd
  *
  * @password password veranderen
  */
@@ -54,18 +54,14 @@ function changePasswoord() {
 
 
         FYSCloud.API.queryDatabase(
-            "SELECT email, password, special_code FROM User WHERE email = ? and special_code = ?",
+            `SELECT email, password, special_code FROM User WHERE email = ? and special_code = ?`,
             [mail, specialCode]
         ).then(function (data) {
-            if (data.length > 1) {
-                alert("error in mijn leven")
-                return;
-            }
+            // chek of de gegevens wel bestaan
             if (data.length === 0) {
                 alert("Voer uw mail in van uw account of vul de juiste speciale code in!")
                 return;
             }
-            console.log(data);
 
             FYSCloud.API.queryDatabase(
                 "UPDATE User SET password = MD5(?) WHERE email = ?",
@@ -84,7 +80,7 @@ function changePasswoord() {
 }
 
 /**
- *
+ * wachtwoord zien
  *
  * @param wachtwoord Hij Veranderd type wachtwoord naar text als je erop klikt waardoor je de wachtwoord wel kan zien.
  */
